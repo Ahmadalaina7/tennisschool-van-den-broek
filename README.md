@@ -100,6 +100,14 @@ Deploy injecteert `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` en `APP_ORIGIN` en
 koppelt de `DB`-binding. Het databaseschema wordt bij het eerste API-verzoek
 aangemaakt (zie `src/worker/db.ts`); nieuwe kolommen worden daar veilig bijgezet.
 
+## Statisch hosten (Plesk)
+
+Plesk kan alleen de statische kant serveren: de inhoud van `dist/client` plus de
+`.htaccess` uit [deploy/plesk](deploy/plesk). Zonder die `.htaccess` geeft een
+verversing op `/aanbod` een 404, en met een verkeerde document root (de map
+`dist` in plaats van de inhoud van `dist/client`) blijft de pagina leeg. De API,
+de formulieren en `/beheer` werken daar niet; die hebben de Worker nodig.
+
 ## Hoe aanvragen lopen
 
 1. Bezoeker kiest proefles of inschrijving, daarna een les uit het aanbod.
