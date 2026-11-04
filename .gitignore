@@ -7,7 +7,8 @@ dist
 .DS_Store
 *.log
 
-# Lokale werkbestanden en schermafbeeldingen van de bouwcontrole.
+# Uploadpakketten voor hosting en lokale werkbestanden van de bouwcontrole.
+*.zip
 .freebuff
 .cloud-attachments
 screenshot-*.png
