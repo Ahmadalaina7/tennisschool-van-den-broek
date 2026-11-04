@@ -372,7 +372,7 @@ export function Home() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <Tag tone="ball">Tennisles</Tag>
-              <h2 className="mt-5 max-w-[18ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
+              <h2 className="mt-5 max-w-[20ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
                 Kies je les, plan je moment.
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/70">

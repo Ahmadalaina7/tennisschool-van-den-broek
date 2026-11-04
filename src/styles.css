@@ -68,7 +68,8 @@
     /* Fraunces heeft een optische as: grote koppen krijgen fijne details. */
     font-variation-settings: 'opsz' 72, 'SOFT' 32, 'WONK' 1;
     letter-spacing: -0.021em;
-    line-height: 1.04;
+    /* Ruim genoeg voor de stokken en staarten van de serif. */
+    line-height: 1.08;
     text-wrap: balance;
   }
 
