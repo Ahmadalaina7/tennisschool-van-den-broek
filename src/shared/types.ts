@@ -1,0 +1,233 @@
+export type Audience = 'jeugd' | 'volwassenen' | 'alle'
+export type Level = 'beginner' | 'gevorderd' | 'alle'
+export type Format = 'groep' | 'prive' | 'clinic' | 'kamp' | 'proefles'
+
+export type RequestType = 'proefles' | 'inschrijving'
+export type RequestStatus = 'nieuw' | 'in_behandeling' | 'bevestigd' | 'afgewezen' | 'geannuleerd'
+export type MessageStatus = 'nieuw' | 'in_behandeling' | 'afgehandeld'
+
+export interface Programme {
+  id: string
+  slug: string
+  title: string
+  audience: Audience
+  level: Level
+  format: Format
+  summary: string
+  description: string
+  /** Vaste lestijden, bijvoorbeeld "Woensdag 16:00–17:00 · zaterdag 10:00–11:00". */
+  schedule: string | null
+  durationMin: number | null
+  priceCents: number | null
+  priceNote: string | null
+  sortOrder: number
+  published: boolean
+  createdAt: number
+  updatedAt: number
+}
+
+export interface Coach {
+  id: string
+  name: string
+  role: string | null
+  bio: string | null
+  qualifications: string | null
+  published: boolean
+  sortOrder: number
+}
+
+export interface Location {
+  id: string
+  name: string
+  address: string | null
+  city: string | null
+  postcode: string | null
+  accessNote: string | null
+  published: boolean
+  sortOrder: number
+}
+
+export interface Participant {
+  name: string
+  age: number | null
+  /** Waarde uit EXPERIENCE_OPTIONS. */
+  experience: string | null
+}
+
+export interface ParticipantInput {
+  name: string
+  age: string
+  experience: string
+}
+
+export interface LessonRequest {
+  id: string
+  reference: string
+  type: RequestType
+  programmeId: string | null
+  programmeTitle: string
+  studentName: string
+  studentAge: number | null
+  experience: string | null
+  /** Iedereen die meedoet; studentName/studentAge zijn de eerste deelnemer. */
+  participants: Participant[]
+  /** Baan of locatie die de klant zelf opgaf; mag leeg zijn. */
+  locationId: string | null
+  locationName: string | null
+  preferredDate: string | null
+  preferredSlot: string | null
+  message: string | null
+  contactName: string
+  contactEmail: string
+  contactPhone: string | null
+  isGuardian: boolean
+  status: RequestStatus
+  adminNote: string | null
+  createdAt: number
+  updatedAt: number
+  decidedAt: number | null
+}
+
+export interface RequestEvent {
+  id: string
+  requestId: string
+  fromStatus: RequestStatus | null
+  toStatus: RequestStatus
+  note: string | null
+  actorEmail: string | null
+  createdAt: number
+}
+
+export interface ContactMessage {
+  id: string
+  reference: string
+  name: string
+  email: string
+  phone: string | null
+  subject: string
+  body: string
+  status: MessageStatus
+  createdAt: number
+  handledAt: number | null
+}
+
+export interface PublicContent {
+  programmes: Programme[]
+  coaches: Coach[]
+  locations: Location[]
+}
+
+export interface Me {
+  user: { sub: string; name: string; email: string }
+  admin: boolean
+}
+
+export interface AuthStatus {
+  mode: 'freebuff' | 'development' | 'off'
+  database: boolean
+}
+
+export interface AdminOverview {
+  counts: Record<RequestStatus, number>
+  messages: Record<MessageStatus, number>
+  programmes: { total: number; published: number }
+  recent: LessonRequest[]
+  latestMessages: ContactMessage[]
+}
+
+export interface RequestInput {
+  type: RequestType
+  programmeId: string | null
+  participants: ParticipantInput[]
+  /** Waar de klant wil trainen: vrije tekst, mag leeg blijven. */
+  locationName: string
+  preferredDate: string
+  preferredSlot: string
+  message: string
+  contactName: string
+  contactEmail: string
+  contactPhone: string
+  isGuardian: boolean
+  privacyAccepted: boolean
+}
+
+export interface MessageInput {
+  name: string
+  email: string
+  phone: string
+  subject: string
+  body: string
+  privacyAccepted: boolean
+}
+
+export interface ProgrammeInput {
+  title: string
+  audience: Audience
+  level: Level
+  format: Format
+  summary: string
+  description: string
+  schedule: string
+  durationMin: string
+  priceEuros: string
+  priceNote: string
+  published: boolean
+}
+
+export interface CoachInput {
+  name: string
+  role: string
+  bio: string
+  qualifications: string
+  published: boolean
+}
+
+export interface LocationInput {
+  name: string
+  address: string
+  city: string
+  postcode: string
+  accessNote: string
+  published: boolean
+}
+
+export const AUDIENCE_LABELS: Record<Audience, string> = {
+  jeugd: 'Jeugd',
+  volwassenen: 'Volwassenen',
+  alle: 'Alle leeftijden',
+}
+
+export const LEVEL_LABELS: Record<Level, string> = {
+  beginner: 'Beginners',
+  gevorderd: 'Gevorderden',
+  alle: 'Alle niveaus',
+}
+
+export const FORMAT_LABELS: Record<Format, string> = {
+  groep: 'Groepsles',
+  prive: 'Privéles',
+  clinic: 'Clinic',
+  kamp: 'Kamp',
+  proefles: 'Proefles',
+}
+
+export const STATUS_LABELS: Record<RequestStatus, string> = {
+  nieuw: 'Nieuw',
+  in_behandeling: 'In behandeling',
+  bevestigd: 'Bevestigd',
+  afgewezen: 'Afgewezen',
+  geannuleerd: 'Geannuleerd',
+}
+
+export const MESSAGE_STATUS_LABELS: Record<MessageStatus, string> = {
+  nieuw: 'Nieuw',
+  in_behandeling: 'In behandeling',
+  afgehandeld: 'Afgehandeld',
+}
+
+export const SLOT_LABELS: Record<string, string> = {
+  ochtend: 'Ochtend',
+  middag: 'Middag',
+  avond: 'Avond',
+  geen_voorkeur: 'Geen voorkeur',
+}

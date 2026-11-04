@@ -1,0 +1,463 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Eén familie voor alles: Inter, zoals in het ontwerpsysteem. */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-ink: #0d1411;
+  --color-ink-soft: #2f3b34;
+  --color-muted: #58645d;
+  --color-faint: #5d6a63;
+  --color-paper: #f2f4ee;
+  --color-paper-deep: #e7ebe1;
+  --color-surface: #fffefb;
+  --color-court: #123f2d;
+  --color-court-deep: #0a2a1d;
+  --color-court-tint: #dfe9dd;
+  --color-clay: #b2441f;
+  --color-clay-deep: #9c3c1e;
+  --color-clay-tint: #f7e3da;
+  --color-line: #d6dcd2;
+  --color-line-strong: #b9c2b6;
+  --color-ball: #d7e56a;
+
+  /* Velden en kaarten 15px, knoppen en labels zijn pillen (rounded-full). */
+  --radius-field: 15px;
+  --radius-card: 15px;
+  --radius-panel: 24px;
+
+  /* Rustige, zachte schaduwen in plaats van zware randen. */
+  --shadow-soft: 0 1px 2px rgb(13 20 17 / 0.04), 0 18px 38px -34px rgb(13 20 17 / 0.55);
+  --shadow-lift: 0 22px 44px -32px rgb(13 20 17 / 0.5);
+  --shadow-glow: 0 10px 26px -12px rgb(178 68 31 / 0.6);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    /* Houdt koppen vrij van de plakkende header bij ankers en scrollIntoView. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-clay);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Zichtbare focus voor toetsenbordgebruikers binnen donkere vlakken. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-ball);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 44px);
+  }
+
+  /* De heldekop schaalt mee met de kolombreedte, zodat de naam op een regel past. */
+  .hero-copy {
+    container-type: inline-size;
+  }
+
+  /* Klein label boven een kop, met veel letterafstand. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .prose-copy {
+    color: var(--color-ink-soft);
+    font-size: 1.0125rem;
+    line-height: 1.7;
+    max-width: 66ch;
+  }
+
+  .prose-copy strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .prose-copy a {
+    color: var(--color-clay);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    border-radius: var(--radius-field);
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .field-input::placeholder {
+    color: var(--color-faint);
+  }
+
+  .field-input:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-court);
+    box-shadow: 0 0 0 3px rgb(18 63 45 / 0.14);
+  }
+
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-clay);
+    background: #fff8f5;
+  }
+
+  .field-input:disabled {
+    background: var(--color-paper-deep);
+    color: var(--color-muted);
+    cursor: not-allowed;
+  }
+
+  .card-surface {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* Kaarten met een onzichtbare radio erin: de focusring hoort op de kaart. */
+  .choice-card:focus-within {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 260ms var(--ease-expo),
+      transform 260ms var(--ease-expo);
+    transition-delay: calc(var(--reveal-index, 0) * 45ms);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .goodbye-clip {
+    transition: grid-template-rows 320ms var(--ease-smooth);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake {
+  animation: shake-x 220ms ease-in-out;
+}
+
+/* ---------- Beweging ---------- */
+
+/* Scrollvoortgang bovenin de header. */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 120ms linear;
+}
+
+/* Kaarten die omhoog komen bij hover en toetsenbordfocus. */
+.card-lift {
+  transition:
+    transform 260ms var(--ease-expo),
+    box-shadow 260ms var(--ease-expo),
+    border-color 200ms ease;
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--color-line-strong);
+}
+
+/* Links met een lijn die van links naar rechts vollopen. */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-expo);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Lopende band met steekwoorden; stopt bij hover. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 38s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-run {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.06);
+  }
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(56px);
+  opacity: 0.5;
+  animation: drift 16s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Paginawissel: één korte beweging. */
+.page-enter {
+  animation: page-in 320ms var(--ease-expo) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Een nieuwe deelnemer schuift binnen in het formulier. */
+.person-card {
+  animation: person-in 260ms var(--ease-expo) both;
+}
+
+@keyframes person-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Rustige zoom op een foto: één beweging, geen effect. */
+.kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+  transform-origin: 50% 42%;
+  will-change: transform;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 220ms var(--ease-expo) both;
+}
+
+/* Bevestiging: het vinkje tekent zichzelf en popt binnen. */
+.success-mark {
+  animation: success-pop 320ms var(--ease-expo) both;
+}
+
+.success-mark path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: success-draw 420ms 120ms var(--ease-smooth) forwards;
+}
+
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes success-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(178 68 31 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(178 68 31 / 0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

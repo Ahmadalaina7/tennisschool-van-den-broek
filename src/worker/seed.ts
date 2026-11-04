@@ -1,0 +1,256 @@
+import { id } from './db'
+
+/**
+ * Startcontent voor een lege database: het aanbod, de trainer en de locatie.
+ *
+ * De schoolgegevens komen uit het handelsregister (KvK 22031551) en de openbare
+ * bedrijfsvermeldingen van Tennisschool R.W. van den Broek in Vlissingen. Tarieven
+ * en lestijden zijn nog niet aangeleverd en staan daarom op "op aanvraag"; de
+ * trainer vult ze aan in het beheer.
+ *
+ * De seed draait één keer per database (meta: content_seed) en schrijft nooit over
+ * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
+ * wordt bijgewerkt zolang de seedversie wijzigt.
+ */
+const SEED_VERSION = 'live-2026-11-03'
+
+type Starter = {
+  slug: string
+  title: string
+  audience: 'jeugd' | 'volwassenen' | 'alle'
+  level: 'beginner' | 'gevorderd' | 'alle'
+  format: 'groep' | 'prive' | 'clinic' | 'kamp' | 'proefles'
+  summary: string
+  description: string
+  schedule: string | null
+  durationMin: number | null
+  priceCents: number | null
+  priceNote: string
+  sortOrder: number
+}
+
+const PROGRAMMES: Starter[] = [
+  {
+    slug: 'jeugdgroepen',
+    title: 'Jeugdgroepen',
+    audience: 'jeugd',
+    level: 'alle',
+    format: 'groep',
+    summary: 'Tennisles voor kinderen in een vaste groep.',
+    description:
+      'Kinderen leren de basis van tennis in een vaste groep, ingedeeld naar leeftijd en speelniveau. De trainer werkt stap voor stap aan techniek, spel en plezier. Een eigen racket is in het begin niet nodig.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 10,
+  },
+  {
+    slug: 'volwassenengroepen',
+    title: 'Volwassenengroepen',
+    audience: 'volwassenen',
+    level: 'alle',
+    format: 'groep',
+    summary: 'Spelen en verbeteren met andere volwassenen op jouw niveau.',
+    description:
+      'Veel spelen staat voorop: rally’s, punten en wedstrijdsituaties, met techniek als hulpmiddel. De trainer deelt in naar niveau, van net begonnen tot gevorderd.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 20,
+  },
+  {
+    slug: 'priveles',
+    title: 'Privéles',
+    audience: 'alle',
+    level: 'alle',
+    format: 'prive',
+    summary: 'Eén-op-één werken aan techniek, tactiek of conditie.',
+    description:
+      'Inhoud, tempo en duur stem je af met de trainer. Een losse les om één slag onder de knie te krijgen, of een serie om aan je hele spel te bouwen.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 30,
+  },
+  {
+    slug: 'proefles',
+    title: 'Proefles',
+    audience: 'alle',
+    level: 'alle',
+    format: 'proefles',
+    summary: 'Eén les meemaken voordat je beslist.',
+    description:
+      'Je maakt kennis met de baan en de trainer en speelt direct mee. Je hoeft nog niets vast te leggen; na de proefles beslis je of je doorgaat.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 40,
+  },
+  {
+    slug: 'clinic',
+    title: 'Clinic',
+    audience: 'alle',
+    level: 'gevorderd',
+    format: 'clinic',
+    summary: 'Training rond één thema voor een groep.',
+    description:
+      'Bijvoorbeeld opslag, netspel of dubbelspel. Geschikt voor teams, vrienden of collega’s; inhoud en duur stemt de trainer vooraf met jullie af.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 50,
+  },
+  {
+    slug: 'tenniskamp',
+    title: 'Tenniskamp',
+    audience: 'jeugd',
+    level: 'alle',
+    format: 'kamp',
+    summary: 'Meerdere dagen tennissen in de vakantie.',
+    description:
+      'Een paar dagen veel speeltijd, techniek en spelvormen voor kinderen. De data maakt de school per vakantie bekend; geef in je aanvraag door voor welke periode je belangstelling hebt.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 60,
+  },
+]
+
+const COACHES: { name: string; role: string; bio: string | null; qualifications: string | null; sortOrder: number }[] = [
+  {
+    name: 'R.W. van den Broek',
+    role: 'Tennistrainer en eigenaar',
+    bio: null,
+    qualifications: null,
+    sortOrder: 10,
+  },
+]
+
+const LOCATIONS: {
+  name: string
+  address: string | null
+  city: string | null
+  postcode: string | null
+  accessNote: string | null
+  sortOrder: number
+}[] = [
+  {
+    name: 'Tennisbanen Vlissingen en Oost-Souburg',
+    address: 'Vlissingen en Oost-Souburg',
+    city: null,
+    postcode: null,
+    accessNote:
+      'De lessen worden gegeven op de tennisbanen in Vlissingen en Oost-Souburg. Bij de bevestiging van je les hoor je op welke baan je terechtkomt.',
+    sortOrder: 10,
+  },
+]
+
+async function seedProgrammes(db: D1Database) {
+  const stamp = Date.now()
+  await db.batch(
+    PROGRAMMES.map((programme) =>
+      db
+        .prepare(
+          `INSERT INTO programmes
+            (id, slug, title, audience, level, format, summary, description, schedule,
+             duration_min, price_cents, price_note, sort_order, published, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+           ON CONFLICT(slug) DO UPDATE SET
+             title = excluded.title,
+             audience = excluded.audience,
+             level = excluded.level,
+             format = excluded.format,
+             summary = excluded.summary,
+             description = excluded.description,
+             schedule = excluded.schedule,
+             duration_min = excluded.duration_min,
+             price_cents = excluded.price_cents,
+             price_note = excluded.price_note,
+             sort_order = excluded.sort_order,
+             updated_at = excluded.updated_at`,
+        )
+        .bind(
+          id(),
+          programme.slug,
+          programme.title,
+          programme.audience,
+          programme.level,
+          programme.format,
+          programme.summary,
+          programme.description,
+          programme.schedule,
+          programme.durationMin,
+          programme.priceCents,
+          programme.priceNote,
+          programme.sortOrder,
+          stamp,
+          stamp,
+        ),
+    ),
+  )
+}
+
+async function seedCoaches(db: D1Database) {
+  const row = await db.prepare('SELECT COUNT(*) AS count FROM coaches').first<{ count: number }>()
+  if (Number(row?.count ?? 0) > 0) return
+  const stamp = Date.now()
+  await db.batch(
+    COACHES.map((coach) =>
+      db
+        .prepare(
+          `INSERT INTO coaches (id, name, role, bio, qualifications, published, sort_order, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+        )
+        .bind(id(), coach.name, coach.role, coach.bio, coach.qualifications, coach.sortOrder, stamp, stamp),
+    ),
+  )
+}
+
+async function seedLocations(db: D1Database) {
+  const row = await db.prepare('SELECT COUNT(*) AS count FROM locations').first<{ count: number }>()
+  if (Number(row?.count ?? 0) > 0) return
+  const stamp = Date.now()
+  await db.batch(
+    LOCATIONS.map((location) =>
+      db
+        .prepare(
+          `INSERT INTO locations (id, name, address, city, postcode, access_note, published, sort_order, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+        )
+        .bind(
+          id(),
+          location.name,
+          location.address,
+          location.city,
+          location.postcode,
+          location.accessNote,
+          location.sortOrder,
+          stamp,
+          stamp,
+        ),
+    ),
+  )
+}
+
+export async function seedContent(db: D1Database) {
+  const meta = await db
+    .prepare('SELECT value FROM meta WHERE key = ?')
+    .bind('content_seed')
+    .first<{ value: string }>()
+  if (meta?.value === SEED_VERSION) return
+
+  await seedProgrammes(db)
+  await seedCoaches(db)
+  await seedLocations(db)
+
+  await db
+    .prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')
+    .bind('content_seed', SEED_VERSION)
+    .run()
+}

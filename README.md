@@ -1,0 +1,157 @@
+# Tennisschool R.W. van den Broek — website met inschrijvingen en beheer
+
+Publieke website plus beveiligde beheeromgeving voor een zelfstandige
+tennisschool. Bezoekers bekijken het aanbod met lestijden en tarieven, vragen een
+proefles of inschrijving aan en sturen een contactbericht; de trainer beheert die
+aanvragen in `/beheer`.
+
+De school is een zzp-bedrijf: je hoeft **geen lid te zijn van een
+ tennisvereniging** om les te nemen en er wordt geen contributie gevraagd. Die
+positionering staat in de teksten van de homepage, `/over-ons`, `/aanbod` en
+`/faq`. Er is bewust geen pagina over een vereniging of lidmaatschap.
+
+> **Herkomst van de gegevens.** Naam, adres, telefoonnummer, KvK-nummer en regio
+> komen uit het handelsregister (KvK 22031551) en de openbare bedrijfsvermeldingen
+> van de school in Vlissingen. Het **e-mailadres is nog een invulveld** en de
+> **tarieven en lestijden zijn nog niet aangeleverd**: die staan op “op aanvraag”.
+> Vul ze aan in `/beheer` en in [src/site.ts](src/site.ts) voordat je live gaat.
+>
+> **Foto's.** De sfeerbeelden in `public/images` komen van Unsplash (vrij te
+> gebruiken, ook commercieel) en zijn placeholders. Vervang ze door eigen foto's
+> van de school voordat je live gaat.
+
+Stack: React + Vite (client), Hono op een Cloudflare Worker (API), D1 (database),
+Sign in with Freebuff (beheerlogin). Alles draait als één Worker met statische
+assets, klaar voor Freebuff Sites.
+
+## Huisstijl
+
+De vormgeving volgt één ontwerpsysteem, met de groen-klei-kleuren van de school:
+
+- **Typografie** — Inter (variabel) voor koppen en tekst; koppen op gewicht 600
+  met strakke letterafstand, broodtekst op 1.7 regelafstand.
+- **Vorm** — invoervelden en kaarten 15px radius, knoppen en labels zijn pillen
+  (`rounded-full`), panelen 24px.
+- **Schaduw** — zachte schaduwen (`--shadow-soft`, `--shadow-lift`) in plaats van
+  zware randen; de primaire knop heeft een warme kleigloed.
+- **Beweging** — 200–250ms met `ease-out`; bij `prefers-reduced-motion` staat
+  alles stil.
+- **Kleur** — ongewijzigd: papier `#f2f4ee`, baan `#123f2d`, klei `#b2441f`,
+  bal `#d7e56a`.
+
+Alle tokens staan in [src/styles.css](src/styles.css); de naam en positionering
+in [src/site.ts](src/site.ts).
+
+## Lokaal draaien
+
+```sh
+npm install
+npm run dev        # http://localhost:5180 met lokale D1 (Miniflare)
+npm run build      # dist/client (assets) + dist/tennisschool/index.js (Worker)
+npm run typecheck
+```
+
+Zonder `FREEBUFF_CLIENT_ID` in `.dev.vars` gebruikt de app op localhost één
+ontwikkelgebruiker (`sub: dev-user`) die via `ADMIN_SUBS` beheerder is. Die
+terugval werkt alleen op een loopback-origin en kan op een gedeployde site nooit
+actief worden.
+
+## Voorbeeldgegevens aanpassen
+
+- **Schoolgegevens** (naam, regio, e-mail, telefoon, adres, KvK, reactietermijn):
+  [src/site.ts](src/site.ts). Hier staan nu verzonnen waarden in; vervang ze.
+- **Aanbod, tarieven en lestijden**, **trainers** en **locaties**: in het beheer
+  (`/beheer/lessen`, `/beheer/trainers`). Elke les heeft een veld *Lestijden*,
+  bijvoorbeeld “Woensdag 16:00–17:00 · zaterdag 10:00–11:00”. De leslocatie is
+  geen vaste lijst: de klant noemt een baan of plaats bij de aanvraag.
+- **Voorbeeldaanvragen en -berichten** in het beheer zijn demo's. Verwijder ze met
+  de knop *Verwijderen* op de detailpagina, of leeg de database.
+
+De seed in [src/worker/seed.ts](src/worker/seed.ts) vult een **lege** database:
+zes lessen, één trainer en één locatie. Er worden geen voorbeeldaanvragen of
+-berichten meer aangemaakt, zodat het beheer met een lege inbox start. De seed
+draait één keer per database (meta-sleutel `content_seed`) en schrijft nooit over
+bestaande aanvragen of berichten heen. Trainers en locaties worden alleen
+aangemaakt als die tabellen leeg zijn. Het aanbod wordt bij een nieuwe
+seedversie per slug bijgewerkt; eigen wijzigingen in het beheer blijven daarna
+staan.
+
+## Beheer toegankelijk maken
+
+Toegang wordt per account toegekend, nooit automatisch aan de eerste bezoeker:
+
+- lokaal: `ADMIN_SUBS=dev-user` (zie `.dev.vars.example`);
+- op de site: zet `ADMIN_EMAILS` (komma-gescheiden e-mailadressen) of
+  `ADMIN_SUBS` (Freebuff-account-ID's) als omgevingsvariabele/secret.
+
+Zonder die variabele geeft `/api/admin/*` een 403 met uitleg en toont `/beheer`
+een “geen toegang”-scherm. Publieke pagina's en formulieren blijven werken.
+
+## Uitrollen naar Freebuff Sites
+
+1. `sites_create`, daarna `sites_add_storage` voor D1 met de naam `DB`.
+2. `sites_enable_auth` (geef `http://localhost:5180` mee als lokale origin om
+   lokaal met een echt account te testen; kopieer de development-variabelen naar
+   `.dev.vars`).
+3. Zet `ADMIN_EMAILS`/`ADMIN_SUBS` in de omgeving van de site.
+4. `npm run build`, daarna `sites_deploy` met `deploy.json`.
+
+Deploy injecteert `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` en `APP_ORIGIN` en
+koppelt de `DB`-binding. Het databaseschema wordt bij het eerste API-verzoek
+aangemaakt (zie `src/worker/db.ts`); nieuwe kolommen worden daar veilig bijgezet.
+
+## Hoe aanvragen lopen
+
+1. Bezoeker kiest proefles of inschrijving, daarna een les uit het aanbod.
+2. Stap 2: leerling (naam, leeftijd, speelervaring).
+3. Stap 3: gewenste startdatum in de agenda en een voorkeursmoment.
+4. Stap 4: contactpersoon (bij minderjarigen verplicht ouder/verzorger), privacy,
+   controle en versturen.
+5. De server valideert opnieuw, weigert cross-origin posts, honeypot-spam en
+   dubbele aanvragen binnen 24 uur, en begrenst herhaald posten (6 per 10 minuten
+   per adres). De bevestiging toont het referentienummer (`PL-…` proefles,
+   `IN-…` inschrijving). Er wordt **geen** e-mail verstuurd: de app zegt alleen
+   dat de aanvraag is ontvangen.
+
+In `/beheer/aanvragen` filter je op status, soort, zoekterm en datum, en werk je
+per aanvraag de status bij (nieuw → in behandeling → bevestigd/afgewezen/
+geannuleerd) met een interne notitie. Elke statuswijziging wordt in
+`request_events` vastgelegd. Contactberichten staan in `/beheer/berichten`.
+
+## Waar dingen staan
+
+- `src/worker/` — Hono-API. `db.ts` schema en queries, `seed.ts` startcontent,
+  `auth.ts` login/beheercontrole, `routes/public.ts` openbare endpoints,
+  `routes/admin.ts` beheer.
+- `src/app/` — React-app. `pages/*` publiek, `pages/admin/*` beheer,
+  `components/ui.tsx` basiscomponenten, `lib/api.ts` data-hooks (TanStack Query).
+- `src/app/components/Brand.tsx` — woordmerk met het tennisballogo en de
+  gedeelde tennisbalgeometrie.
+- `src/shared/` — types en validatie, gedeeld door client en server.
+- `src/site.ts` — bedrijfsgegevens en navigatie.
+- `src/styles.css` — design tokens (kleuren, typografie, radii, schaduwen).
+
+## Privacy en beveiliging
+
+- Alleen nodige persoonsgegevens: leerling, contactpersoon, e-mail, optioneel
+  telefoonnummer en een vrije toelichting. Geen geboortedatum, BSN of medische
+  gegevens.
+- Alle `/api/admin/*`-routes vereisen een sessie én een bevoegd account;
+  leerlinggegevens staan nooit op een publieke pagina of in een gedeelde cache.
+- Mutaties moeten same-origin zijn; antwoorden met persoonsgegevens krijgen
+  `Cache-Control: private, no-store`.
+- Formulieren zijn openbaar (geen account nodig) maar alleen vanaf deze site te
+  versturen.
+- Er is geen e-mail-, betaal- of nieuwsbriefkoppeling: die zijn niet
+  geconfigureerd en worden dus ook niet gesuggereerd.
+
+## Getest
+
+Via de browser (1440, 768 en 390 px) en met HTTP-verzoeken: alle publieke routes
+en beheerschermen, de vierstaps-aanvraag met agendakeuze en deep links vanuit een
+les, de ouder/verzorger-plicht onder 18, het contactformulier, bevestigingen,
+validatiefouten, dubbele aanvragen, rate limiting, cross-origin weigering,
+inloggen/geen-toegang in het beheer, statuswijzigingen met historie, en het
+bewerken van lessen (inclusief lestijden), trainers en locaties. Contrast,
+kopstructuur, labels en toetsenbordfocus zijn gecontroleerd; `npm run typecheck`
+en `npm run build` zijn schoon en de gebouwde Worker is apart in workerd getest.

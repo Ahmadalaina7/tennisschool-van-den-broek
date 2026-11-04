@@ -1,0 +1,66 @@
+import { useEffect } from 'react'
+import { Link, Outlet, useLocation } from 'react-router'
+import { ArrowRight, Phone } from 'lucide-react'
+
+import { site } from '../../site'
+import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from './SiteHeader'
+import { buttonClass } from './ui'
+
+function useScrollReset() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname])
+}
+
+/**
+ * Op mobiel is er in de kop geen ruimte voor de proeflesknop. Deze balk houdt
+ * de belangrijkste actie binnen duimbereik. Op het aanvraag- en contactformulier
+ * is die actie overbodig en verdwijnt de balk, net als in het beheer.
+ */
+function MobileCta() {
+  const { pathname } = useLocation()
+  if (pathname.startsWith('/aanvragen') || pathname.startsWith('/contact') || pathname.startsWith('/beheer')) return null
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div className="mx-auto flex max-w-[520px] items-center gap-2">
+        <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'flex-1')}>
+          Proefles aanvragen
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        <a
+          href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
+          aria-label={`Bel ${site.phone}`}
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-ink transition-colors duration-200 hover:border-court hover:text-court"
+        >
+          <Phone className="size-4" aria-hidden />
+        </a>
+      </div>
+    </div>
+  )
+}
+
+export function SiteLayout() {
+  useScrollReset()
+  const { pathname } = useLocation()
+  return (
+    <div className="flex min-h-dvh flex-col pb-[84px] lg:pb-0">
+      <a
+        href="#inhoud"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-field focus:bg-ink focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:text-white"
+      >
+        Naar de inhoud
+      </a>
+      <SiteHeader />
+      <main id="inhoud" className="flex-1">
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
+      </main>
+      <SiteFooter />
+      <MobileCta />
+    </div>
+  )
+}

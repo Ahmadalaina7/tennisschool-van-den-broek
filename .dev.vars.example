@@ -1,0 +1,13 @@
+# Kopieer naar .dev.vars voor lokale ontwikkeling.
+#
+# Zonder FREEBUFF_CLIENT_ID draait de app op localhost met één lokale
+# ontwikkelgebruiker (sub: dev-user); die is hieronder als beheerder aangemerkt.
+# Met de development-variabelen uit sites_enable_auth log je lokaal in met je
+# echte Freebuff-account. Zet dan je eigen e-mailadres of sub in ADMIN_EMAILS
+# of ADMIN_SUBS.
+ADMIN_SUBS=dev-user
+ADMIN_EMAILS=
+
+FREEBUFF_CLIENT_ID=
+FREEBUFF_ISSUER=https://freebuff.com/oidc
+APP_ORIGIN=http://localhost:5180
