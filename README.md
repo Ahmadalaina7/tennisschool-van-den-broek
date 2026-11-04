@@ -12,7 +12,7 @@ positionering staat in de teksten van de homepage, `/over-ons`, `/aanbod` en
 
 > **Herkomst van de gegevens.** Naam, adres, telefoonnummer, KvK-nummer en regio
 > komen uit het handelsregister (KvK 22031551) en de openbare bedrijfsvermeldingen
-> van de school in Vlissingen. Het **e-mailadres is nog een invulveld** en de
+> van de school in Vlissingen, met het e-mailadres van de trainer. Alleen de
 > **tarieven en lestijden zijn nog niet aangeleverd**: die staan op “op aanvraag”.
 > Vul ze aan in `/beheer` en in [src/site.ts](src/site.ts) voordat je live gaat.
 >

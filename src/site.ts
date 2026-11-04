@@ -1,9 +1,8 @@
 /**
  * Eén plek voor alle bedrijfsgegevens van de tennisschool.
  *
- * Let op: de contactgegevens hieronder zijn voorbeeldgegevens om de site
- * compleet te kunnen tonen (het e-mailadres is bewust nog een invulveld).
- * Vervang ze door de echte gegevens van de trainer voordat je live gaat.
+ * Dit zijn de echte gegevens van de school; alleen tarieven en lestijden staan
+ * bewust op "op aanvraag", omdat de trainer die per leerling afstemt.
  */
 export const site = {
   /** Naam van de tennisschool; "Tennisschool" staat al als label boven de naam. */
@@ -14,7 +13,7 @@ export const site = {
   region: 'Op de baan die jij kiest',
   /** Eén zin die de school typeert. */
   tagline: 'Tennisles met een plan, van eerste bal tot wedstrijdpunt.',
-  email: '[E-MAILADRES]',
+  email: 'vdbroek2026@outlook.com',
   phone: '0118 462 806',
   address: 'Gerbrandystraat 89',
   postalCity: '4384 ND Vlissingen',
@@ -29,7 +28,7 @@ export const site = {
 
 export type SiteConfig = typeof site
 
-/** True als een waarde nog een invulveld is, zoals "[E-MAILADRES]". */
+/** True als een waarde nog een invulveld is, zoals "[ADRES]". */
 export function isPlaceholder(value: string | null | undefined): boolean {
   return typeof value === 'string' && /\[[^\]]+\]/.test(value)
 }
