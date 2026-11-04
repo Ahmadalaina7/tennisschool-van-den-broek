@@ -133,7 +133,7 @@ export function Contact() {
                   automatische bevestigingsmail verstuurd; bewaar je referentie.
                 </p>
                 <p className="mt-5 text-[11.5px] uppercase tracking-[0.12em] text-faint">Referentie</p>
-                <p className="font-display text-[24px] font-semibold tabular tracking-[0.02em]">{reference}</p>
+                <p className="font-display text-[24px] font-semibold tabular display-tracking-wide">{reference}</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     type="button"

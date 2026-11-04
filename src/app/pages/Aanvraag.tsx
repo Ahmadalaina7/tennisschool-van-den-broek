@@ -478,7 +478,7 @@ export function Aanvraag() {
 
           <div className="mt-7 rounded-card border border-line bg-surface p-5 sm:p-6">
             <p className="text-[11.5px] uppercase tracking-[0.12em] text-faint">Aanvraagnummer</p>
-            <p className="mt-1 font-display text-[26px] font-semibold tabular tracking-[0.02em] text-ink">{receipt.reference}</p>
+            <p className="mt-1 font-display text-[26px] font-semibold tabular display-tracking-wide text-ink">{receipt.reference}</p>
             <dl className="mt-5 divide-y divide-line border-t border-line text-[13.5px]">
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-muted">Soort</dt>

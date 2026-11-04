@@ -548,3 +548,26 @@ a:hover > svg.lucide-arrow-up-right {
     filter: none;
   }
 }
+
+/* ---------- Letterafstand ---------- */
+
+/* Fraunces verdraagt veel minder knijpen dan een grotesk. Deze regel staat
+   buiten de lagen, zodat hij de tracking-utilities op koppen overschrijft en
+   de letters elkaar nergens meer raken. */
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  letter-spacing: -0.018em;
+}
+
+/* De heldekop moet op één regel blijven, daar hoort iets meer spanning bij. */
+.hero-copy h1 {
+  letter-spacing: -0.032em;
+}
+
+/* Doorlopende nummers, zoals een aanvraagnummer, houden juist veel ruimte. */
+.font-display.display-tracking-wide {
+  letter-spacing: 0.02em;
+}

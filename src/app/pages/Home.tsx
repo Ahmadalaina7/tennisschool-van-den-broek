@@ -152,7 +152,7 @@ export function Home() {
         <div className="hero-copy hero-enter max-w-[48rem]">
           <p className="eyebrow">Tennisschool · Jouw baan</p>
 
-          <h1 className="mt-4 font-display text-[clamp(1.7rem,10.9cqi,4.6rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-balance text-ink">
+          <h1 className="mt-4 font-display text-[clamp(1.7rem,10.5cqi,4.45rem)] font-semibold leading-[0.94] tracking-[-0.032em] text-balance text-ink">
             <span className="sr-only">Tennisschool </span>
             <span className="text-clay">R.W.</span> van den Broek
           </h1>
