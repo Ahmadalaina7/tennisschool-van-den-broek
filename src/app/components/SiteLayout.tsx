@@ -15,7 +15,7 @@ function useScrollReset() {
 }
 
 /**
- * Op mobiel is er in de kop geen ruimte voor de proeflesknop. Deze balk houdt
+ * Op mobiel is er in de kop geen ruimte voor de aanvraagknop. Deze balk houdt
  * de belangrijkste actie binnen duimbereik. Op het aanvraag- en contactformulier
  * is die actie overbodig en verdwijnt de balk, net als in het beheer.
  */
@@ -27,7 +27,7 @@ function MobileCta() {
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
       <div className="mx-auto flex max-w-[520px] items-center gap-2">
         <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'flex-1')}>
-          Proefles aanvragen
+          Plan je tennisles
           <ArrowRight className="size-4" aria-hidden />
         </Link>
         <a

@@ -12,7 +12,7 @@ import { buttonClass, PlaceholderNotice, Tag } from '../components/ui'
 const PILLARS = [
   {
     title: 'Geen contributie',
-    body: 'Je betaalt per proefles of per blok. Geen jaarlijks lidmaatschap en geen kosten voor een club waar je niet speelt.',
+    body: 'Je betaalt per les of per blok. Geen jaarlijks lidmaatschap en geen kosten voor een club waar je niet speelt.',
   },
   {
     title: 'Eén aanspreekpunt',
@@ -20,13 +20,13 @@ const PILLARS = [
   },
   {
     title: 'Instappen wanneer het past',
-    body: 'Eerst een proefles, daarna beslissen. Beginnen halverwege een blok is in overleg mogelijk.',
+    body: 'Je plant les voor les; beginnen halverwege een blok is in overleg mogelijk.',
   },
 ]
 
 const STEPS = [
   {
-    title: 'Kies een les of proefles',
+    title: 'Kies je les',
     body: 'Bekijk het aanbod en kies de vorm die past: jeugd of volwassenen, groep of privé, clinic of kamp.',
   },
   {
@@ -46,9 +46,9 @@ const FAQ = [
       'Nee. Tennisschool R.W. van den Broek is een zelfstandige school: je hoeft geen lid te zijn van een club en betaalt geen contributie. Je boekt de les rechtstreeks bij de trainer. Speel je al bij een vereniging, dan kun je daar gewoon lid blijven.',
   },
   {
-    question: 'Hoe vraag ik een proefles aan?',
+    question: 'Hoe plan ik een tennisles?',
     answer:
-      'Via het aanvraagformulier kies je “proefles”, de les die je wilt proberen en een voorkeursdatum in de agenda. Je ontvangt direct een aanvraagnummer op het scherm. De trainer neemt daarna contact op om het moment te bevestigen.',
+      'Via het aanvraagformulier kies je “tennisles”, de les die je wilt volgen en een voorkeursdatum in de agenda. Je ontvangt direct een aanvraagnummer op het scherm. De trainer neemt daarna contact op om het moment te bevestigen.',
   },
   {
     question: 'Is mijn voorkeursdatum al een afspraak?',
@@ -91,7 +91,7 @@ const MARQUEE = [
   'Jeugdlessen',
   'Volwassenen',
   'Privéles',
-  'Proefles',
+  'Losse les',
   'Clinic',
   'Tenniskamp',
   'Op jouw baan',
@@ -168,7 +168,7 @@ export function Home() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
-              Proefles aanvragen
+              Plan je tennisles
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link to="/aanbod" className={buttonClass('secondary', 'lg')}>
@@ -177,7 +177,7 @@ export function Home() {
           </div>
 
           <ul className="mt-9 flex flex-wrap gap-2">
-            {['Jeugd en volwassenen', 'Groeps- en privéles', 'Geen lidmaatschap nodig', 'Proefles mogelijk'].map((item) => (
+            {['Jeugd en volwassenen', 'Groeps- en privéles', 'Geen lidmaatschap nodig', 'Losse les mogelijk'].map((item) => (
               <li key={item}>
                 <Tag tone={item === 'Geen lidmaatschap nodig' ? 'ball' : 'neutral'}>{item}</Tag>
               </li>
@@ -340,7 +340,7 @@ export function Home() {
               Zo werkt een aanvraag
             </h2>
             <p className="mt-3 max-w-[38ch] text-[14.5px] leading-[1.7] text-muted">
-              Je vraagt online aan, de trainer bevestigt. Geen account nodig om een proefles te vragen.
+              Je vraagt online aan, de trainer bevestigt. Geen account nodig om een tennisles te plannen.
             </p>
             <Link
               to="/aanvragen?type=proefles"
@@ -371,16 +371,16 @@ export function Home() {
         <div className="on-dark overflow-hidden rounded-[24px] bg-court px-6 py-10 text-white sm:px-10 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Tag tone="ball">Proefles</Tag>
+              <Tag tone="ball">Tennisles</Tag>
               <h2 className="mt-5 max-w-[18ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
-                Eerst meespelen, dan beslissen.
+                Kies je les, plan je moment.
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/70">
                 Niets vastleggen, geen lidmaatschap. Je geeft een dag door, de trainer bevestigt het moment.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
-                  Proefles aanvragen
+                  Plan je tennisles
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link

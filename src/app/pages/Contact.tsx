@@ -22,7 +22,7 @@ import { cx } from '../lib/cx'
 
 const SUBJECTS = [
   'Vraag over het aanbod',
-  'Proefles of inschrijving',
+  'Tennisles of inschrijving',
   'Clinic of kamp voor een groep',
   'Iets anders',
 ]
@@ -99,7 +99,7 @@ export function Contact() {
     <>
       <PageMeta
         title="Contact"
-        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over lessen, clinics of een proefles.`}
+        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over lessen, clinics of een losse les.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">
@@ -110,7 +110,7 @@ export function Contact() {
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
             Vraag over het aanbod, een clinic voor een groep of iets anders? Stuur een bericht; je krijgt antwoord per
-            e-mail of telefoon. Voor een proefles kun je direct een moment in de agenda kiezen. Je hoeft geen lid te zijn van
+            e-mail of telefoon. Voor een tennisles plan je direct een moment in de agenda. Je hoeft geen lid te zijn van
             een vereniging.
           </p>
         </div>
@@ -148,7 +148,7 @@ export function Contact() {
                     Nieuw bericht
                   </button>
                   <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                    Proefles aanvragen
+                    Plan je tennisles
                   </Link>
                 </div>
               </div>

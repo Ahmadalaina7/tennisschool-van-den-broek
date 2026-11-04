@@ -18,10 +18,10 @@ const ITEMS: AccordionItem[] = [
     ),
   },
   {
-    question: 'Hoe vraag ik een proefles aan?',
+    question: 'Hoe plan ik een tennisles?',
     answer: (
       <>
-        Kies in het formulier “proefles”, de les die je wilt proberen en een voorkeursdag in de agenda. Daarna vul je per
+        Kies in het formulier “tennisles”, de les die je wilt volgen en een voorkeursdag in de agenda. Daarna vul je per
         deelnemer de naam, leeftijd en speelervaring in, geef je door waar je wilt trainen en laat je je contactgegevens achter. Je ziet
         direct een aanvraagnummer op het scherm; bewaar dat nummer als je later iets wilt vragen.
       </>
@@ -72,7 +72,7 @@ const ITEMS: AccordionItem[] = [
     question: 'Heb ik een account nodig?',
     answer: (
       <>
-        Nee. Een proefles of inschrijving vraag je aan zonder account. Alleen medewerkers van de school loggen in op het
+        Nee. Een tennisles of inschrijving vraag je aan zonder account. Alleen medewerkers van de school loggen in op het
         beheer om aanvragen te behandelen.
       </>
     ),
@@ -91,7 +91,7 @@ const ITEMS: AccordionItem[] = [
     ),
   },
   {
-    question: 'Kan ik me inschrijven zonder proefles?',
+    question: 'Kan ik me inschrijven zonder eerst een losse les?',
     answer: (
       <>
         Ja. Kies “inschrijving” in het formulier als je al weet welke les je wilt volgen. Geef je speelervaring en een
@@ -133,7 +133,7 @@ export function Faq() {
     <>
       <PageMeta
         title="Veelgestelde vragen"
-        description="Antwoorden over proeflessen, inschrijven, niveaus, gegevens en de afhandeling van aanvragen."
+        description="Antwoorden over tennislessen, inschrijven, niveaus, gegevens en de afhandeling van aanvragen."
       />
 
       <section className="container-page pt-10 sm:pt-14">
@@ -161,7 +161,7 @@ export function Faq() {
             <Accordion items={ITEMS} />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Proefles aanvragen
+                Plan je tennisles
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/aanbod" className={buttonClass('ghost', 'md')}>

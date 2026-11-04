@@ -93,7 +93,7 @@ export function AdminOverview() {
                 <CalendarCheck className="mx-auto size-5 text-faint" aria-hidden />
                 <p className="mt-3 text-[13.5px] font-medium text-ink">Nog geen aanvragen</p>
                 <p className="mt-1 text-[12.5px] text-muted">
-                  Zodra iemand een proefles of inschrijving aanvraagt, verschijnt die hier.
+                  Zodra iemand een tennisles of inschrijving aanvraagt, verschijnt die hier.
                 </p>
               </div>
             ) : (

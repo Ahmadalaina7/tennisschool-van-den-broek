@@ -208,7 +208,7 @@ export const FORMAT_LABELS: Record<Format, string> = {
   prive: 'Privéles',
   clinic: 'Clinic',
   kamp: 'Kamp',
-  proefles: 'Proefles',
+  proefles: 'Losse les',
 }
 
 export const STATUS_LABELS: Record<RequestStatus, string> = {

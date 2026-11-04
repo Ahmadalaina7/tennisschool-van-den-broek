@@ -12,7 +12,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-03'
+const SEED_VERSION = 'live-2026-11-04'
 
 type Starter = {
   slug: string
@@ -77,13 +77,13 @@ const PROGRAMMES: Starter[] = [
   },
   {
     slug: 'proefles',
-    title: 'Proefles',
+    title: 'Losse les',
     audience: 'alle',
     level: 'alle',
     format: 'proefles',
-    summary: 'Eén les meemaken voordat je beslist.',
+    summary: 'Eén losse les, zonder verdere verplichting.',
     description:
-      'Je maakt kennis met de baan en de trainer en speelt direct mee. Je hoeft nog niets vast te leggen; na de proefles beslis je of je doorgaat.',
+      'Je boekt één les op de baan die jij kiest en speelt meteen mee. Daarna beslis je rustig of je een reeks wilt.',
     schedule: null,
     durationMin: null,
     priceCents: null,

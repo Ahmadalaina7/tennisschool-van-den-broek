@@ -50,7 +50,7 @@ export function Privacy() {
               <p>De website kent drie soorten formulieren en daarbij horende gegevens:</p>
               <ul className="space-y-2 pl-5">
                 <li className="list-disc">
-                  <strong>Aanvraag proefles of inschrijving:</strong> naam van de leerling, leeftijd (nodig voor de
+                  <strong>Aanvraag tennisles of inschrijving:</strong> naam van de leerling, leeftijd (nodig voor de
                   jeugdindeling), speelervaring, gewenste startdatum, voorkeursmoment, optionele toelichting, naam, e-mailadres
                   en eventueel telefoonnummer van de contactpersoon, of je ouder of verzorger bent, en het moment waarop je
                   akkoord ging met deze verklaring. Daarnaast wordt een aanvraagnummer aangemaakt en het tijdstip van
@@ -75,14 +75,14 @@ export function Privacy() {
 
             <Section id="doel" title="Waarom we ze verwerken">
               <ul className="space-y-2 pl-5">
-                <li className="list-disc">Om je proefles- of inschrijvingsaanvraag te beoordelen en te bevestigen.</li>
+                <li className="list-disc">Om je tennisles- of inschrijvingsaanvraag te beoordelen en te bevestigen.</li>
                 <li className="list-disc">Om contact met je op te nemen over die aanvraag of je vraag.</li>
                 <li className="list-disc">Om de administratie van de school bij te houden, bijvoorbeeld welke aanvragen lopen.</li>
                 <li className="list-disc">Om de website en de beheeromgeving te beveiligen tegen misbruik.</li>
               </ul>
               <p>
                 De gegevens zijn nodig om je aanvraag te kunnen behandelen; zonder die gegevens kan de school geen plek of
-                proefles bevestigen.
+                les bevestigen.
               </p>
             </Section>
 

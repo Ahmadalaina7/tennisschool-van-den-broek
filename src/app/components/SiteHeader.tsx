@@ -89,7 +89,7 @@ export function SiteHeader() {
             Contact
           </Link>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
-            Proefles aanvragen
+            Plan je tennisles
             <ArrowRight className="size-4" aria-hidden />
           </Link>
           <button
@@ -158,7 +158,7 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className={buttonClass('primary', 'lg', 'w-full')}
               >
-                Proefles aanvragen
+                Plan je tennisles
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link

@@ -143,7 +143,7 @@ export function ProgrammeDetail() {
                 to={`/aanvragen?type=proefles&programme=${programme.slug}`}
                 className={buttonClass('secondary', 'md', 'mt-2 w-full')}
               >
-                Eerst een proefles
+                Plan een tennisles
               </Link>
 
               <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[12.5px] text-muted">

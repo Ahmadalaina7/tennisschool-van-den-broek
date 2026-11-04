@@ -11,7 +11,7 @@ const FACTS = [
   { label: 'Vorm', value: 'Zelfstandige tennisschool' },
   { label: 'Lidmaatschap', value: 'Niet nodig' },
   { label: 'Voor wie', value: 'Jeugd en volwassenen' },
-  { label: 'Eerste stap', value: 'Proefles' },
+  { label: 'Eerste stap', value: 'Losse les' },
 ]
 
 export function OverOns() {
@@ -66,7 +66,7 @@ export function OverOns() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Proefles aanvragen
+                Plan je tennisles
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/aanbod" className={buttonClass('secondary', 'md')}>
@@ -198,13 +198,13 @@ Waar je speelt en hoe je de baan kiest
 
       <section className="container-page mt-20">
         <div className="rounded-[24px] border border-line bg-surface px-6 py-8 shadow-soft sm:px-9">
-          <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">Eerst kennismaken?</h2>
+          <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">Klaar om te beginnen?</h2>
           <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-muted">
-            Een proefles is de rustigste manier om te zien of de les bij je past, zonder lid te worden. Je geeft een
+            Je plant een losse les of schrijft je meteen in voor een reeks, zonder lid te worden. Je geeft een
             voorkeursdag door; de trainer bevestigt het moment.
           </p>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-5')}>
-            Proefles aanvragen
+            Plan je tennisles
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>

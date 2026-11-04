@@ -23,9 +23,9 @@ export const SLOT_OPTIONS = [
 
 export const REQUEST_TYPES: Record<RequestType, { label: string; short: string; blurb: string }> = {
   proefles: {
-    label: 'Proefles aanvragen',
-    short: 'Proefles',
-    blurb: 'Eén les meemaken voordat je beslist.',
+    label: 'Plan je tennisles',
+    short: 'Tennisles',
+    blurb: 'Eén losse les op de baan die jij kiest.',
   },
   inschrijving: {
     label: 'Inschrijven voor een les',
@@ -86,7 +86,7 @@ export function validateRequest(input: RequestInput): Validated<{
 }> {
   const errors: Errors = {}
   const type = input.type === 'inschrijving' ? 'inschrijving' : input.type === 'proefles' ? 'proefles' : null
-  if (!type) errors.type = 'Kies of je een proefles wilt of je wilt inschrijven.'
+  if (!type) errors.type = 'Kies of je een tennisles wilt plannen of je wilt inschrijven.'
 
   const programmeId = clean(input.programmeId)
   if (!programmeId) errors.programmeId = 'Kies een les uit het aanbod.'

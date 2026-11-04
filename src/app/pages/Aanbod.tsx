@@ -30,7 +30,7 @@ const FORMAT_OPTIONS: { value: FormatFilter; label: string }[] = [
   { value: 'alle', label: 'Alle vormen' },
   { value: 'groep', label: 'Groep' },
   { value: 'prive', label: 'Privé' },
-  { value: 'proefles', label: 'Proefles' },
+  { value: 'proefles', label: 'Losse les' },
   { value: 'clinic', label: 'Clinic' },
   { value: 'kamp', label: 'Kamp' },
 ]
@@ -96,7 +96,7 @@ export function Aanbod() {
     <>
       <PageMeta
         title="Lessen en aanbod"
-        description={`Bekijk het lesaanbod van tennisschool ${site.name}: jeugdlessen, volwassenenlessen, privélessen, clinics, kampen en proeflessen.`}
+        description={`Bekijk het lesaanbod van tennisschool ${site.name}: jeugdlessen, volwassenenlessen, privélessen, clinics, kampen en losse lessen.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">
@@ -158,7 +158,7 @@ export function Aanbod() {
       </section>
 
       <section className="container-page mt-8" aria-label="Lessen">
-        <h2 className="sr-only">Lessen en proeflessen</h2>
+        <h2 className="sr-only">Lessen en lesvormen</h2>
         {content.isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -202,13 +202,13 @@ export function Aanbod() {
                 Nog niet zeker welke les past?
               </h2>
               <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed text-muted">
-                Vraag een proefles aan of beschrijf je situatie in het contactformulier. De school denkt mee over niveau en
+                Plan een losse tennisles of beschrijf je situatie in het contactformulier. De school denkt mee over niveau en
                 groepsindeling.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Proefles aanvragen
+                Plan je tennisles
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={buttonClass('secondary', 'md')}>

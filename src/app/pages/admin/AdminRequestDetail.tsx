@@ -128,7 +128,7 @@ export function AdminRequestDetail() {
             <span className="text-[12px] tabular text-faint">{request.reference}</span>
             <StatusPill status={request.status} label={STATUS_LABELS[request.status]} />
             <Tag tone={request.type === 'proefles' ? 'clay' : 'court'}>
-              {request.type === 'proefles' ? 'Proefles' : 'Inschrijving'}
+              {request.type === 'proefles' ? 'Tennisles' : 'Inschrijving'}
             </Tag>
             {request.participants.length > 1 ? <Tag>{request.participants.length} personen</Tag> : null}
             {request.isGuardian ? <Tag>Ouder/verzorger</Tag> : null}

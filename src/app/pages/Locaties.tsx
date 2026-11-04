@@ -71,7 +71,7 @@ export function Locaties() {
             </ul>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Proefles aanvragen
+                Plan je tennisles
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={buttonClass('secondary', 'md')}>

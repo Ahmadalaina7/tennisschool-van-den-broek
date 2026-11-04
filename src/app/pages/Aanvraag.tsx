@@ -552,15 +552,15 @@ export function Aanvraag() {
   return (
     <>
       <PageMeta
-        title="Proefles of inschrijving aanvragen"
-        description={`Vraag online een proefles of inschrijving aan bij tennisschool ${site.name}. Kies een les, geef een voorkeursdag door en laat je gegevens achter.`}
+        title="Tennisles of inschrijving aanvragen"
+        description={`Vraag online een tennisles of inschrijving aan bij tennisschool ${site.name}. Kies een les, geef een voorkeursdag door en laat je gegevens achter.`}
       />
 
       <div className="container-page pt-10 sm:pt-14">
         <div className="max-w-[62ch]">
           <Tag tone="court">Aanvraag</Tag>
           <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-            Proefles of inschrijving
+            Tennisles of inschrijving
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
             Vier korte stappen. Je gegevens gaan alleen naar de school; er is geen account nodig.
@@ -633,7 +633,7 @@ export function Aanvraag() {
               </h2>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
                 {step === 0
-                  ? 'Kies een proefles of een inschrijving, en de les die je wilt volgen.'
+                  ? 'Kies een losse tennisles of een inschrijving, en de les die je wilt volgen.'
                   : step === 1
                     ? 'Zo kan de school de aanvraag goed beoordelen en de juiste groep voorstellen.'
                     : step === 2
