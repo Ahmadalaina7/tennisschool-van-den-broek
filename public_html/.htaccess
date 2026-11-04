@@ -41,8 +41,9 @@ AddType image/webp .webp
   RewriteRule ^api/ - [L]
 
   # Alle andere paden zijn React-routerroutes: index.html serveren, anders
-  # geeft een verversing op /aanbod een 404.
-  RewriteRule . /index.html [L]
+  # geeft een verversing op /aanbod een 404. Relatief, zodat dit ook klopt als
+  # de site via /public_html/ bereikt wordt in plaats van als document root.
+  RewriteRule . index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>

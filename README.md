@@ -104,8 +104,13 @@ aangemaakt (zie `src/worker/db.ts`); nieuwe kolommen worden daar veilig bijgezet
 
 De map [public_html](public_html) in deze repo is de kant-en-klare site: de
 gebouwde `index.html`, `assets/`, `images/`, `favicon.svg` en de `.htaccess`.
-Zet de document root van het (sub)domein op `public_html` en klaar. Een git
-deploy op Plesk werkt daarmee zonder Node of build op de server.
+Een git deploy op Plesk werkt daarmee zonder Node of build op de server.
+
+De `.htaccess` in de hoofdmap van de repo stuurt elke aanvraag door naar
+`public_html/`. Daardoor werkt de site ook als de document root van het domein
+de repo zelf is, zonder dat je die hoeft te verzetten; de broncode blijft dan
+buiten bereik. Zet je de document root wél op `public_html`, dan is die
+hoofdmap-`.htaccess` niet nodig en doet hij niets.
 
 Na een wijziging in de bron maak je die map opnieuw met:
 

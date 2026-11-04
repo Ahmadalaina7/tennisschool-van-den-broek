@@ -9,7 +9,10 @@ De map `public_html/` in de repo is de kant-en-klare site. Daar zit alles in:
 
 ## Document root
 
-Zet de document root van het (sub)domein op de map `public_html`:
+Er zijn twee routes. De repo lost de tweede zelf op met de `.htaccess` in de
+hoofdmap: die stuurt elke aanvraag naar `public_html/`.
+
+**Route A, schoon:** zet de document root van het (sub)domein op `public_html`:
 
 - Plesk Obsidian: Websites & Domains → kies het domein → **Document root** →
   `public_html`. Bij een abonnement staat die knop soms onder *Hosting &
@@ -18,9 +21,13 @@ Zet de document root van het (sub)domein op de map `public_html`:
   kopieer ze naar de bestaande document root (meestal `httpdocs`), zodat
   `index.html` daar direct staat.
 
-Wat je **niet** moet doen: de repo-root als document root laten staan. Dan
-serveert de server de broncode: `index.html` verwijst naar `/src/main.tsx`, de
-browser weigert dat bestand uit te voeren en je houdt een witte pagina.
+**Route B, zonder iets te verzetten:** laat de document root op de repo staan.
+De `.htaccess` in de hoofdmap van de repo stuurt dan alles naar `public_html/`,
+zodat de gebouwde site verschijnt en de broncode niet meer te downloaden is.
+
+Zonder een van beide routes serveert de server de broncode: `index.html`
+verwijst naar `/src/main.tsx`, de browser weigert dat bestand uit te voeren en je
+houdt een witte pagina.
 
 ## Git-deploy
 

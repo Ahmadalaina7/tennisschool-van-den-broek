@@ -1,0 +1,23 @@
+# De document root van dit domein is de repo zelf. De gebouwde site staat in
+# public_html/, dus elke aanvraag wordt daarnaartoe gestuurd. Zo werkt de site
+# ook zonder de document root te verzetten, en is de broncode niet meer
+# rechtstreeks te downloaden.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # /api/* hoort bij de Worker-API. Die draait op Plesk niet: laat het pad met
+  # rust zodat de server zelf 404 geeft.
+  RewriteRule ^api/ - [L]
+
+  # Alleen aanvragen buiten public_html/ omleiden; anders lus je door.
+  RewriteCond %{REQUEST_URI} !^/public_html/
+
+  # Bestaand bestand in de build: direct serveren.
+  RewriteCond %{DOCUMENT_ROOT}/public_html%{REQUEST_URI} -f
+  RewriteRule ^(.*)$ /public_html/$1 [L]
+
+  # Alle andere paden zijn React-routerroutes: de gebouwde index.html serveren.
+  RewriteCond %{REQUEST_URI} !^/public_html/
+  RewriteRule ^ /public_html/index.html [L]
+</IfModule>
