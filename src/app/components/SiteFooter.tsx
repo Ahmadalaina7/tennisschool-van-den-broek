@@ -7,7 +7,7 @@ import { PlaceholderNotice } from './ui'
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark mt-24 bg-court-deep text-white/70">
+    <footer className="on-dark mt-24 border-t border-white/10 bg-court-deep text-white/70">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
         <div className="max-w-sm">
           <Brand tone="light" />

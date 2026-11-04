@@ -9,7 +9,8 @@ type Size = 'sm' | 'md' | 'lg'
 const VARIANT: Record<Variant, string> = {
   primary:
     'bg-clay text-white shadow-[0_10px_26px_-12px_rgba(178,68,31,0.65)] hover:bg-clay-deep hover:shadow-[0_14px_30px_-12px_rgba(178,68,31,0.7)]',
-  secondary: 'border border-line-strong bg-surface text-ink shadow-[0_1px_2px_rgba(13,20,17,0.04)] hover:border-court hover:text-court',
+  secondary:
+    'border border-line-strong bg-surface text-ink shadow-[0_1px_2px_rgba(13,20,17,0.04),inset_0_1px_0_oklch(1_0_0/0.8)] hover:border-court hover:text-court',
   dark: 'bg-court text-white shadow-[0_12px_28px_-16px_rgba(10,42,29,0.8)] hover:bg-court-deep',
   ghost: 'text-ink hover:bg-paper-deep',
   quiet: 'text-muted hover:text-ink',

@@ -157,7 +157,7 @@ export function Home() {
             <span className="text-clay">R.W.</span> van den Broek
           </h1>
 
-          <p className="mt-5 text-[clamp(1.2rem,2.6vw,1.55rem)] font-medium leading-snug tracking-[-0.02em] text-ink-soft">
+          <p className="mt-5 font-display text-[clamp(1.25rem,2.6vw,1.6rem)] font-normal leading-[1.25] tracking-[-0.01em] text-ink-soft">
             Tennisles zonder lidmaatschap.
           </p>
 
@@ -368,12 +368,19 @@ export function Home() {
       </section>
 
       <section className="container-page mt-20 sm:mt-24">
-        <div className="on-dark overflow-hidden rounded-[24px] bg-court px-6 py-10 text-white sm:px-10 sm:py-14">
+        <div className="on-dark relative overflow-hidden rounded-[24px] bg-court px-6 py-10 text-white ring-1 ring-white/10 ring-inset sm:px-10 sm:py-14">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -top-32 -right-24 size-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgb(215_229_106/0.16),transparent_65%)]"
+          />
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <Tag tone="ball">Tennisles</Tag>
+              {/* "plan je moment" blijft aan elkaar: anders staat "je" alleen
+                  aan het begin van de tweede regel. */}
               <h2 className="mt-5 max-w-[20ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
-                Kies je les, plan je moment.
+                Kies je les,{' '}
+                <span className="whitespace-nowrap">plan je moment.</span>
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/70">
                 Niets vastleggen, geen lidmaatschap. Je geeft een dag door, de trainer bevestigt het moment.
