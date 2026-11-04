@@ -3,20 +3,39 @@
 De site is één Cloudflare Worker met statische bestanden. Plesk serveert alleen
 de statische kant; de API (`/api/*`) en het beheer draaien daar niet.
 
-## Uploaden
+De map `public_html/` in de repo is de kant-en-klare site. Daar zit alles in:
+`index.html`, `assets/`, `images/`, `favicon.svg` en `.htaccess`. Opnieuw maken:
+`npm run build:plesk`.
 
-1. `npm run build`
-2. Open `dist/client` en upload **de inhoud** van die map naar de document root
-   van het (sub)domein, dus `index.html`, `assets/`, `images/` en `favicon.svg`
-   direct in bijvoorbeeld `httpdocs/`. Upload dus niet de map `dist` zelf en ook
-   niet de map `client`, want dan staat `index.html` één niveau te diep en blijft
-   de pagina leeg.
-3. Upload het bestand `.htaccess` uit deze map naar diezelfde document root.
-   Het zorgt voor de juiste bestandstypes, caching en voor het doorsturen van
-   routes als `/aanbod` naar `index.html`.
-4. Zorg dat de document root van het domein precies die map is. Staat de site in
-   een submap, bijvoorbeeld `/tennis/`, dan moeten de paden in `index.html`
-   aangepast worden; vraag dat na.
+## Document root
+
+Zet de document root van het (sub)domein op de map `public_html`:
+
+- Plesk Obsidian: Websites & Domains → kies het domein → **Document root** →
+  `public_html`. Bij een abonnement staat die knop soms onder *Hosting &
+  DNS* → *Document root*.
+- Of, als je dat niet kunt wijzigen: open `public_html`, selecteer alle items en
+  kopieer ze naar de bestaande document root (meestal `httpdocs`), zodat
+  `index.html` daar direct staat.
+
+Wat je **niet** moet doen: de repo-root als document root laten staan. Dan
+serveert de server de broncode: `index.html` verwijst naar `/src/main.tsx`, de
+browser weigert dat bestand uit te voeren en je houdt een witte pagina.
+
+## Git-deploy
+
+Staat er een Git-deployment op de map, zet die dan op `public_html` (of op de
+repo en kopieer daarna de map). Omdat de build in de repo zit, is na een pull
+geen `npm install` of build op de server nodig.
+
+## Bijwerken
+
+1. `npm run build:plesk`
+2. `public_html/` committen en pushen (of de map uploaden).
+3. In Plesk de Git-deploy uitvoeren of verversen met Ctrl+F5.
+
+De zip-variant blijft mogelijk: zip de inhoud van `public_html` en pak die uit in
+de document root.
 
 ## Wat er wel en niet werkt
 

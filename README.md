@@ -100,13 +100,23 @@ Deploy injecteert `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` en `APP_ORIGIN` en
 koppelt de `DB`-binding. Het databaseschema wordt bij het eerste API-verzoek
 aangemaakt (zie `src/worker/db.ts`); nieuwe kolommen worden daar veilig bijgezet.
 
-## Statisch hosten (Plesk)
+## Op Plesk zetten
 
-Plesk kan alleen de statische kant serveren: de inhoud van `dist/client` plus de
-`.htaccess` uit [deploy/plesk](deploy/plesk). Zonder die `.htaccess` geeft een
-verversing op `/aanbod` een 404, en met een verkeerde document root (de map
-`dist` in plaats van de inhoud van `dist/client`) blijft de pagina leeg. De API,
-de formulieren en `/beheer` werken daar niet; die hebben de Worker nodig.
+De map [public_html](public_html) in deze repo is de kant-en-klare site: de
+gebouwde `index.html`, `assets/`, `images/`, `favicon.svg` en de `.htaccess`.
+Zet de document root van het (sub)domein op `public_html` en klaar. Een git
+deploy op Plesk werkt daarmee zonder Node of build op de server.
+
+Na een wijziging in de bron maak je die map opnieuw met:
+
+```sh
+npm run build:plesk   # build + kopie naar public_html/
+```
+
+Zonder de `.htaccess` geeft een verversing op `/aanbod` een 404; zonder de juiste
+document root (bijvoorbeeld de repo-root in plaats van `public_html`) laadt de
+browser de broncode in plaats van de build en blijft de pagina wit. De API, de
+formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
 
 ## Hoe aanvragen lopen
 
