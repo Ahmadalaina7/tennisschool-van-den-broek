@@ -3,7 +3,9 @@
 @theme {
   /* Eén familie voor alles: Inter, zoals in het ontwerpsysteem. */
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Koppen in Fraunces, een zachte serif met karakter; Inter blijft voor de
+     interface zodat labels en cijfers strak en neutraal blijven. */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --color-ink: #0d1411;
   --color-ink-soft: #2f3b34;
@@ -31,6 +33,8 @@
   --shadow-soft: 0 1px 2px rgb(13 20 17 / 0.04), 0 18px 38px -34px rgb(13 20 17 / 0.55);
   --shadow-lift: 0 22px 44px -32px rgb(13 20 17 / 0.5);
   --shadow-glow: 0 10px 26px -12px rgb(178 68 31 / 0.6);
+  /* Rand als schaduw: past bij elke achtergrond en blijft dun en scherp. */
+  --shadow-ring: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.03);
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,9 +64,11 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.06;
+    font-weight: 560;
+    /* Fraunces heeft een optische as: grote koppen krijgen fijne details. */
+    font-variation-settings: 'opsz' 72, 'SOFT' 32, 'WONK' 1;
+    letter-spacing: -0.021em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -73,6 +79,12 @@
   ::selection {
     background: var(--color-clay);
     color: #fff;
+  }
+
+  /* Dunne, neutrale lijn om foto's: geeft diepte zonder dat de foto krimpt. */
+  img {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
   }
 
   :focus-visible {
@@ -107,13 +119,25 @@
     container-type: inline-size;
   }
 
-  /* Klein label boven een kop, met veel letterafstand. */
+  /* Klein label boven een kop: haarlijn, klein kapitaal, veel letterafstand. */
   .eyebrow {
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.4;
   }
 
   .prose-copy {
@@ -177,7 +201,8 @@
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    box-shadow: var(--shadow-soft);
+    /* Een lichte highlight bovenin laat het vlak net opgetild lijken. */
+    box-shadow: var(--shadow-soft), inset 0 1px 0 oklch(1 0 0 / 0.65);
   }
 
   .hairline {
@@ -198,16 +223,19 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
+    filter: blur(4px);
     transition:
-      opacity 260ms var(--ease-expo),
-      transform 260ms var(--ease-expo);
-    transition-delay: calc(var(--reveal-index, 0) * 45ms);
+      opacity 520ms var(--ease-expo),
+      transform 520ms var(--ease-expo),
+      filter 520ms var(--ease-expo);
+    transition-delay: calc(var(--reveal-index, 0) * 60ms);
   }
 
   .reveal.is-in {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 
   .goodbye-clip {
@@ -320,6 +348,21 @@
   animation: float-soft 7s ease-in-out infinite;
 }
 
+/* Pijltjes in links en knoppen schuiven mee met de hover. */
+a > svg,
+button > svg {
+  transition: transform 200ms var(--ease-expo);
+}
+
+a:hover > svg.lucide-arrow-right,
+button:hover > svg.lucide-arrow-right {
+  transform: translateX(2px);
+}
+
+a:hover > svg.lucide-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
 @keyframes drift {
   0%,
   100% {
@@ -337,6 +380,48 @@
   opacity: 0.5;
   animation: drift 16s ease-in-out infinite;
   pointer-events: none;
+}
+
+/* Eerste indruk: de heldekop komt in lagen binnen, van boven naar beneden. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.hero-enter > * {
+  animation: hero-in 640ms var(--ease-expo) both;
+}
+
+.hero-enter > *:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.hero-enter > *:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.hero-enter > *:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.hero-enter > *:nth-child(4) {
+  animation-delay: 280ms;
+}
+
+.hero-enter > *:nth-child(5) {
+  animation-delay: 360ms;
+}
+
+.hero-enter > *:nth-child(6) {
+  animation-delay: 440ms;
 }
 
 /* Paginawissel: één korte beweging. */
@@ -459,5 +544,6 @@
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }

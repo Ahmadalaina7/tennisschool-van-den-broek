@@ -52,8 +52,10 @@ export function SiteHeader() {
   return (
     <header
       className={cx(
-        'sticky top-0 z-40 border-b transition-[border-color,background-color] duration-200',
-        scrolled ? 'border-line bg-paper/92 backdrop-blur-md' : 'border-transparent bg-paper',
+        'sticky top-0 z-40 border-b transition-[border-color,background-color,box-shadow] duration-300',
+        scrolled
+          ? 'border-line bg-paper/92 shadow-[0_18px_30px_-30px_oklch(0_0_0/0.55)] backdrop-blur-md'
+          : 'border-transparent bg-paper',
       )}
     >
       <span
@@ -71,7 +73,7 @@ export function SiteHeader() {
               to={item.href}
               className={({ isActive }) =>
                 cx(
-                  'rounded-full px-3.5 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200',
+                  'rounded-full px-3.5 py-2.5 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200',
                   isActive ? 'bg-court-tint text-court' : 'text-muted hover:bg-paper-deep hover:text-ink',
                 )
               }

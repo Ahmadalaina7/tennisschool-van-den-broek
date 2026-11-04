@@ -15,10 +15,11 @@ const VARIANT: Record<Variant, string> = {
   quiet: 'text-muted hover:text-ink',
 }
 
+/* Iets minder ruimte aan de kant van het pijltje: optisch in balans. */
 const SIZE: Record<Size, string> = {
-  sm: 'h-9 gap-1.5 px-4 text-[13px]',
-  md: 'h-11 gap-2 px-5 text-[13.5px]',
-  lg: 'h-12 gap-2 px-6 text-[14.5px]',
+  sm: 'h-9 gap-1.5 pl-4 pr-3.5 text-[13px]',
+  md: 'h-11 gap-2 pl-5 pr-4 text-[13.5px]',
+  lg: 'h-12 gap-2 pl-6 pr-5 text-[14.5px]',
 }
 
 export function buttonClass(variant: Variant = 'primary', size: Size = 'md', extra?: string) {

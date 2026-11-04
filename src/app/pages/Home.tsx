@@ -149,7 +149,7 @@ export function Home() {
         <span className="hero-blob right-6 top-44 size-[220px] bg-clay-tint" aria-hidden />
         <section className="container-page relative pt-12 sm:pt-16 lg:pt-20">
         <div className="grid items-center gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div className="hero-copy max-w-[48rem]">
+        <div className="hero-copy hero-enter max-w-[48rem]">
           <p className="eyebrow">Tennisschool · Jouw baan</p>
 
           <h1 className="mt-4 font-display text-[clamp(1.7rem,10.9cqi,4.6rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-balance text-ink">
