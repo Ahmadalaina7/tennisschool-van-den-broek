@@ -2,9 +2,9 @@
 
 @theme {
   /* Eén familie voor alles: Inter, zoals in het ontwerpsysteem. */
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  /* Koppen in Fraunces, een zachte serif met karakter; Inter blijft voor de
-     interface zodat labels en cijfers strak en neutraal blijven. */
+  /* Twee families, één systeem: Instrument Sans draagt alle tekst en de
+     interface, Fraunces alleen de koppen. Beide worden lokaal meegebouwd. */
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 
   --color-ink: #0d1411;
