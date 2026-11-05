@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
-import { nav, site } from '../../site'
+import { nav, site, telHref, whatsappHref } from '../../site'
 import { Brand } from './Brand'
-import { PlaceholderNotice } from './ui'
+import { PlaceholderNotice, WhatsAppIcon } from './ui'
 
 export function SiteFooter() {
   return (
@@ -49,7 +49,20 @@ export function SiteFooter() {
               <PlaceholderNotice value={site.email} className="text-paper" />
             </li>
             <li>
-              <PlaceholderNotice value={site.phone} className="text-paper" />
+              <a href={telHref} className="transition-colors duration-150 hover:text-paper">
+                {site.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={whatsappHref()}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-ball"
+              >
+                <WhatsAppIcon className="size-3.5" aria-hidden />
+                WhatsApp
+              </a>
             </li>
             <li className="text-paper/80">
               {site.address}

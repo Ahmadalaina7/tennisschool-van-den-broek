@@ -3,10 +3,10 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
-import { nav, site } from '../../site'
+import { nav, site, telHref, whatsappHref } from '../../site'
 import { cx } from '../lib/cx'
 import { Brand } from './Brand'
-import { buttonClass } from './ui'
+import { buttonClass, WhatsAppIcon } from './ui'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
@@ -179,7 +179,25 @@ export function SiteHeader() {
               </div>
               <div className="flex gap-2">
                 <dt className="w-20 shrink-0 text-faint">Telefoon</dt>
-                <dd>{site.phone}</dd>
+                <dd>
+                  <a href={telHref} className="transition-colors duration-150 hover:text-ink">
+                    {site.phone}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex gap-2">
+                <dt className="w-20 shrink-0 text-faint">WhatsApp</dt>
+                <dd>
+                  <a
+                    href={whatsappHref()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-ink"
+                  >
+                    <WhatsAppIcon className="size-3.5" aria-hidden />
+                    Stuur een berichtje
+                  </a>
+                </dd>
               </div>
             </dl>
           </nav>

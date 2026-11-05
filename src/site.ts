@@ -14,7 +14,9 @@ export const site = {
   /** Eén zin die de school typeert. */
   tagline: 'Tennisles met een plan, van eerste bal tot wedstrijdpunt.',
   email: 'vdbroek2026@outlook.com',
-  phone: '0118 462 806',
+  phone: '06 11 36 13 74',
+  /** Hetzelfde nummer in internationale vorm: voor WhatsApp en voor bellen. */
+  whatsappNumber: '31611361374',
   address: 'Gerbrandystraat 89',
   postalCity: '4384 ND Vlissingen',
   chamberOfCommerce: '22031551',
@@ -27,6 +29,14 @@ export const site = {
 } as const
 
 export type SiteConfig = typeof site
+
+/** Telefoonnummer in de vorm die een telefoon begrijpt. */
+export const telHref = `tel:+${site.whatsappNumber}`
+
+/** Start een WhatsApp-gesprek met een korte openingszin, zodat niemand hoeft te beginnen. */
+export function whatsappHref(message = 'Hallo, ik heb een vraag over tennisles.') {
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`
+}
 
 /** True als een waarde nog een invulveld is, zoals "[ADRES]". */
 export function isPlaceholder(value: string | null | undefined): boolean {

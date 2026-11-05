@@ -2,11 +2,11 @@ import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { ArrowRight, Phone } from 'lucide-react'
 
-import { site } from '../../site'
+import { site, telHref, whatsappHref } from '../../site'
 import { LevelLift } from './LevelLift'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
-import { buttonClass } from './ui'
+import { buttonClass, WhatsAppIcon } from './ui'
 
 function useScrollReset() {
   const { pathname } = useLocation()
@@ -32,7 +32,16 @@ function MobileCta() {
           <ArrowRight className="size-4" aria-hidden />
         </Link>
         <a
-          href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
+          href={whatsappHref()}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Stuur een WhatsApp-bericht"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-[#25D366] text-white transition-colors duration-200 hover:bg-[#1da851]"
+        >
+          <WhatsAppIcon className="size-5" />
+        </a>
+        <a
+          href={telHref}
           aria-label={`Bel ${site.phone}`}
           className="grid size-11 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-ink transition-colors duration-200 hover:border-court hover:text-court"
         >

@@ -5,7 +5,7 @@ import { AlertCircle, ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, 
 import type { MessageInput } from '../../shared/types'
 import type { Errors } from '../../shared/validation'
 import { validateMessage } from '../../shared/validation'
-import { site } from '../../site'
+import { site, telHref, whatsappHref } from '../../site'
 import { ApiError, submitMessage } from '../lib/api'
 import { PageMeta } from '../components/PageMeta'
 import {
@@ -17,6 +17,7 @@ import {
   SelectField,
   TextAreaField,
   TextField,
+  WhatsAppIcon,
 } from '../components/ui'
 import { cx } from '../lib/cx'
 
@@ -398,7 +399,25 @@ export function Contact() {
                   <div>
                     <dt className="text-[11.5px] text-faint">Telefoon</dt>
                     <dd className="mt-0.5 text-ink">
-                      <PlaceholderNotice value={site.phone} />
+                      <a href={telHref} className="transition-colors duration-150 hover:text-clay">
+                        {site.phone}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-faint" aria-hidden />
+                  <div>
+                    <dt className="text-[11.5px] text-faint">WhatsApp</dt>
+                    <dd className="mt-0.5 text-ink">
+                      <a
+                        href={whatsappHref()}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="transition-colors duration-150 hover:text-clay"
+                      >
+                        Stuur een berichtje
+                      </a>
                     </dd>
                   </div>
                 </div>

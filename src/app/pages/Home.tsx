@@ -1,13 +1,13 @@
 import { Link } from 'react-router'
 import { ArrowRight, ArrowUpRight, Check, Mail, Phone } from 'lucide-react'
 
-import { site } from '../../site'
+import { site, telHref, whatsappHref } from '../../site'
 import { usePublicContent } from '../lib/api'
 import { Accordion } from '../components/Accordion'
 import { PageMeta } from '../components/PageMeta'
 import { ProgrammeCard } from '../components/ProgrammeCard'
 import { Reveal } from '../components/Reveal'
-import { buttonClass, PlaceholderNotice, Tag } from '../components/ui'
+import { buttonClass, PlaceholderNotice, Tag, WhatsAppIcon } from '../components/ui'
 
 const PILLARS = [
   {
@@ -459,7 +459,25 @@ export function Home() {
                   Telefoon
                 </dt>
                 <dd className="mt-1 text-[14.5px] text-ink">
-                  <PlaceholderNotice value={site.phone} />
+                  <a href={telHref} className="transition-colors duration-150 hover:text-clay">
+                    {site.phone}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-faint">
+                  <WhatsAppIcon className="size-3.5" aria-hidden />
+                  WhatsApp
+                </dt>
+                <dd className="mt-1 text-[14.5px] text-ink">
+                  <a
+                    href={whatsappHref()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors duration-150 hover:text-clay"
+                  >
+                    Stuur een berichtje
+                  </a>
                 </dd>
               </div>
               <div>
