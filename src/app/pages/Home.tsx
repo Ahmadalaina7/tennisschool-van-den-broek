@@ -87,18 +87,6 @@ const LOCATION_CHOICES = [
   },
 ]
 
-const MARQUEE = [
-  'Jeugdlessen',
-  'Volwassenen',
-  'Privéles',
-  'Losse les',
-  'Clinic',
-  'Tenniskamp',
-  'Op jouw baan',
-  'Eigen vereniging',
-  'Zonder lidmaatschap',
-]
-
 function AgendaSketch() {
   return (
     <svg
@@ -132,6 +120,41 @@ function AgendaSketch() {
   )
 }
 
+function HeroCopy() {
+  return (
+    <div className="hero-copy max-w-[48rem]">
+      <p className="eyebrow">Tennisschool {site.name}</p>
+      <h1 className="mt-3 font-display text-[clamp(2.6rem,5.4vw,4.7rem)] font-extrabold leading-[0.97] tracking-[-0.06em] text-balance text-court">
+        <span className="sr-only">Tennisschool {site.name}. </span>
+        Tennisles zonder <em>lidmaatschap</em>
+      </h1>
+
+      <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
+        Groepslessen, privélessen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Je boekt rechtstreeks
+        bij de trainer: geen vereniging, geen contributie en geen wachtlijst.
+      </p>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
+          Plan je tennisles
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        <Link to="/aanbod" className={buttonClass('secondary', 'lg')}>
+          Bekijk het aanbod
+        </Link>
+      </div>
+
+      <ul className="mt-9 flex flex-wrap gap-2">
+        {['Jeugd en volwassenen', 'Groeps- en privéles', 'Geen lidmaatschap nodig', 'Losse les mogelijk'].map((item) => (
+          <li key={item}>
+            <Tag tone={item === 'Geen lidmaatschap nodig' ? 'ball' : 'neutral'}>{item}</Tag>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function Home() {
   const content = usePublicContent()
   const programmes = content.data?.programmes ?? []
@@ -144,99 +167,57 @@ export function Home() {
         description={`Tennisschool ${site.name}: groepslessen, privélessen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Zelfstandig trainer, geen lidmaatschap nodig.`}
       />
 
-      <div className="relative overflow-hidden">
-        <span className="hero-blob -right-32 -top-28 size-[380px] bg-court-tint" aria-hidden />
-        <span className="hero-blob right-6 top-44 size-[220px] bg-clay-tint" aria-hidden />
-        <section className="container-page relative pt-12 sm:pt-16 lg:pt-20">
-        <div className="grid items-center gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div className="hero-copy hero-enter max-w-[48rem]">
-          <p className="eyebrow">Tennisschool · Jouw baan</p>
+      <div className="page-glow relative pb-8 sm:pb-12">
+        <section className="container-page relative pt-10 sm:pt-14 lg:pt-16">
+        <div className="grid items-end gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <HeroCopy />
 
-          <h1 className="mt-4 font-display text-[clamp(1.7rem,10.5cqi,4.45rem)] font-semibold leading-[0.94] tracking-[-0.032em] text-balance text-ink">
-            <span className="sr-only">Tennisschool </span>
-            <span className="text-clay">R.W.</span> van den Broek
-          </h1>
-
-          <p className="mt-5 font-display text-[clamp(1.25rem,2.6vw,1.6rem)] font-normal leading-[1.25] tracking-[-0.01em] text-ink-soft">
-            Tennisles zonder lidmaatschap.
-          </p>
-
-          <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-            Groepslessen, privélessen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Je boekt rechtstreeks
-            bij de trainer: geen vereniging, geen contributie en geen wachtlijst.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
-              Plan je tennisles
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link to="/aanbod" className={buttonClass('secondary', 'lg')}>
-              Bekijk het aanbod
-            </Link>
-          </div>
-
-          <ul className="mt-9 flex flex-wrap gap-2">
-            {['Jeugd en volwassenen', 'Groeps- en privéles', 'Geen lidmaatschap nodig', 'Losse les mogelijk'].map((item) => (
-              <li key={item}>
-                <Tag tone={item === 'Geen lidmaatschap nodig' ? 'ball' : 'neutral'}>{item}</Tag>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <figure className="relative overflow-hidden rounded-[24px] border border-line bg-paper-deep shadow-soft">
+        <figure className="relative lg:-ml-2">
           <img
             src="/images/hero-tennis.jpg"
             alt="Tennisser slaat een bal tijdens een training op de baan"
             width={1600}
             height={1067}
-            className="h-[250px] w-full object-cover sm:h-[340px] lg:h-[460px]"
+            className="h-[280px] w-full object-cover shadow-[0_28px_68px_rgba(11,36,28,0.18)] [border-radius:24px_24px_66px_24px] sm:h-[420px] lg:h-[500px] lg:[border-radius:34px_34px_108px_34px]"
             loading="eager"
             decoding="async"
           />
-          <figcaption className="absolute inset-x-3 bottom-3 inline-flex rounded-full bg-surface/92 px-3 py-1.5 text-[11.5px] font-medium text-ink-soft backdrop-blur-sm">
-            Op de baan die jij kiest
-          </figcaption>
+          <Link
+            to="/locaties"
+            className="relative z-10 mx-3.5 -mt-8 block max-w-none rounded-2xl bg-[linear-gradient(145deg,#1a4a38,#0b241c)] px-4 py-4 text-white shadow-[0_18px_40px_rgba(11,36,28,0.28)] sm:absolute sm:bottom-8 sm:left-0 sm:mx-0 sm:mt-0 sm:max-w-[250px] sm:-translate-x-3"
+          >
+            <span className="block font-extrabold text-[#ffb86d]">Op jouw baan</span>
+            <span className="mt-1 block text-[14px] leading-snug text-white/80">De school boekt de baan. Jij komt spelen.</span>
+          </Link>
         </figure>
         </div>
         </section>
       </div>
 
-      <section
-        aria-hidden
-        className="mt-12 overflow-hidden border-y border-line bg-court-deep py-3 text-white/75 sm:mt-16"
-      >
-        <div className="marquee gap-7">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex shrink-0 items-center gap-7 pr-7">
-              {MARQUEE.map((item) => (
-                <span
-                  key={`${copy}-${item}`}
-                  className="flex items-center gap-7 whitespace-nowrap text-[11.5px] uppercase tracking-[0.2em]"
-                >
-                  {item}
-                  <span className="size-1.5 rounded-full bg-ball" />
-                </span>
-              ))}
-            </div>
-          ))}
+      <section className="bg-[linear-gradient(90deg,#0b241c,#12382a_45%,#0b241c)] text-white">
+        <div className="container-page flex flex-col items-center gap-1 py-3 text-center min-[1100px]:flex-row min-[1100px]:justify-center min-[1100px]:gap-3 min-[1100px]:py-3.5">
+          <p className="max-w-[17rem] text-balance text-[14px] font-extrabold leading-tight min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
+            {site.tagline}
+          </p>
+          <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-orange min-[1100px]:block" />
+          <p className="max-w-[17rem] text-balance text-[14px] font-bold leading-tight text-[#ffb767] min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
+            {site.membershipNote}
+          </p>
         </div>
       </section>
 
       <section className="container-page mt-14 sm:mt-16" aria-labelledby="baan-titel">
-        <div className="overflow-hidden rounded-[24px] border border-line bg-[linear-gradient(155deg,var(--color-paper-deep),color-mix(in_oklab,var(--color-court-tint)_60%,var(--color-paper)))] px-5 py-7 sm:px-10 sm:py-10">
+        <div className="overflow-hidden rounded-2xl border border-line bg-paper-deep px-5 py-7 sm:px-10 sm:py-10">
           <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_0.85fr]">
             <div>
-              <p className="eyebrow">Op de baan</p>
               <h2
                 id="baan-titel"
-                className="mt-3 max-w-[20ch] text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]"
+                className="max-w-[20ch] text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]"
               >
                 Elke les begint bij wat je al kunt.
               </h2>
               <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.7] text-muted">
-                Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de les daarop af.                Kleine
+                Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de les daarop af. Kleine
                 groepen, duidelijke doelen per blok en les van een trainer die de groep kent.
               </p>
               <Link
@@ -247,7 +228,7 @@ export function Home() {
                 <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             </div>
-            <figure className="relative order-first mx-auto w-full max-w-[440px] overflow-hidden rounded-[24px] border border-line bg-paper-deep shadow-soft lg:order-none lg:max-w-[380px]">
+            <figure className="relative order-first mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl bg-surface lg:order-none lg:max-w-[380px]">
               <img
                 src="/images/baan-detail.jpg"
                 alt="Speelster slaat een backhand op de baan, met een lange schaduw in de zon"
@@ -257,9 +238,9 @@ export function Home() {
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-full bg-surface/92 px-3.5 py-1.5 text-[11.5px] font-medium text-ink-soft backdrop-blur-sm">
-                <span>Waar jij speelt</span>
-                <span className="text-faint">Op de baan</span>
+              <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-line border-l-[3px] border-l-[#ff8a05] bg-surface px-3.5 py-2.5 shadow-[0_10px_24px_rgba(11,36,28,0.12)]">
+                <p className="text-[15px] font-bold tracking-[-0.02em] text-ink">Aandacht voor de basis</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-muted">Grepen, voetenwerk, balans en controle.</p>
               </figcaption>
             </figure>
           </div>
@@ -269,8 +250,7 @@ export function Home() {
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="aanbod-titel">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Aanbod</p>
-            <h2 id="aanbod-titel" className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
+            <h2 id="aanbod-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
               Lessen voor jeugd en volwassenen
             </h2>
             <p className="mt-2 max-w-[54ch] text-[14.5px] leading-[1.7] text-muted">
@@ -306,10 +286,9 @@ export function Home() {
       </section>
 
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="zonder-titel">
-        <div className="rounded-[24px] border border-line bg-paper-deep/60 px-6 py-10 sm:px-10 sm:py-12">
+        <div className="rounded-2xl border border-line bg-paper-deep/70 px-6 py-10 sm:px-10 sm:py-12">
           <div className="max-w-[54ch]">
-            <p className="eyebrow">Zonder vereniging</p>
-            <h2 id="zonder-titel" className="mt-3 text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]">
+            <h2 id="zonder-titel" className="text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]">
               Les zonder lidmaatschap.
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
@@ -319,12 +298,9 @@ export function Home() {
           </div>
 
           <ol className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-6">
-            {PILLARS.map((pillar, index) => (
-              <li key={pillar.title} className="border-t border-line-strong/60 pt-5">
-                <span className="text-[11px] font-medium tabular tracking-[0.14em] text-clay">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-2 text-[16.5px] font-semibold tracking-[-0.02em]">{pillar.title}</h3>
+            {PILLARS.map((pillar) => (
+              <li key={pillar.title} className="border-t border-gold/50 pt-5">
+                <h3 className="text-[16.5px] font-semibold tracking-[-0.02em]">{pillar.title}</h3>
                 <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{pillar.body}</p>
               </li>
             ))}
@@ -335,8 +311,7 @@ export function Home() {
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="werkwijze-titel">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className="eyebrow">Werkwijze</p>
-            <h2 id="werkwijze-titel" className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
+            <h2 id="werkwijze-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
               Zo werkt een aanvraag
             </h2>
             <p className="mt-3 max-w-[38ch] text-[14.5px] leading-[1.7] text-muted">
@@ -368,11 +343,7 @@ export function Home() {
       </section>
 
       <section className="container-page mt-20 sm:mt-24">
-        <div className="on-dark relative overflow-hidden rounded-[24px] bg-court px-6 py-10 text-white ring-1 ring-white/10 ring-inset sm:px-10 sm:py-14">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-32 -right-24 size-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgb(215_229_106/0.16),transparent_65%)]"
-          />
+        <div className="on-dark relative overflow-hidden rounded-[30px] border-l-[5px] border-orange bg-[linear-gradient(135deg,#0b241c,#1a4a38)] px-6 py-10 text-white sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <Tag tone="ball">Tennisles</Tag>
@@ -382,7 +353,7 @@ export function Home() {
                 Kies je les,{' '}
                 <span className="whitespace-nowrap">plan je moment.</span>
               </h2>
-              <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/70">
+              <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-paper/80">
                 Niets vastleggen, geen lidmaatschap. Je geeft een dag door, de trainer bevestigt het moment.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -408,10 +379,9 @@ export function Home() {
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="locaties-titel">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Waar we spelen</p>
             <h2
               id="locaties-titel"
-              className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]"
+              className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]"
             >
               Jij kiest de baan.
             </h2>
@@ -429,7 +399,7 @@ export function Home() {
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LOCATION_CHOICES.map((choice) => (
-            <li key={choice.title} className="card-lift rounded-[15px] border border-line bg-surface p-5 shadow-soft">
+            <li key={choice.title} className="card-lift rounded-2xl border border-line bg-surface p-5">
               <h3 className="text-[16px] font-semibold tracking-[-0.02em]">{choice.title}</h3>
               <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{choice.body}</p>
             </li>
@@ -440,8 +410,7 @@ export function Home() {
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="faq-titel">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <p className="eyebrow">Vragen</p>
-            <h2 id="faq-titel" className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
+            <h2 id="faq-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
               Veelgestelde vragen
             </h2>
             <p className="mt-3 max-w-[34ch] text-[14.5px] leading-[1.7] text-muted">
@@ -460,7 +429,7 @@ export function Home() {
       </section>
 
       <section className="container-page mt-20 sm:mt-24">
-        <div className="rounded-[24px] border border-line bg-surface px-6 py-8 shadow-soft sm:px-10 sm:py-10">
+        <div className="rounded-2xl border border-line bg-surface px-6 py-8 sm:px-10 sm:py-10">
           <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
             <div>
               <h2 className="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold tracking-[-0.035em]">

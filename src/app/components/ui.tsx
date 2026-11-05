@@ -8,10 +8,9 @@ type Size = 'sm' | 'md' | 'lg'
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    'bg-clay text-white shadow-[0_10px_26px_-12px_rgba(178,68,31,0.65)] hover:bg-clay-deep hover:shadow-[0_14px_30px_-12px_rgba(178,68,31,0.7)]',
-  secondary:
-    'border border-line-strong bg-surface text-ink shadow-[0_1px_2px_rgba(13,20,17,0.04),inset_0_1px_0_oklch(1_0_0/0.8)] hover:border-court hover:text-court',
-  dark: 'bg-court text-white shadow-[0_12px_28px_-16px_rgba(10,42,29,0.8)] hover:bg-court-deep',
+    'bg-[linear-gradient(135deg,var(--color-orange),var(--color-orange-2))] text-court-deep shadow-[0_10px_26px_rgba(255,138,5,0.22)] hover:bg-[linear-gradient(135deg,#f98300,#ff9a2a)]',
+  secondary: 'border border-court/20 bg-white text-court shadow-[0_5px_16px_rgba(11,36,28,0.05)] hover:border-court/40 hover:bg-court-tint',
+  dark: 'bg-court text-white hover:bg-court-deep',
   ghost: 'text-ink hover:bg-paper-deep',
   quiet: 'text-muted hover:text-ink',
 }
@@ -25,8 +24,8 @@ const SIZE: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = 'primary', size: Size = 'md', extra?: string) {
   return cx(
-    'inline-flex select-none items-center justify-center rounded-full font-medium tracking-[-0.01em]',
-    'transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out',
+    'inline-flex select-none items-center justify-center rounded-full font-extrabold tracking-[-0.01em]',
+    'transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]',
     'active:scale-[0.96] disabled:pointer-events-none disabled:opacity-55',
     VARIANT[variant],
     SIZE[size],

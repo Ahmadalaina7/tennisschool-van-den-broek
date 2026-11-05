@@ -28,8 +28,7 @@ export function OverOns() {
       <section className="container-page pt-12 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <p className="eyebrow">Over de school</p>
-            <h1 className="mt-4 font-display text-[clamp(2.2rem,5.4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(2.2rem,5.4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
               <span className="text-clay">R.W.</span> van den Broek
             </h1>
             <p className="mt-4 text-[clamp(1.15rem,2.4vw,1.4rem)] font-medium leading-snug tracking-[-0.02em] text-ink-soft">
@@ -75,7 +74,7 @@ export function OverOns() {
             </div>
           </div>
 
-          <aside className="h-fit rounded-[24px] border border-line bg-surface p-6 shadow-soft">
+          <aside className="h-fit rounded-2xl border border-line bg-surface p-6 shadow-soft">
             <Tag tone="ball">Geen lidmaatschap</Tag>
             <h2 className="mt-4 text-[17px] font-semibold tracking-[-0.02em]">Zo is de school opgezet</h2>
             <dl className="mt-4 divide-y divide-line border-t border-line text-[13.5px]">
@@ -99,7 +98,7 @@ Waar je speelt en hoe je de baan kiest
       </section>
 
       <section className="container-page mt-16" aria-labelledby="contact-titel">
-        <div className="rounded-[24px] border border-line bg-paper-deep/60 px-6 py-8 sm:px-9">
+        <div className="rounded-2xl border border-line bg-paper-deep/60 px-6 py-8 sm:px-9">
           <h2 id="contact-titel" className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.03em]">
             Contact en werkgebied
           </h2>
@@ -144,8 +143,7 @@ Waar je speelt en hoe je de baan kiest
 
       <section className="container-page mt-20" aria-labelledby="team-titel">
         <div className="max-w-[58ch]">
-          <p className="eyebrow">Trainer</p>
-          <h2 id="team-titel" className="mt-3 text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold tracking-[-0.038em]">
+          <h2 id="team-titel" className="text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold tracking-[-0.038em]">
             Wie er lesgeeft
           </h2>
           {coaches.length === 0 ? (
@@ -197,7 +195,7 @@ Waar je speelt en hoe je de baan kiest
       </section>
 
       <section className="container-page mt-20">
-        <div className="rounded-[24px] border border-line bg-surface px-6 py-8 shadow-soft sm:px-9">
+        <div className="rounded-2xl border border-line bg-surface px-6 py-8 shadow-soft sm:px-9">
           <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">Klaar om te beginnen?</h2>
           <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-muted">
             Je plant een losse les of schrijft je meteen in voor een reeks, zonder lid te worden. Je geeft een

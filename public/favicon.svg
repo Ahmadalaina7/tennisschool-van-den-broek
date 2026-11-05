@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="9" fill="#0a2a1d" />
-  <circle cx="16" cy="16" r="11" fill="#d7e56a" />
-  <g fill="none" stroke="#0a2a1d" stroke-opacity="0.85" stroke-width="1.7" stroke-linecap="round" clip-path="url(#b)">
-    <clipPath id="b"><circle cx="16" cy="16" r="11" /></clipPath>
-    <path d="M9.35 7.24Q15.4 16 9.35 24.76" />
-    <path d="M22.65 7.24Q16.6 16 22.65 24.76" />
+  <rect width="32" height="32" rx="8" fill="#0a2a1d" />
+  <circle cx="16" cy="16" r="9.4" fill="#d7e56a" />
+  <g fill="none" stroke="#0a2a1d" stroke-width="1.55" stroke-linecap="round" clip-path="url(#b)">
+    <path d="M10.70 9.30L10.94 9.97L11.18 10.64L11.40 11.31L11.61 11.98L11.80 12.65L11.95 13.32L12.08 13.99L12.17 14.66L12.23 15.33L12.25 16.00L12.23 16.67L12.17 17.34L12.08 18.01L11.95 18.68L11.80 19.35L11.61 20.02L11.40 20.69L11.18 21.36L10.94 22.03L10.70 22.70" />
+    <path d="M21.30 9.30L21.06 9.97L20.82 10.64L20.60 11.31L20.39 11.98L20.20 12.65L20.05 13.32L19.92 13.99L19.83 14.66L19.77 15.33L19.75 16.00L19.77 16.67L19.83 17.34L19.92 18.01L20.05 18.68L20.20 19.35L20.39 20.02L20.60 20.69L20.82 21.36L21.06 22.03L21.30 22.70" />
   </g>
+  <clipPath id="b"><circle cx="16" cy="16" r="9.2" /></clipPath>
 </svg>

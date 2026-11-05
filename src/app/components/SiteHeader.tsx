@@ -52,29 +52,27 @@ export function SiteHeader() {
   return (
     <header
       className={cx(
-        'sticky top-0 z-40 border-b transition-[border-color,background-color,box-shadow] duration-300',
-        scrolled
-          ? 'border-line bg-paper/92 shadow-[0_18px_30px_-30px_oklch(0_0_0/0.55)] backdrop-blur-md'
-          : 'border-transparent bg-paper',
+        'sticky top-0 z-40 border-b transition-[border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        scrolled ? 'border-line bg-paper/95' : 'border-transparent bg-paper',
       )}
     >
       <span
         aria-hidden
-        className="scroll-progress absolute inset-x-0 bottom-0 h-[2px] bg-clay"
+        className="scroll-progress absolute inset-x-0 bottom-0 h-px bg-gold"
         style={{ transform: `scaleX(${progress})` }}
       />
       <div className="container-page flex h-[76px] items-center justify-between gap-6">
         <Brand />
 
-        <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 shadow-soft lg:flex">
+        <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <NavLink
               key={item.href}
               to={item.href}
               className={({ isActive }) =>
                 cx(
-                  'rounded-full px-3.5 py-2.5 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200',
-                  isActive ? 'bg-court-tint text-court' : 'text-muted hover:bg-paper-deep hover:text-ink',
+                  'border-b-2 py-2 text-[13.5px] font-extrabold tracking-[-0.01em] normal-case transition-colors duration-150',
+                  isActive ? 'border-orange text-court' : 'border-transparent text-court hover:text-court',
                 )
               }
             >

@@ -5,34 +5,38 @@
   /* Twee families, één systeem: Instrument Sans draagt alle tekst en de
      interface, Fraunces alleen de koppen. Beide worden lokaal meegebouwd. */
   --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --color-ink: #0d1411;
-  --color-ink-soft: #2f3b34;
-  --color-muted: #58645d;
-  --color-faint: #5d6a63;
-  --color-paper: #f2f4ee;
-  --color-paper-deep: #e7ebe1;
-  --color-surface: #fffefb;
-  --color-court: #123f2d;
-  --color-court-deep: #0a2a1d;
-  --color-court-tint: #dfe9dd;
-  --color-clay: #b2441f;
-  --color-clay-deep: #9c3c1e;
-  --color-clay-tint: #f7e3da;
-  --color-line: #d6dcd2;
-  --color-line-strong: #b9c2b6;
-  --color-ball: #d7e56a;
+  --color-ink: #10241c;
+  --color-ink-soft: #24382e;
+  --color-muted: #4a5c53;
+  --color-faint: #4a5c53;
+  --color-paper: #ffffff;
+  --color-paper-deep: #f4f7f5;
+  --color-surface: #ffffff;
+  --color-court: #12382a;
+  --color-court-deep: #0b241c;
+  --color-court-tint: #e7f2ec;
+  --color-clay: #a64b00;
+  --color-clay-deep: #8a3e00;
+  --color-clay-tint: #fff3e6;
+  --color-orange: #ff8a05;
+  --color-orange-2: #ffa13d;
+  --color-gold: #ff8a05;
+  --color-gold-bright: #ffb767;
+  --color-line: #e5e3ea;
+  --color-line-strong: #d9d6e1;
+  --color-ball: #ff8a05;
 
   /* Velden en kaarten 15px, knoppen en labels zijn pillen (rounded-full). */
-  --radius-field: 15px;
-  --radius-card: 15px;
-  --radius-panel: 24px;
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-panel: 16px;
 
-  /* Rustige, zachte schaduwen in plaats van zware randen. */
-  --shadow-soft: 0 1px 2px rgb(13 20 17 / 0.04), 0 18px 38px -34px rgb(13 20 17 / 0.55);
-  --shadow-lift: 0 22px 44px -32px rgb(13 20 17 / 0.5);
-  --shadow-glow: 0 10px 26px -12px rgb(178 68 31 / 0.6);
+  /* Eén diepte: een korte schaduw, geen brede gloed onder een rand. */
+  --shadow-soft: 0 1px 2px rgb(26 22 18 / 0.05);
+  --shadow-lift: 0 10px 24px -18px rgb(26 22 18 / 0.45);
+  --shadow-glow: 0 12px 28px -18px rgb(26 22 18 / 0.55);
   /* Rand als schaduw: past bij elke achtergrond en blijft dun en scherp. */
   --shadow-ring: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.03);
 
@@ -44,8 +48,9 @@
   html {
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
+    scrollbar-color: var(--color-line-strong) var(--color-paper);
     /* Houdt koppen vrij van de plakkende header bij ankers en scrollIntoView. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -64,12 +69,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 560;
-    /* Fraunces heeft een optische as: grote koppen krijgen fijne details. */
-    font-variation-settings: 'opsz' 72, 'SOFT' 32, 'WONK' 1;
-    letter-spacing: -0.021em;
-    /* Ruim genoeg voor de stokken en staarten van de serif. */
-    line-height: 1.08;
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
@@ -78,8 +80,13 @@
   }
 
   ::selection {
-    background: var(--color-clay);
-    color: #fff;
+    background: rgb(255 138 5 / 0.22);
+    color: var(--color-court-deep);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-clay);
   }
 
   /* Dunne, neutrale lijn om foto's: geeft diepte zonder dat de foto krimpt. */
@@ -89,9 +96,9 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-clay);
-    outline-offset: 2px;
-    border-radius: 3px;
+    outline: 3px solid rgb(255 138 5 / 0.55);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   input,
@@ -183,8 +190,8 @@
 
   .field-input:focus {
     outline: none;
-    border-color: var(--color-court);
-    box-shadow: 0 0 0 3px rgb(18 63 45 / 0.14);
+    border-color: #e87500;
+    box-shadow: 0 0 0 4px rgb(255 138 5 / 0.12);
   }
 
   .field-input[aria-invalid='true'] {
@@ -202,8 +209,6 @@
     background: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
-    /* Een lichte highlight bovenin laat het vlak net opgetild lijken. */
-    box-shadow: var(--shadow-soft), inset 0 1px 0 oklch(1 0 0 / 0.65);
   }
 
   .hairline {
@@ -225,12 +230,12 @@
   .reveal {
     opacity: 0;
     transform: translateY(12px);
-    filter: blur(4px);
+    filter: blur(3px);
     transition:
-      opacity 520ms var(--ease-expo),
-      transform 520ms var(--ease-expo),
-      filter 520ms var(--ease-expo);
-    transition-delay: calc(var(--reveal-index, 0) * 60ms);
+      opacity 500ms ease-in-out,
+      transform 500ms ease-in-out,
+      filter 500ms ease-in-out;
+    transition-delay: calc(var(--reveal-index, 0) * 40ms);
   }
 
   .reveal.is-in {
@@ -281,16 +286,14 @@
 /* Kaarten die omhoog komen bij hover en toetsenbordfocus. */
 .card-lift {
   transition:
-    transform 260ms var(--ease-expo),
-    box-shadow 260ms var(--ease-expo),
-    border-color 200ms ease;
+    transform 250ms var(--ease-smooth),
+    border-color 250ms var(--ease-smooth);
 }
 
 .card-lift:hover,
 .card-lift:focus-within {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lift);
-  border-color: var(--color-line-strong);
+  border-color: var(--color-gold);
 }
 
 /* Links met een lijn die van links naar rechts vollopen. */
@@ -425,19 +428,62 @@ a:hover > svg.lucide-arrow-up-right {
   animation-delay: 440ms;
 }
 
+/* De pagina als vlak in de diepte. Het donkere veld is alleen zichtbaar terwijl ze optilt. */
+.level-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 12%;
+  position: relative;
+  overflow-x: clip;
+}
+
+.level-stage.is-lifting {
+  background: #fff3e6;
+}
+
+/* Dezelfde oranje gloed als achter de homepage, vast bovenaan zodat een lange pagina hem niet naar beneden trekt. */
+.page-glow {
+  background-image:
+    radial-gradient(circle at 83% 120px, rgb(255 138 5 / 0.16), transparent 280px),
+    linear-gradient(180deg, #fff8f0, #fff 560px);
+  background-repeat: no-repeat;
+}
+
+.level-floor {
+  position: absolute;
+  top: 22%;
+  left: 14%;
+  right: 14%;
+  z-index: 0;
+  height: 72px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgb(26 22 18 / 0.28), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.level-plane {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  background: var(--color-paper);
+  backface-visibility: hidden;
+}
+
 /* Paginawissel: één korte beweging. */
 .page-enter {
-  animation: page-in 320ms var(--ease-expo) both;
+  animation: page-in 250ms var(--ease-smooth) both;
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
     transform: translateY(8px);
+    filter: blur(3px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
@@ -521,10 +567,10 @@ a:hover > svg.lucide-arrow-up-right {
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(178 68 31 / 0.35);
+    box-shadow: 0 0 0 0 rgb(138 112 68 / 0.4);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(178 68 31 / 0);
+    box-shadow: 0 0 0 6px rgb(138 112 68 / 0);
   }
 }
 
@@ -559,12 +605,16 @@ h2,
 h3,
 h4,
 .font-display {
-  letter-spacing: -0.018em;
+  letter-spacing: -0.045em;
 }
 
-/* De heldekop moet op één regel blijven, daar hoort iets meer spanning bij. */
 .hero-copy h1 {
-  letter-spacing: -0.032em;
+  letter-spacing: -0.06em;
+}
+
+.hero-copy h1 em {
+  color: #d46500;
+  font-style: normal;
 }
 
 /* Doorlopende nummers, zoals een aanvraagnummer, houden juist veel ruimte. */

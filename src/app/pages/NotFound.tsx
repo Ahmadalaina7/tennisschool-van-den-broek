@@ -9,8 +9,7 @@ export function NotFound() {
     <div className="container-page pt-16 sm:pt-24">
       <PageMeta title="Pagina niet gevonden" />
       <div className="max-w-[52ch]">
-        <p className="eyebrow">404</p>
-        <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.042em]">
+        <h1 className="font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.042em]">
           Deze pagina ligt buiten de baan.
         </h1>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted">

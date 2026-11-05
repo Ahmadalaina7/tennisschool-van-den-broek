@@ -25,8 +25,7 @@ export function Privacy() {
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="max-w-[68ch]">
-          <p className="eyebrow">Privacy</p>
-          <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1] tracking-[-0.042em]">
+          <h1 className="font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1] tracking-[-0.042em]">
             Privacyverklaring
           </h1>
           <p className="mt-4 text-[14px] leading-relaxed text-muted">

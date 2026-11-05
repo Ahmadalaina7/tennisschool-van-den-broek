@@ -139,8 +139,7 @@ export function Faq() {
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <p className="eyebrow">Vragen</p>
-            <h1 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-[1] tracking-[-0.042em]">
+            <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-[1] tracking-[-0.042em]">
               Veelgestelde vragen
             </h1>
             <p className="mt-4 max-w-[38ch] text-[14.5px] leading-relaxed text-muted">

@@ -104,8 +104,7 @@ export function Contact() {
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="max-w-[62ch]">
-          <p className="eyebrow">Contact</p>
-          <h1 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-[1] tracking-[-0.042em]">
+          <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.2rem)] font-semibold leading-[1] tracking-[-0.042em]">
             Stel je vraag
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">

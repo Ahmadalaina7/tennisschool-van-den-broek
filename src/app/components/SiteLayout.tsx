@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router'
 import { ArrowRight, Phone } from 'lucide-react'
 
 import { site } from '../../site'
+import { LevelLift } from './LevelLift'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 import { buttonClass } from './ui'
@@ -54,12 +55,12 @@ export function SiteLayout() {
         Naar de inhoud
       </a>
       <SiteHeader />
-      <main id="inhoud" className="flex-1">
-        <div key={pathname} className="page-enter">
+      <LevelLift pathname={pathname}>
+        <main id="inhoud" className={pathname === '/' ? 'flex-1' : 'page-glow flex-1'}>
           <Outlet />
-        </div>
-      </main>
-      <SiteFooter />
+        </main>
+        <SiteFooter />
+      </LevelLift>
       <MobileCta />
     </div>
   )

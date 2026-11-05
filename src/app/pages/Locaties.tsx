@@ -43,55 +43,68 @@ export function Locaties() {
         description={`Tennisschool ${site.name} heeft geen vaste leslocatie: je kiest zelf de baan. De school boekt die baan en bevestigt het moment.`}
       />
 
-      <section className="container-page pt-10 sm:pt-14">
-        <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
-          <div className="max-w-[60ch]">
-            <p className="eyebrow">Locaties</p>
-            <h1 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-              Jij kiest de baan.
-            </h1>
-            <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              De school heeft geen vaste leslocatie. Je speelt waar het jou past: bij je eigen vereniging, op de openbare
-              banen in de buurt of op een park verderop. Geef het door bij je aanvraag, dan boekt de trainer de baan en laat
-              hij weten waar je terechtkomt.
+      <section className="container-page pt-12 sm:pt-16">
+        <p className="text-[12px] font-medium tracking-[0.18em] text-clay uppercase">Waar je speelt</p>
+        <h1 className="mt-3 max-w-[16ch] font-display text-[clamp(2.2rem,4.8vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+          Jij kiest de baan.
+        </h1>
+        <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-muted">
+          Geen vaste leslocatie en geen lidmaatschap. Je speelt bij je eigen vereniging, op openbare banen of op een park
+          verderop.
+        </p>
+      </section>
+
+      <section className="container-page mt-12 sm:mt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="max-w-[36rem]">
+            <p className="text-[12px] font-medium tracking-[0.16em] text-clay uppercase">De baan</p>
+            <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+              Eerst de plek, daarna de les.
+            </h2>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
+              Je geeft door waar je wilt trainen. De trainer boekt de baan en bevestigt het moment. Je hoeft zelf niets te
+              reserveren en betaalt vooraf niets.
             </p>
-            <ul className="mt-6 space-y-2 text-[13.5px] text-ink-soft">
+            <ul className="mt-6 space-y-2.5 text-[14px] text-ink-soft">
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-3.5 shrink-0 text-clay" aria-hidden />
-                Je noemt een baan, park of plaats; een adres is niet nodig.
+                <MapPin className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden />
+                Een baan, park of plaats is genoeg. Een adres is niet nodig.
               </li>
               <li className="flex items-start gap-2">
-                <CalendarCheck className="mt-0.5 size-3.5 shrink-0 text-clay" aria-hidden />
-                De school regelt de reservering en bevestigt het moment.
+                <CalendarCheck className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden />
+                De school regelt de reservering en laat weten waar je speelt.
               </li>
               <li className="flex items-start gap-2">
-                <Users className="mt-0.5 size-3.5 shrink-0 text-clay" aria-hidden />
-                Groepsles op een vaste baan in overleg is ook mogelijk.
+                <Users className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden />
+                Een vaste baan voor een groep kan in overleg.
               </li>
             </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Plan je tennisles
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link to="/contact" className={buttonClass('secondary', 'md')}>
-                Eerst even vragen
-              </Link>
-            </div>
+            <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-7')}>
+              Plan je tennisles
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
-          <figure className="overflow-hidden rounded-[24px] border border-line bg-paper-deep shadow-soft">
+
+          <figure className="relative pb-6 sm:pb-0">
             <img
               src="/images/tennisbanen.jpg"
               alt="Tennisbaan met net, gezien vanaf de achterlijn"
               width={1400}
               height={1750}
-              className="h-[210px] w-full object-cover sm:h-[280px]"
+              className="h-[260px] w-full rounded-2xl object-cover sm:h-[380px]"
               loading="lazy"
               decoding="async"
             />
-            <figcaption className="border-t border-line px-4 py-3 text-[12px] text-faint">
-              Op de baan die jij kiest · de school boekt, jij speelt
-            </figcaption>
+            <Link
+              to="/aanvragen?type=proefles"
+              className="absolute right-4 bottom-0 left-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-4 py-3.5 shadow-lift sm:right-6 sm:bottom-6 sm:left-auto sm:max-w-[260px]"
+            >
+              <span>
+                <span className="block text-[12.5px] text-muted">Klaar om te spelen?</span>
+                <span className="mt-0.5 block text-[15px] font-medium text-ink">Naar de aanvraag</span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-ink" aria-hidden />
+            </Link>
           </figure>
         </div>
       </section>
@@ -111,7 +124,7 @@ export function Locaties() {
       </section>
 
       <section className="container-page mt-12 sm:mt-16" aria-labelledby="werkwijze-titel">
-        <div className="rounded-[24px] border border-line bg-paper-deep/60 px-6 py-8 sm:px-9 sm:py-10">
+        <div className="rounded-2xl border border-line bg-paper-deep/60 px-6 py-8 sm:px-9 sm:py-10">
           <h2 id="werkwijze-titel" className="text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.03em]">
             Zo gaat het in zijn werk
           </h2>
@@ -130,7 +143,7 @@ export function Locaties() {
       </section>
 
       <section className="container-page mt-14">
-        <div className="grid gap-6 rounded-[24px] border border-line bg-surface px-6 py-8 sm:grid-cols-2 sm:px-9">
+        <div className="grid gap-6 rounded-2xl border border-line bg-surface px-6 py-8 sm:grid-cols-2 sm:px-9">
           <div>
             <h2 className="font-display text-[19px] font-semibold tracking-[-0.03em]">Schoolgegevens</h2>
             <address className="mt-3 text-[13.5px] not-italic leading-relaxed text-muted">

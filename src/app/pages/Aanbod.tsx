@@ -102,8 +102,7 @@ export function Aanbod() {
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div className="max-w-[62ch]">
-            <p className="eyebrow">Aanbod</p>
-            <h1 className="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
+            <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
               Lessen voor jeugd en volwassenen
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
@@ -111,7 +110,7 @@ export function Aanbod() {
               lestijden en de indeling bevestigt de trainer na je aanvraag. De school boekt de baan.
             </p>
           </div>
-          <figure className="overflow-hidden rounded-[24px] border border-line bg-paper-deep shadow-soft">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep shadow-soft">
             <img
               src="/images/jeugdles.jpg"
               alt="Jeugdspelers oefenen samen op de tennisbaan"
@@ -195,7 +194,7 @@ export function Aanbod() {
       </section>
 
       <section className="container-page mt-16">
-        <div className="rounded-[24px] border border-line bg-paper-deep/50 px-6 py-8 sm:px-9 sm:py-10">
+        <div className="rounded-2xl border border-line bg-paper-deep/50 px-6 py-8 sm:px-9 sm:py-10">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.03em]">
