@@ -8,7 +8,7 @@ import { buttonClass } from '../components/ui'
 
 const ITEMS: AccordionItem[] = [
   {
-    question: 'Voor wie zijn de lessen bedoeld?',
+    question: 'Voor wie zijn de trainingen bedoeld?',
     answer: (
       <>
         Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt
@@ -132,7 +132,7 @@ export function Faq() {
     <>
       <PageMeta
         title="Veelgestelde vragen"
-        description="Antwoorden over tennislessen, inschrijven, niveaus, gegevens en de afhandeling van aanvragen."
+        description="Antwoorden over tennistrainingen, inschrijven, niveaus, gegevens en de afhandeling van aanvragen."
       />
 
       <section className="container-page pt-10 sm:pt-14">
@@ -142,7 +142,7 @@ export function Faq() {
               Veelgestelde vragen
             </h1>
             <p className="mt-4 max-w-[38ch] text-[14.5px] leading-relaxed text-muted">
-              Over de aanvraag, de indeling van de lessen en wat er met je gegevens gebeurt.
+              Over de aanvraag, de indeling van de trainingen en wat er met je gegevens gebeurt.
             </p>
             <div className="mt-6 rounded-card border border-line bg-surface p-5">
               <p className="text-[13.5px] leading-relaxed text-ink-soft">

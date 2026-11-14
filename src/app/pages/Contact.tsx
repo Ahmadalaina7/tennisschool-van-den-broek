@@ -112,7 +112,7 @@ export function Contact() {
     <>
       <PageMeta
         title="Contact"
-        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over lessen, clinics of een losse les.`}
+        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over trainingen, clinics of een losse les.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">

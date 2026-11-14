@@ -22,7 +22,7 @@ export function OverOns() {
     <>
       <PageMeta
         title="Over de school"
-        description={`Over tennisschool ${site.name}: een zelfstandige trainer, de lessen en hoe je contact opneemt.`}
+        description={`Over tennisschool ${site.name}: een zelfstandige trainer, de trainingen en hoe je contact opneemt.`}
       />
 
       <section className="container-page pt-12 sm:pt-16">
@@ -49,7 +49,7 @@ export function OverOns() {
             <div className="mt-6 space-y-4">
               <p className="prose-copy">
                 Tennisschool {site.name} is een zelfstandige school. {site.role} geeft les aan jeugd en volwassenen, op de
-                baan die jij kiest: groepslessen, privélessen, clinics en kampen.
+                baan die jij kiest: groepstrainingen, privétrainingen, clinics en kampen.
               </p>
               <p className="prose-copy">
                 Je schrijft je in voor een les of een blok, spreekt het tarief met de trainer af en staat daarna gewoon op
@@ -184,7 +184,7 @@ Waar je speelt en hoe je de baan kiest
         ) : (
           <div className="mt-8">
             <Callout>
-              Nog geen trainerprofielen gepubliceerd. Wil je weten wie de lessen geeft en welke ervaring diegene heeft?{' '}
+              Nog geen trainerprofielen gepubliceerd. Wil je weten wie de trainingen geeft en welke ervaring diegene heeft?{' '}
               <Link to="/contact" className="font-medium underline underline-offset-2">
                 Stel je vraag
               </Link>

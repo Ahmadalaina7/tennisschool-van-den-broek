@@ -41,7 +41,7 @@ const STEPS = [
 
 const FAQ = [
   {
-    question: 'Voor wie zijn de lessen bedoeld?',
+    question: 'Voor wie zijn de trainingen bedoeld?',
     answer:
       'Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en deelt je in bij een groep of plant een privéles.',
   },
@@ -130,7 +130,7 @@ function HeroCopy() {
       </h1>
 
       <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-        Groepslessen, privélessen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Eén trainer die je
+        Groepstrainingen, privétrainingen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Eén trainer die je
         niveau kent, een les die past bij jouw agenda.
       </p>
 
@@ -164,7 +164,7 @@ export function Home() {
     <>
       <PageMeta
         title={site.slogan}
-        description={`Tennisschool ${site.name}: groepslessen, privélessen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Plan online je tennisles.`}
+        description={`Tennisschool ${site.name}: groepstrainingen, privétrainingen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Plan online je tennisles.`}
       />
 
       <div className="page-glow relative pb-8 sm:pb-12">
@@ -251,7 +251,7 @@ export function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="aanbod-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
-              Lessen voor jeugd en volwassenen
+              Trainingen voor jeugd en volwassenen
             </h2>
             <p className="mt-2 max-w-[54ch] text-[14.5px] leading-[1.7] text-muted">
               Zes lesvormen voor jeugd en volwassenen. Tarieven, lestijden en de baan stemt de trainer met je af.
@@ -261,7 +261,7 @@ export function Home() {
             to="/aanbod"
             className="group inline-flex min-h-10 items-center gap-1.5 pb-1 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:text-clay"
           >
-            Alle lessen
+            Alle trainingen
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>

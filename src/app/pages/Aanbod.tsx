@@ -95,15 +95,15 @@ export function Aanbod() {
   return (
     <>
       <PageMeta
-        title="Lessen en aanbod"
-        description={`Bekijk het lesaanbod van tennisschool ${site.name}: jeugdlessen, volwassenenlessen, privélessen, clinics, kampen en losse lessen.`}
+        title="Trainingen en aanbod"
+        description={`Bekijk het trainingsaanbod van tennisschool ${site.name}: jeugd, volwassenen, privé, clinics, kampen en losse trainingen.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div className="max-w-[62ch]">
             <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-              Lessen voor jeugd en volwassenen
+              Trainingen voor jeugd en volwassenen
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
               Van de eerste kennismaking tot gericht werken aan je spel. Bij elke les zie je wat erbij hoort; tarieven,
@@ -137,7 +137,7 @@ export function Aanbod() {
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-3">
             <p className="text-[12.5px] text-muted" aria-live="polite">
-              {content.isLoading ? 'Aanbod laden…' : `${filtered.length} ${filtered.length === 1 ? 'les' : 'lessen'}`}
+              {content.isLoading ? 'Aanbod laden…' : `${filtered.length} ${filtered.length === 1 ? 'training' : 'trainingen'}`}
             </p>
             {filtersActive ? (
               <button
@@ -156,8 +156,8 @@ export function Aanbod() {
         </div>
       </section>
 
-      <section className="container-page mt-8" aria-label="Lessen">
-        <h2 className="sr-only">Lessen en lesvormen</h2>
+      <section className="container-page mt-8" aria-label="Trainingen">
+        <h2 className="sr-only">Trainingen en trainingsvormen</h2>
         {content.isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -166,7 +166,7 @@ export function Aanbod() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            title="Geen lessen met deze filters"
+            title="Geen trainingen met deze filters"
             action={
               <button
                 type="button"

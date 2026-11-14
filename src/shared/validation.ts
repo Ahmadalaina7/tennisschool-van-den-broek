@@ -30,7 +30,7 @@ export const REQUEST_TYPES: Record<RequestType, { label: string; short: string; 
   inschrijving: {
     label: 'Inschrijven voor een les',
     short: 'Inschrijving',
-    blurb: 'Direct een plek aanvragen in een van de lessen.',
+    blurb: 'Direct een plek aanvragen in een van de trainingen.',
   },
 }
 
