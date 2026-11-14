@@ -11,9 +11,9 @@ export function SiteFooter() {
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
         <div className="max-w-sm">
           <Brand tone="light" />
-          <p className="mt-5 text-[14px] leading-[1.7]">{site.tagline}</p>
+          <p className="mt-5 text-[14px] leading-[1.7]">            {site.slogan}</p>
           <p className="mt-3 text-[13px] leading-[1.7] text-paper/60">
-            {site.role}. {site.membershipNote}
+            {site.role}. {site.promise}
           </p>
           <Link
             to="/aanvragen?type=proefles"

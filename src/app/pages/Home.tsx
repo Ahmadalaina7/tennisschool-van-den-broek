@@ -11,8 +11,8 @@ import { buttonClass, PlaceholderNotice, Tag, WhatsAppIcon } from '../components
 
 const PILLARS = [
   {
-    title: 'Geen contributie',
-    body: 'Je betaalt per les of per blok. Geen jaarlijks lidmaatschap en geen kosten voor een club waar je niet speelt.',
+    title: 'Techniek als basis',
+    body: 'Elke les begint bij grip, voetenwerk, balans en controle. Van daaruit werk je aan je slagen en je spel.',
   },
   {
     title: 'Eén aanspreekpunt',
@@ -41,9 +41,9 @@ const STEPS = [
 
 const FAQ = [
   {
-    question: 'Moet ik lid zijn van een tennisvereniging?',
+    question: 'Voor wie zijn de lessen bedoeld?',
     answer:
-      'Nee. Tennisschool R.W. van den Broek is een zelfstandige school: je hoeft geen lid te zijn van een club en betaalt geen contributie. Je boekt de les rechtstreeks bij de trainer. Speel je al bij een vereniging, dan kun je daar gewoon lid blijven.',
+      'Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en deelt je in bij een groep of plant een privéles.',
   },
   {
     question: 'Hoe plan ik een tennisles?',
@@ -126,12 +126,12 @@ function HeroCopy() {
       <p className="eyebrow">Tennisschool {site.name}</p>
       <h1 className="mt-3 font-display text-[clamp(2.6rem,5.4vw,4.7rem)] font-extrabold leading-[0.97] tracking-[-0.06em] text-balance text-court">
         <span className="sr-only">Tennisschool {site.name}. </span>
-        Tennisles zonder <em>lidmaatschap</em>
+        Elke slag <em className="whitespace-nowrap">met een plan</em>.
       </h1>
 
       <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-        Groepslessen, privélessen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Je boekt rechtstreeks
-        bij de trainer: geen vereniging, geen contributie en geen wachtlijst.
+        Groepslessen, privélessen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Eén trainer die je
+        niveau kent, een les die past bij jouw agenda.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -145,9 +145,9 @@ function HeroCopy() {
       </div>
 
       <ul className="mt-9 flex flex-wrap gap-2">
-        {['Jeugd en volwassenen', 'Groeps- en privéles', 'Geen lidmaatschap nodig', 'Losse les mogelijk'].map((item) => (
+        {['Jeugd en volwassenen', 'Groeps- en privéles', 'Techniek als basis', 'Losse les mogelijk'].map((item) => (
           <li key={item}>
-            <Tag tone={item === 'Geen lidmaatschap nodig' ? 'ball' : 'neutral'}>{item}</Tag>
+            <Tag tone={item === 'Techniek als basis' ? 'ball' : 'neutral'}>{item}</Tag>
           </li>
         ))}
       </ul>
@@ -163,8 +163,8 @@ export function Home() {
   return (
     <>
       <PageMeta
-        title="Tennisles zonder lidmaatschap"
-        description={`Tennisschool ${site.name}: groepslessen, privélessen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Zelfstandig trainer, geen lidmaatschap nodig.`}
+        title={site.slogan}
+        description={`Tennisschool ${site.name}: groepslessen, privélessen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Plan online je tennisles.`}
       />
 
       <div className="page-glow relative pb-8 sm:pb-12">
@@ -197,11 +197,11 @@ export function Home() {
       <section className="bg-[linear-gradient(90deg,#0b241c,#12382a_45%,#0b241c)] text-white">
         <div className="container-page flex flex-col items-center gap-1 py-3 text-center min-[1100px]:flex-row min-[1100px]:justify-center min-[1100px]:gap-3 min-[1100px]:py-3.5">
           <p className="max-w-[17rem] text-balance text-[14px] font-extrabold leading-tight min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
-            {site.tagline}
+            Les op de baan die jij kiest
           </p>
           <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-orange min-[1100px]:block" />
           <p className="max-w-[17rem] text-balance text-[14px] font-bold leading-tight text-[#ffb767] min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
-            {site.membershipNote}
+            {site.promise}
           </p>
         </div>
       </section>
@@ -289,11 +289,11 @@ export function Home() {
         <div className="rounded-2xl border border-line bg-paper-deep/70 px-6 py-10 sm:px-10 sm:py-12">
           <div className="max-w-[54ch]">
             <h2 id="zonder-titel" className="text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]">
-              Les zonder lidmaatschap.
+              Elke les een stap verder.
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
-              Je hoeft geen lid te worden van een club om bij {site.name} te tennissen. Dat houdt het simpel: één tarief,
-              één trainer en een les die past bij jouw agenda.
+              Eén trainer, één tarief en een les die past bij jouw agenda. Je werkt in een kleine groep of één-op-één aan
+              je spel, met duidelijke doelen per blok.
             </p>
           </div>
 
@@ -354,7 +354,7 @@ export function Home() {
                 <span className="whitespace-nowrap">plan je moment.</span>
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-paper/80">
-                Niets vastleggen, geen lidmaatschap. Je geeft een dag door, de trainer bevestigt het moment.
+                Je geeft een dag door, de trainer bevestigt het moment. Zo weet je snel waar je staat.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
@@ -494,7 +494,7 @@ export function Home() {
       <section className="container-page mt-10">
         <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
           <Check className="mt-0.5 size-3.5 shrink-0 text-court" aria-hidden />
-          {site.membershipNote}
+          Je krijgt binnen één werkdag antwoord; bellen of een WhatsApp-bericht sturen kan ook.
         </p>
       </section>
     </>

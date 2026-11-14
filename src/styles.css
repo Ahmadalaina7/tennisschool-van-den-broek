@@ -180,6 +180,14 @@
       background-color 200ms ease;
   }
 
+  /* Op een telefoon zoomt Safari in zodra een veld kleiner dan 16px is. Zet de
+     velden daar op 16px, zodat het formulier niet verspringt bij het typen. */
+  @media (max-width: 640px) {
+    .field-input {
+      font-size: 1rem;
+    }
+  }
+
   .field-input::placeholder {
     color: var(--color-faint);
   }

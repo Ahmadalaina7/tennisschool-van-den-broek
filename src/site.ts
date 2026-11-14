@@ -11,8 +11,8 @@ export const site = {
   role: 'Zelfstandig tennistrainer',
   /** Werkgebied: de school heeft geen vaste leslocatie, de klant kiest de baan. */
   region: 'Op de baan die jij kiest',
-  /** Eén zin die de school typeert. */
-  tagline: 'Tennisles met een plan, van eerste bal tot wedstrijdpunt.',
+  /** De slogan van de school, op de homepage, in de footer en in de paginatitel. */
+  slogan: 'Elke slag met een plan.',
   email: 'vdbroek2026@outlook.com',
   phone: '06 11 36 13 74',
   /** Hetzelfde nummer in internationale vorm: voor WhatsApp en voor bellen. */
@@ -24,8 +24,8 @@ export const site = {
   existingWebsite: null as string | null,
   /** Reactietermijn die de school hanteert. */
   responsePromise: 'Je krijgt binnen één werkdag antwoord.',
-  /** Kern van het aanbod: lessen zonder verenigingslidmaatschap. */
-  membershipNote: 'Geen lidmaatschap nodig: je boekt rechtstreeks bij de trainer.',
+  /** Waar elke les op voortbouwt. */
+  promise: 'Elke les begint bij wat je al kunt en bouwt van daaruit verder.',
 } as const
 
 export type SiteConfig = typeof site

@@ -12,7 +12,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-04'
+const SEED_VERSION = 'live-2026-11-14'
 
 type Starter = {
   slug: string
@@ -36,9 +36,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'jeugd',
     level: 'alle',
     format: 'groep',
-    summary: 'Tennisles voor kinderen in een vaste groep.',
+    summary: 'Vaste groep, vaste trainer, elke week een stap verder.',
     description:
-      'Kinderen leren de basis van tennis in een vaste groep, ingedeeld naar leeftijd en speelniveau. De trainer werkt stap voor stap aan techniek, spel en plezier. Een eigen racket is in het begin niet nodig.',
+      'Kinderen leren de basis van tennis in een vaste groep, ingedeeld naar leeftijd en speelniveau. Elke les begint bij wat je al kunt: grip, voetenwerk, balans en controle, en daarna puntjes spelen. Een eigen racket is in het begin niet nodig.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -51,9 +51,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'volwassenen',
     level: 'alle',
     format: 'groep',
-    summary: 'Spelen en verbeteren met andere volwassenen op jouw niveau.',
+    summary: 'Veel spelen en gericht verbeteren, op jouw niveau.',
     description:
-      'Veel spelen staat voorop: rally’s, punten en wedstrijdsituaties, met techniek als hulpmiddel. De trainer deelt in naar niveau, van net begonnen tot gevorderd.',
+      'Rally’s, punten en wedstrijdsituaties staan voorop, met techniek als hulpmiddel. De trainer deelt in naar niveau, van net begonnen tot gevorderd, en houdt de groep klein zodat je veel ballen slaat.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -66,9 +66,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'alle',
     level: 'alle',
     format: 'prive',
-    summary: 'Eén-op-één werken aan techniek, tactiek of conditie.',
+    summary: 'Eén-op-één werken aan precies dat ene punt.',
     description:
-      'Inhoud, tempo en duur stem je af met de trainer. Een losse les om één slag onder de knie te krijgen, of een serie om aan je hele spel te bouwen.',
+      'Inhoud, tempo en duur stem je af met de trainer. Eén les om een slag onder de knie te krijgen, of een reeks om aan je hele spel te bouwen. Je krijgt feedback die past bij jouw spel, niet bij het gemiddelde van een groep.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -81,9 +81,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'alle',
     level: 'alle',
     format: 'proefles',
-    summary: 'Eén losse les, zonder verdere verplichting.',
+    summary: 'Eén les, geen verplichting, meteen op de baan.',
     description:
-      'Je boekt één les op de baan die jij kiest en speelt meteen mee. Daarna beslis je rustig of je een reeks wilt.',
+      'Je boekt één les op de baan die jij kiest en speelt meteen mee. De trainer kijkt waar je staat en geeft je een paar dingen mee om aan te werken. Daarna beslis je rustig of je een reeks wilt.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -92,13 +92,13 @@ const PROGRAMMES: Starter[] = [
   },
   {
     slug: 'clinic',
-    title: 'Clinic',
+    title: 'Clinic op maat',
     audience: 'alle',
     level: 'gevorderd',
     format: 'clinic',
-    summary: 'Training rond één thema voor een groep.',
+    summary: 'Een training rond één thema, voor jullie eigen groep.',
     description:
-      'Bijvoorbeeld opslag, netspel of dubbelspel. Geschikt voor teams, vrienden of collega’s; inhoud en duur stemt de trainer vooraf met jullie af.',
+      'Bijvoorbeeld opslag, netspel of dubbelspel. Voor teams, vrienden of collega’s: de trainer stemt inhoud, niveau en duur vooraf met jullie af, zodat iedereen met hetzelfde idee de baan af gaat.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -111,9 +111,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'jeugd',
     level: 'alle',
     format: 'kamp',
-    summary: 'Meerdere dagen tennissen in de vakantie.',
+    summary: 'Een paar dagen veel tennissen in de vakantie.',
     description:
-      'Een paar dagen veel speeltijd, techniek en spelvormen voor kinderen. De data maakt de school per vakantie bekend; geef in je aanvraag door voor welke periode je belangstelling hebt.',
+      'Veel speeltijd, techniek en spelvormen voor kinderen, in de vakantieperiode. De school maakt de data per vakantie bekend; geef in je aanvraag door voor welke periode je belangstelling hebt.',
     schedule: null,
     durationMin: null,
     priceCents: null,

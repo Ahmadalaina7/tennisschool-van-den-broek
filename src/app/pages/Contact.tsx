@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AlertCircle, ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 
@@ -47,6 +47,18 @@ export function Contact() {
   const [reference, setReference] = useState<string | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const alertRef = useRef<HTMLDivElement>(null)
+
+  /* Op mobiel staat de nieuwe stap onder de knop die je net indrukte. Zet de kop
+     daarom bovenaan in beeld en in de focus, zodat je niet midden in het formulier
+     belandt en een schermlezer de stap voorleest. */
+  useEffect(() => {
+    if (step === 0) return
+    const frame = window.requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true })
+      headingRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [step])
 
   const update = <K extends keyof MessageInput>(key: K, value: MessageInput[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }))
@@ -110,8 +122,7 @@ export function Contact() {
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
             Vraag over het aanbod, een clinic voor een groep of iets anders? Stuur een bericht; je krijgt antwoord per
-            e-mail of telefoon. Voor een tennisles plan je direct een moment in de agenda. Je hoeft geen lid te zijn van
-            een vereniging.
+            e-mail of telefoon. Voor een tennisles plan je direct een moment in de agenda.
           </p>
         </div>
       </section>
@@ -205,7 +216,7 @@ export function Contact() {
                 <h2
                   ref={headingRef}
                   tabIndex={-1}
-                  className="mt-5 font-display text-[20px] font-semibold tracking-[-0.03em] outline-none"
+                  className="mt-5 scroll-mt-28 font-display text-[20px] font-semibold tracking-[-0.03em] outline-none"
                 >
                   {step === 0 ? 'Waar gaat je bericht over?' : 'Hoe kan de school je bereiken?'}
                 </h2>
@@ -215,7 +226,7 @@ export function Contact() {
                     ref={alertRef}
                     tabIndex={-1}
                     role="alert"
-                    className="mt-4 rounded-field border border-clay/30 bg-clay-tint/60 px-4 py-3 text-[13px] text-clay-deep outline-none"
+                    className="mt-4 scroll-mt-28 rounded-field border border-clay/30 bg-clay-tint/60 px-4 py-3 text-[13px] text-clay-deep outline-none"
                   >
                     <p className="flex items-center gap-1.5 font-medium">
                       <AlertCircle className="size-4" aria-hidden />

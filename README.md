@@ -5,10 +5,10 @@ tennisschool. Bezoekers bekijken het aanbod met lestijden en tarieven, vragen ee
 proefles of inschrijving aan en sturen een contactbericht; de trainer beheert die
 aanvragen in `/beheer`.
 
-De school is een zzp-bedrijf: je hoeft **geen lid te zijn van een
- tennisvereniging** om les te nemen en er wordt geen contributie gevraagd. Die
-positionering staat in de teksten van de homepage, `/over-ons`, `/aanbod` en
-`/faq`. Er is bewust geen pagina over een vereniging of lidmaatschap.
+De positionering is de slogan **“Elke slag met een plan.”**: elke les begint bij
+wat je al kunt en werkt met een duidelijk doel, en de klant kiest de baan. De
+slogan staat in de paginatitel, de hero, de donkere band, de footer en op
+`/over-ons`; hij komt uit [src/site.ts](src/site.ts) (`slogan`).
 
 > **Herkomst van de gegevens.** Naam, adres, telefoonnummer, KvK-nummer en regio
 > komen uit het handelsregister (KvK 22031551) en de openbare bedrijfsvermeldingen

@@ -170,7 +170,7 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            <p className="mt-6 text-[13px] text-muted">{site.membershipNote}</p>
+            <p className="mt-6 text-[13px] text-muted">{site.promise}</p>
 
             <dl className="mt-6 space-y-2 text-[13.5px] text-muted">
               <div className="flex gap-2">

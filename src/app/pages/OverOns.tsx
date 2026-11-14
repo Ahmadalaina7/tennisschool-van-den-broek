@@ -9,7 +9,7 @@ import { initials } from '../lib/format'
 
 const FACTS = [
   { label: 'Vorm', value: 'Zelfstandige tennisschool' },
-  { label: 'Lidmaatschap', value: 'Niet nodig' },
+  { label: 'Niveaus', value: 'Alle niveaus' },
   { label: 'Voor wie', value: 'Jeugd en volwassenen' },
   { label: 'Eerste stap', value: 'Losse les' },
 ]
@@ -22,7 +22,7 @@ export function OverOns() {
     <>
       <PageMeta
         title="Over de school"
-        description={`Over tennisschool ${site.name}: een zelfstandige trainer, lessen zonder lidmaatschap en hoe je contact opneemt.`}
+        description={`Over tennisschool ${site.name}: een zelfstandige trainer, de lessen en hoe je contact opneemt.`}
       />
 
       <section className="container-page pt-12 sm:pt-16">
@@ -32,7 +32,7 @@ export function OverOns() {
               <span className="text-clay">R.W.</span> van den Broek
             </h1>
             <p className="mt-4 text-[clamp(1.15rem,2.4vw,1.4rem)] font-medium leading-snug tracking-[-0.02em] text-ink-soft">
-              Zelfstandig, zonder vereniging ertussen.
+              {site.slogan}
             </p>
             <figure className="mt-6 overflow-hidden rounded-[15px] border border-line bg-paper-deep">
               <img
@@ -52,9 +52,9 @@ export function OverOns() {
                 baan die jij kiest: groepslessen, privélessen, clinics en kampen.
               </p>
               <p className="prose-copy">
-                Je hoeft geen lid te zijn van een tennisvereniging om mee te doen. Je schrijft je in voor een les of blok,
-                spreekt het tarief met de trainer af en staat daarna gewoon op de baan. De school boekt die baan; daar hoef
-                je zelf niets voor te regelen. Speel je al bij een club, dan blijft dat lidmaatschap gewoon bestaan.
+                Je schrijft je in voor een les of een blok, spreekt het tarief met de trainer af en staat daarna gewoon op
+                de baan. De school boekt die baan; daar hoef je zelf niets voor te regelen. Speel je al bij een club, dan
+                kan de les vaak op de banen waar je speelt.
               </p>
               <p className="prose-copy">
                 Bij de indeling kijkt de trainer naar leeftijd en speelervaring. Beginners starten met de basis van techniek
@@ -75,7 +75,7 @@ export function OverOns() {
           </div>
 
           <aside className="h-fit rounded-2xl border border-line bg-surface p-6 shadow-soft">
-            <Tag tone="ball">Geen lidmaatschap</Tag>
+            <Tag tone="ball">Persoonlijke aandacht</Tag>
             <h2 className="mt-4 text-[17px] font-semibold tracking-[-0.02em]">Zo is de school opgezet</h2>
             <dl className="mt-4 divide-y divide-line border-t border-line text-[13.5px]">
               {FACTS.map((fact) => (
@@ -85,7 +85,7 @@ export function OverOns() {
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-faint">{site.membershipNote}</p>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-faint">{site.promise}</p>
             <Link
               to="/locaties"
               className="mt-4 inline-flex items-center gap-1.5 border-t border-line pt-4 text-[13px] font-medium text-clay transition-colors duration-200 hover:text-clay-deep"
@@ -198,8 +198,8 @@ Waar je speelt en hoe je de baan kiest
         <div className="rounded-2xl border border-line bg-surface px-6 py-8 shadow-soft sm:px-9">
           <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">Klaar om te beginnen?</h2>
           <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-muted">
-            Je plant een losse les of schrijft je meteen in voor een reeks, zonder lid te worden. Je geeft een
-            voorkeursdag door; de trainer bevestigt het moment.
+            Je plant een losse les of schrijft je meteen in voor een reeks. Je geeft een voorkeursdag door; de trainer
+            bevestigt het moment.
           </p>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-5')}>
             Plan je tennisles

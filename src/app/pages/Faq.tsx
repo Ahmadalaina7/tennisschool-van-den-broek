@@ -8,12 +8,11 @@ import { buttonClass } from '../components/ui'
 
 const ITEMS: AccordionItem[] = [
   {
-    question: 'Moet ik lid zijn van een vereniging?',
+    question: 'Voor wie zijn de lessen bedoeld?',
     answer: (
       <>
-        Nee. Tennisschool {site.name} is een zelfstandige school: je hoeft geen lid te zijn van een tennisvereniging en je
-        betaalt geen contributie. Je boekt de les rechtstreeks bij de trainer. Speel je al bij een club, dan kun je daar
-        gewoon lid blijven.
+        Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt
+        waar je staat en deelt je in bij een groep of plant een privéles.
       </>
     ),
   },

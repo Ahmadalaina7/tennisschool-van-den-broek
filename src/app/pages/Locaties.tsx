@@ -49,8 +49,7 @@ export function Locaties() {
           Jij kiest de baan.
         </h1>
         <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-muted">
-          Geen vaste leslocatie en geen lidmaatschap. Je speelt bij je eigen vereniging, op openbare banen of op een park
-          verderop.
+          Geen vaste leslocatie: je speelt bij je eigen vereniging, op openbare banen of op een park verderop.
         </p>
       </section>
 

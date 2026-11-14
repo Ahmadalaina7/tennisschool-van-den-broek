@@ -148,7 +148,7 @@ export function ProgrammeDetail() {
 
               <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[12.5px] text-muted">
                 {[
-                  'Geen lidmaatschap nodig',
+                  'Techniek als basis',
                   'Aanvraag zonder account',
                   'Je ontvangt direct een aanvraagnummer',
                   'De trainer bevestigt het moment',
