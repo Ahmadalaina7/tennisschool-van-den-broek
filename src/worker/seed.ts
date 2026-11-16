@@ -5,21 +5,21 @@ import { id } from './db'
  *
  * De schoolgegevens komen uit het handelsregister (KvK 22031551) en de openbare
  * bedrijfsvermeldingen van Tennisschool R.W. van den Broek in Vlissingen. Tarieven
- * en lestijden zijn nog niet aangeleverd en staan daarom op "op aanvraag"; de
+ * en trainingstijden zijn nog niet aangeleverd en staan daarom op "op aanvraag"; de
  * trainer vult ze aan in het beheer.
  *
  * De seed draait één keer per database (meta: content_seed) en schrijft nooit over
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-14'
+const SEED_VERSION = 'live-2026-11-16-uitje'
 
 type Starter = {
   slug: string
   title: string
-  audience: 'jeugd' | 'volwassenen' | 'alle'
+  audience: 'jeugd' | 'volwassenen' | 'scholen' | 'bedrijven' | 'alle'
   level: 'beginner' | 'gevorderd' | 'alle'
-  format: 'groep' | 'prive' | 'clinic' | 'kamp' | 'proefles'
+  format: 'groep' | 'prive' | 'duo' | 'clinic' | 'kamp' | 'proefles'
   summary: string
   description: string
   schedule: string | null
@@ -36,9 +36,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'jeugd',
     level: 'alle',
     format: 'groep',
-    summary: 'Vaste groep, vaste trainer, elke week een stap verder.',
+    summary: 'Groep van 2 tot 4, vaste trainer, elke week een stap verder.',
     description:
-      'Kinderen leren de basis van tennis in een vaste groep, ingedeeld naar leeftijd en speelniveau. Elke les begint bij wat je al kunt: grip, voetenwerk, balans en controle, en daarna puntjes spelen. Een eigen racket is in het begin niet nodig.',
+      'Kinderen leren de basis van tennis in een vaste groep van 2 tot 4, ingedeeld naar leeftijd en speelniveau. Elke training begint bij wat je al kunt: grip, voetenwerk, balans en controle, en daarna puntjes spelen. Een eigen racket is in het begin niet nodig.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -51,9 +51,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'volwassenen',
     level: 'alle',
     format: 'groep',
-    summary: 'Veel spelen en gericht verbeteren, op jouw niveau.',
+    summary: 'Groep van 2 tot 4. Veel spelen en gericht verbeteren, op jouw niveau.',
     description:
-      'Rally’s, punten en wedstrijdsituaties staan voorop, met techniek als hulpmiddel. De trainer deelt in naar niveau, van net begonnen tot gevorderd, en houdt de groep klein zodat je veel ballen slaat.',
+      'Rally’s, punten en wedstrijdsituaties staan voorop, met techniek als hulpmiddel. De trainer deelt in naar niveau, van net begonnen tot gevorderd, in een groep van 2 tot 4 zodat je veel ballen slaat.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -62,28 +62,28 @@ const PROGRAMMES: Starter[] = [
   },
   {
     slug: 'priveles',
-    title: 'Privéles',
+    title: 'Privétraining',
     audience: 'alle',
     level: 'alle',
     format: 'prive',
     summary: 'Eén-op-één werken aan precies dat ene punt.',
     description:
-      'Inhoud, tempo en duur stem je af met de trainer. Eén les om een slag onder de knie te krijgen, of een reeks om aan je hele spel te bouwen. Je krijgt feedback die past bij jouw spel, niet bij het gemiddelde van een groep.',
+      'Inhoud, tempo en duur stem je af met de trainer. Eén training om een slag onder de knie te krijgen, of een reeks om aan je hele spel te bouwen. Je krijgt feedback die past bij jouw spel, niet bij het gemiddelde van een groep.',
     schedule: null,
     durationMin: null,
     priceCents: null,
     priceNote: '',
-    sortOrder: 30,
+    sortOrder: 5,
   },
   {
-    slug: 'proefles',
-    title: 'Losse les',
+    slug: 'duo',
+    title: 'Duotraining',
     audience: 'alle',
     level: 'alle',
-    format: 'proefles',
-    summary: 'Eén les, geen verplichting, meteen op de baan.',
+    format: 'duo',
+    summary: 'Met z’n tweeën werken aan jullie spel.',
     description:
-      'Je boekt één les op de baan die jij kiest en speelt meteen mee. De trainer kijkt waar je staat en geeft je een paar dingen mee om aan te werken. Daarna beslis je rustig of je een reeks wilt.',
+      'Voor twee spelers die samen willen trainen: vrienden, een dubbelkoppel of ouder en kind. De trainer stemt tempo en inhoud op jullie af en boekt de baan die jullie kiezen.',
     schedule: null,
     durationMin: null,
     priceCents: null,
@@ -106,19 +106,34 @@ const PROGRAMMES: Starter[] = [
     sortOrder: 50,
   },
   {
-    slug: 'tenniskamp',
-    title: 'Tenniskamp',
-    audience: 'jeugd',
+    slug: 'scholen',
+    title: 'Scholen',
+    audience: 'scholen',
     level: 'alle',
-    format: 'kamp',
-    summary: 'Een paar dagen veel tennissen in de vakantie.',
+    format: 'groep',
+    summary: 'Tennis op school, tijdens schooltijd of erna.',
     description:
-      'Veel speeltijd, techniek en spelvormen voor kinderen, in de vakantieperiode. De school maakt de data per vakantie bekend; geef in je aanvraag door voor welke periode je belangstelling hebt.',
+      'De trainer komt naar de school of plant de training op een baan in de buurt. Groepsgrootte, leeftijd en tijdstip stemt hij af met de school.',
     schedule: null,
     durationMin: null,
     priceCents: null,
     priceNote: '',
     sortOrder: 60,
+  },
+  {
+    slug: 'bedrijven',
+    title: 'Bedrijfsuitje',
+    audience: 'bedrijven',
+    level: 'alle',
+    format: 'clinic',
+    summary: 'De trainer regelt een tennisuitje voor je team.',
+    description:
+      'Een clinic of een reeks trainingen voor collega’s. De trainer stemt niveau en duur af, reserveert de baan en geeft de training.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 70,
   },
 ]
 
@@ -146,7 +161,7 @@ const LOCATIONS: {
     city: null,
     postcode: null,
     accessNote:
-      'De lessen worden gegeven op de tennisbanen in Vlissingen en Oost-Souburg. Bij de bevestiging van je les hoor je op welke baan je terechtkomt.',
+      'De trainingen worden gegeven op de tennisbanen in Vlissingen en Oost-Souburg. Bij de bevestiging van je training hoor je op welke baan je terechtkomt.',
     sortOrder: 10,
   },
 ]
@@ -194,6 +209,10 @@ async function seedProgrammes(db: D1Database) {
         ),
     ),
   )
+  await db
+    .prepare('UPDATE programmes SET published = 0, updated_at = ? WHERE slug IN (?, ?)')
+    .bind(stamp, 'tenniskamp', 'proefles')
+    .run()
 }
 
 async function seedCoaches(db: D1Database) {

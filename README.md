@@ -1,11 +1,11 @@
 # Tennisschool R.W. van den Broek — website met inschrijvingen en beheer
 
 Publieke website plus beveiligde beheeromgeving voor een zelfstandige
-tennisschool. Bezoekers bekijken het aanbod met lestijden en tarieven, vragen een
+tennisschool. Bezoekers bekijken het aanbod met trainingstijden en tarieven, vragen een
 proefles of inschrijving aan en sturen een contactbericht; de trainer beheert die
 aanvragen in `/beheer`.
 
-De positionering is de slogan **“Elke slag met een plan.”**: elke les begint bij
+De positionering is de slogan **“Elke slag met een plan.”**: elke training begint bij
 wat je al kunt en werkt met een duidelijk doel, en de klant kiest de baan. De
 slogan staat in de paginatitel, de hero, de donkere band, de footer en op
 `/over-ons`; hij komt uit [src/site.ts](src/site.ts) (`slogan`).
@@ -13,7 +13,7 @@ slogan staat in de paginatitel, de hero, de donkere band, de footer en op
 > **Herkomst van de gegevens.** Naam, adres, telefoonnummer, KvK-nummer en regio
 > komen uit het handelsregister (KvK 22031551) en de openbare bedrijfsvermeldingen
 > van de school in Vlissingen, met het e-mailadres van de trainer. Alleen de
-> **tarieven en lestijden zijn nog niet aangeleverd**: die staan op “op aanvraag”.
+> **tarieven en trainingstijden zijn nog niet aangeleverd**: die staan op “op aanvraag”.
 > Vul ze aan in `/beheer` en in [src/site.ts](src/site.ts) voordat je live gaat.
 >
 > **Foto's.** De sfeerbeelden in `public/images` komen van Unsplash (vrij te
@@ -60,15 +60,15 @@ actief worden.
 
 - **Schoolgegevens** (naam, regio, e-mail, telefoon, adres, KvK, reactietermijn):
   [src/site.ts](src/site.ts). Hier staan nu verzonnen waarden in; vervang ze.
-- **Aanbod, tarieven en lestijden**, **trainers** en **locaties**: in het beheer
-  (`/beheer/lessen`, `/beheer/trainers`). Elke les heeft een veld *Lestijden*,
-  bijvoorbeeld “Woensdag 16:00–17:00 · zaterdag 10:00–11:00”. De leslocatie is
+- **Aanbod, tarieven en trainingstijden**, **trainers** en **locaties**: in het beheer
+  (`/beheer/trainingen`, `/beheer/trainers`). Elke training heeft een veld *Trainingstijden*,
+  bijvoorbeeld “Woensdag 16:00–17:00 · zaterdag 10:00–11:00”. De trainingslocatie is
   geen vaste lijst: de klant noemt een baan of plaats bij de aanvraag.
 - **Voorbeeldaanvragen en -berichten** in het beheer zijn demo's. Verwijder ze met
   de knop *Verwijderen* op de detailpagina, of leeg de database.
 
 De seed in [src/worker/seed.ts](src/worker/seed.ts) vult een **lege** database:
-zes lessen, één trainer en één locatie. Er worden geen voorbeeldaanvragen of
+zes trainingen, één trainer en één locatie. Er worden geen voorbeeldaanvragen of
 -berichten meer aangemaakt, zodat het beheer met een lege inbox start. De seed
 draait één keer per database (meta-sleutel `content_seed`) en schrijft nooit over
 bestaande aanvragen of berichten heen. Trainers en locaties worden alleen
@@ -125,7 +125,7 @@ formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
 
 ## Hoe aanvragen lopen
 
-1. Bezoeker kiest proefles of inschrijving, daarna een les uit het aanbod.
+1. Bezoeker kiest proefles of inschrijving, daarna een training uit het aanbod.
 2. Stap 2: leerling (naam, leeftijd, speelervaring).
 3. Stap 3: gewenste startdatum in de agenda en een voorkeursmoment.
 4. Stap 4: contactpersoon (bij minderjarigen verplicht ouder/verzorger), privacy,
@@ -172,9 +172,9 @@ geannuleerd) met een interne notitie. Elke statuswijziging wordt in
 
 Via de browser (1440, 768 en 390 px) en met HTTP-verzoeken: alle publieke routes
 en beheerschermen, de vierstaps-aanvraag met agendakeuze en deep links vanuit een
-les, de ouder/verzorger-plicht onder 18, het contactformulier, bevestigingen,
+training, de ouder/verzorger-plicht onder 18, het contactformulier, bevestigingen,
 validatiefouten, dubbele aanvragen, rate limiting, cross-origin weigering,
 inloggen/geen-toegang in het beheer, statuswijzigingen met historie, en het
-bewerken van lessen (inclusief lestijden), trainers en locaties. Contrast,
+bewerken van trainingen (inclusief trainingstijden), trainers en locaties. Contrast,
 kopstructuur, labels en toetsenbordfocus zijn gecontroleerd; `npm run typecheck`
 en `npm run build` zijn schoon en de gebouwde Worker is apart in workerd getest.

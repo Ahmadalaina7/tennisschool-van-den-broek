@@ -36,7 +36,7 @@ export function AdminRequests() {
         <div>
           <h1 className="font-display text-[clamp(1.8rem,3.4vw,2.4rem)] font-semibold tracking-[-0.038em]">Aanvragen</h1>
           <p className="mt-1.5 text-[13.5px] text-muted">
-            Tennislessen en inschrijvingen. Alleen bevoegde medewerkers kunnen deze gegevens zien.
+            Trainingen en inschrijvingen. Alleen bevoegde medewerkers kunnen deze gegevens zien.
           </p>
         </div>
         <p className="text-[12.5px] text-muted" aria-live="polite">
@@ -56,7 +56,7 @@ export function AdminRequests() {
               type="search"
               value={q}
               onChange={(event) => setQ(event.target.value)}
-              placeholder="Naam, e-mail, referentie of les"
+              placeholder="Naam, e-mail, referentie of training"
               className="field-input pl-9"
             />
           </div>
@@ -90,7 +90,7 @@ export function AdminRequests() {
             className="field-input mt-1.5 min-w-[150px]"
           >
             <option value="">Alles</option>
-            <option value="proefles">Tennisles</option>
+            <option value="proefles">Training</option>
             <option value="inschrijving">Inschrijving</option>
           </select>
         </div>
@@ -147,7 +147,7 @@ export function AdminRequests() {
           >
             {filtersActive
               ? 'Pas de zoekopdracht of status aan.'
-              : 'Nieuwe les- en inschrijvingsaanvragen verschijnen hier automatisch.'}
+              : 'Nieuwe aanvragen voor een training of inschrijving verschijnen hier automatisch.'}
           </EmptyState>
         ) : (
           <ul className="space-y-2">
@@ -162,7 +162,7 @@ export function AdminRequests() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[11.5px] tabular text-faint">{request.reference}</span>
                         <Tag tone={request.type === 'proefles' ? 'clay' : 'court'}>
-                          {request.type === 'proefles' ? 'Tennisles' : 'Inschrijving'}
+                          {request.type === 'proefles' ? 'Training' : 'Inschrijving'}
                         </Tag>
                         {request.isGuardian ? <Tag>Ouder/verzorger</Tag> : null}
                       </div>

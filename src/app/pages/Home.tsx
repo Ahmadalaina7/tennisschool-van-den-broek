@@ -12,7 +12,7 @@ import { buttonClass, PlaceholderNotice, Tag, WhatsAppIcon } from '../components
 const PILLARS = [
   {
     title: 'Techniek als basis',
-    body: 'Elke les begint bij grip, voetenwerk, balans en controle. Van daaruit werk je aan je slagen en je spel.',
+    body: 'Elke training begint bij grip, voetenwerk, balans en controle. Van daaruit werk je aan je slagen en je spel.',
   },
   {
     title: 'Eén aanspreekpunt',
@@ -20,35 +20,40 @@ const PILLARS = [
   },
   {
     title: 'Instappen wanneer het past',
-    body: 'Je plant les voor les; beginnen halverwege een blok is in overleg mogelijk.',
+    body: 'Je plant training voor training; beginnen halverwege een training is in overleg mogelijk.',
   },
 ]
 
 const STEPS = [
   {
-    title: 'Kies je les',
-    body: 'Bekijk het aanbod en kies de vorm die past: jeugd of volwassenen, groep of privé, clinic of kamp.',
+    title: 'Kies je training',
+    body: 'Privétraining is de basis. Daarnaast kies je een groep, duo, clinic, of een training voor school of bedrijf.',
   },
   {
     title: 'Geef je voorkeur door',
-    body: 'In de agenda kies je een gewenste startdatum en een moment op de dag. Dat is een voorkeur, nog geen bevestigde les.',
+    body: 'In de agenda kies je een gewenste startdatum en een moment op de dag. Dat is een voorkeur, nog geen bevestigde training.',
   },
   {
     title: 'De trainer bevestigt',
-    body: 'Je aanvraag komt direct bij de trainer binnen. Hij neemt contact op over de indeling en de startdatum.',
+    body: 'Je aanvraag komt direct bij de trainer binnen. De trainer neemt contact op over de indeling en de startdatum.',
   },
 ]
 
 const FAQ = [
   {
-    question: 'Voor wie zijn de trainingen bedoeld?',
+    question: 'Ik ben op vakantie in Nederland. Kan ik een training volgen?',
     answer:
-      'Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en deelt je in bij een groep of plant een privéles.',
+      'Ja. Eén training of een paar dagen achter elkaar. Je kiest de baan, de trainer reserveert hem. Plan de training via het formulier of stuur een WhatsApp-bericht.',
   },
   {
-    question: 'Hoe plan ik een tennisles?',
+    question: 'Voor wie zijn de trainingen bedoeld?',
     answer:
-      'Via het aanvraagformulier kies je “tennisles”, de les die je wilt volgen en een voorkeursdatum in de agenda. Je ontvangt direct een aanvraagnummer op het scherm. De trainer neemt daarna contact op om het moment te bevestigen.',
+      'Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en deelt je in bij een groep of plant een privétraining.',
+  },
+  {
+    question: 'Hoe plan ik een training?',
+    answer:
+      'Via het aanvraagformulier kies je “training”, de training die je wilt volgen en een voorkeursdatum in de agenda. Je ontvangt direct een aanvraagnummer op het scherm. De trainer neemt daarna contact op om het moment te bevestigen.',
   },
   {
     question: 'Is mijn voorkeursdatum al een afspraak?',
@@ -63,23 +68,23 @@ const FAQ = [
   {
     question: 'Moet ik zelf een baan reserveren?',
     answer:
-      'Nee. Je geeft in het formulier door waar je wilt trainen en de school boekt de baan. Je hoeft dus geen baan te reserveren en betaalt vooraf niets. Weet je nog geen baan, dan denkt de trainer mee; bij de bevestiging hoor je op welke baan je terechtkomt.',
+      'Nee. Je geeft in het formulier door waar je wilt trainen en de trainer boekt de baan. Je hoeft dus geen baan te reserveren en betaalt vooraf niets. Weet je nog geen baan, dan denkt de trainer mee; bij de bevestiging hoor je op welke baan je terechtkomt.',
   },
   {
-    question: 'Wat kost een les?',
+    question: 'Wat kost een training?',
     answer:
-      'Dat verschilt per lesvorm en per groep. Bij elke les zie je wat erbij hoort; het definitieve tarief bevestigt de trainer bij je aanvraag. Betalen gaat in overleg met de trainer; op deze site zit geen online betaalproces.',
+      'Dat verschilt per trainingsvorm en per groep. Bij elke training zie je wat erbij hoort; het definitieve tarief bevestigt de trainer bij je aanvraag. Betalen gaat in overleg met de trainer; op deze site zit geen online betaalproces.',
   },
 ]
 
 const LOCATION_CHOICES = [
   {
     title: 'Je eigen vereniging',
-    body: 'Speel je al bij een club? Dan kan de les vaak gewoon op de banen waar je lid bent.',
+    body: 'Speel je al bij een club? Dan kan de training vaak gewoon op de banen waar je lid bent.',
   },
   {
     title: 'Openbare banen',
-    body: 'Overal waar een baan vrij is, huurt de school die voor je les; jij hoeft niets te reserveren.'
+    body: 'Overal waar een baan vrij is, huurt de trainer die voor je training; jij hoeft niets te reserveren.'
   },
   {
     title: 'Nog geen baan',
@@ -127,44 +132,36 @@ function HeroCopy() {
       <h1 className="mt-3 font-display text-[clamp(2.6rem,5.4vw,4.7rem)] font-extrabold leading-[0.97] tracking-[-0.06em] text-balance text-court">
         <span className="sr-only">Tennisschool {site.name}. </span>
         Elke slag <em className="whitespace-nowrap">met een plan</em>.
-      </h1>
+          </h1>
 
-      <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-        Groepstrainingen, privétrainingen en clinics voor jeugd en volwassenen, op de baan die jij kiest. Eén trainer die je
-        niveau kent, een les die past bij jouw agenda.
-      </p>
+          <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
+            Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.
+          </p>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
-          Plan je tennisles
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-        <Link to="/aanbod" className={buttonClass('secondary', 'lg')}>
-          Bekijk het aanbod
-        </Link>
-      </div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
+          Plan je privétraining
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link to="/aanbod" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
+              Bekijk het aanbod
+            </Link>
+          </div>
 
-      <ul className="mt-9 flex flex-wrap gap-2">
-        {['Jeugd en volwassenen', 'Groeps- en privéles', 'Techniek als basis', 'Losse les mogelijk'].map((item) => (
-          <li key={item}>
-            <Tag tone={item === 'Techniek als basis' ? 'ball' : 'neutral'}>{item}</Tag>
-          </li>
-        ))}
-      </ul>
-    </div>
+        </div>
   )
 }
 
 export function Home() {
   const content = usePublicContent()
   const programmes = content.data?.programmes ?? []
-  const featured = programmes.slice(0, 3)
+  const featured = [...programmes].sort((a, b) => Number(b.format === 'prive') - Number(a.format === 'prive') || a.sortOrder - b.sortOrder)
 
   return (
     <>
       <PageMeta
         title={site.slogan}
-        description={`Tennisschool ${site.name}: groepstrainingen, privétrainingen, clinics en kampen voor jeugd en volwassenen, op de baan die jij kiest. Plan online je tennisles.`}
+        description={`Tennisschool ${site.name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.`}
       />
 
       <div className="page-glow relative pb-8 sm:pb-12">
@@ -178,7 +175,7 @@ export function Home() {
             alt="Tennisser slaat een bal tijdens een training op de baan"
             width={1600}
             height={1067}
-            className="h-[280px] w-full object-cover shadow-[0_28px_68px_rgba(11,36,28,0.18)] [border-radius:24px_24px_66px_24px] sm:h-[420px] lg:h-[500px] lg:[border-radius:34px_34px_108px_34px]"
+            className="h-[210px] w-full object-cover shadow-[0_28px_68px_rgba(11,36,28,0.18)] [border-radius:24px_24px_66px_24px] sm:h-[420px] lg:h-[500px] lg:[border-radius:34px_34px_108px_34px]"
             loading="eager"
             decoding="async"
           />
@@ -187,7 +184,7 @@ export function Home() {
             className="relative z-10 mx-3.5 -mt-8 block max-w-none rounded-2xl bg-[linear-gradient(145deg,#1a4a38,#0b241c)] px-4 py-4 text-white shadow-[0_18px_40px_rgba(11,36,28,0.28)] sm:absolute sm:bottom-8 sm:left-0 sm:mx-0 sm:mt-0 sm:max-w-[250px] sm:-translate-x-3"
           >
             <span className="block font-extrabold text-[#ffb86d]">Op jouw baan</span>
-            <span className="mt-1 block text-[14px] leading-snug text-white/80">De school boekt de baan. Jij komt spelen.</span>
+            <span className="mt-1 block text-[14px] leading-snug text-white/80">De trainer boekt de baan. Jij komt spelen.</span>
           </Link>
         </figure>
         </div>
@@ -195,14 +192,67 @@ export function Home() {
       </div>
 
       <section className="bg-[linear-gradient(90deg,#0b241c,#12382a_45%,#0b241c)] text-white">
-        <div className="container-page flex flex-col items-center gap-1 py-3 text-center min-[1100px]:flex-row min-[1100px]:justify-center min-[1100px]:gap-3 min-[1100px]:py-3.5">
-          <p className="max-w-[17rem] text-balance text-[14px] font-extrabold leading-tight min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
-            Les op de baan die jij kiest
+        <div className="container-page flex flex-col items-center gap-1 py-3 text-center min-[1280px]:flex-row min-[1280px]:justify-center min-[1280px]:gap-3 min-[1280px]:py-3.5">
+          <p className="max-w-[22rem] text-balance text-[14px] font-extrabold leading-tight min-[1280px]:max-w-none min-[1280px]:text-nowrap min-[1280px]:text-[15px]">
+            Training op de baan die jij kiest
           </p>
-          <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-orange min-[1100px]:block" />
-          <p className="max-w-[17rem] text-balance text-[14px] font-bold leading-tight text-[#ffb767] min-[1100px]:max-w-none min-[1100px]:text-nowrap min-[1100px]:text-[clamp(13px,1.15vw,17px)]">
+          <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-orange min-[1280px]:block" />
+          <p className="max-w-[22rem] text-balance text-[14px] font-bold leading-tight text-[#ffb767] min-[1280px]:max-w-none min-[1280px]:text-[15px]">
             {site.promise}
           </p>
+        </div>
+      </section>
+
+      <section className="container-page mt-14 sm:mt-16" aria-labelledby="vakantie-titel">
+        <div className="overflow-hidden rounded-2xl bg-[#0a2a1d] px-6 py-8 text-white sm:px-10 sm:py-12">
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d7e56a]">Visiting the Netherlands</p>
+              <h2
+                id="vakantie-titel"
+                className="mt-3 max-w-[14ch] font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
+              >
+                Training tijdens je vakantie.
+              </h2>
+              <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-white">
+                Private tennis training during your stay. You choose the court.
+              </p>
+              <p className="mt-3 max-w-[52ch] text-[14.5px] leading-[1.7] text-white/72">
+                Eén training of een paar dagen achter elkaar, privé of als duo. De trainer reserveert de baan aan de
+                Zeeuwse kust. Jij komt spelen.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
+                  Plan je training
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                <a
+                  href={whatsappHref('Hello, I would like tennis training during my stay in the Netherlands.')}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}
+                >
+                  <WhatsAppIcon className="size-4" aria-hidden />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+            <ul className="grid gap-3">
+              {[
+                ['Op jouw niveau', 'Beginner of gevorderd. De training sluit aan op wat je al kunt.'],
+                ['Eén training of een reeks', 'Een los moment, of een paar dagen tijdens je verblijf.'],
+                ['De baan is geregeld', 'Jij kiest waar je speelt. De trainer reserveert de baan.'],
+              ].map(([title, body]) => (
+                <li key={title} className="rounded-xl border border-white/12 bg-white/6 px-4 py-3.5">
+                  <p className="flex items-center gap-2 text-[14.5px] font-semibold tracking-[-0.02em]">
+                    <Check className="size-4 shrink-0 text-[#d7e56a]" aria-hidden />
+                    {title}
+                  </p>
+                  <p className="mt-1 pl-6 text-[13px] leading-relaxed text-white/68">{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -214,11 +264,11 @@ export function Home() {
                 id="baan-titel"
                 className="max-w-[20ch] text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]"
               >
-                Elke les begint bij wat je al kunt.
+                Elke training begint bij wat je al kunt.
               </h2>
               <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.7] text-muted">
-                Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de les daarop af. Kleine
-                groepen, duidelijke doelen per blok en les van een trainer die de groep kent.
+                Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de training daarop af. Kleine
+                groepen, duidelijke doelen per training en begeleiding van een trainer die de groep kent.
               </p>
               <Link
                 to="/locaties"
@@ -251,10 +301,11 @@ export function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="aanbod-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
-              Trainingen voor jeugd en volwassenen
+              Alle trainingen
             </h2>
-            <p className="mt-2 max-w-[54ch] text-[14.5px] leading-[1.7] text-muted">
-              Zes lesvormen voor jeugd en volwassenen. Tarieven, lestijden en de baan stemt de trainer met je af.
+            <p className="mt-2 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted">
+              Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven.
+              Tarieven en de baan stemt de trainer met je af.
             </p>
           </div>
           <Link
@@ -285,15 +336,54 @@ export function Home() {
         ) : null}
       </section>
 
+      <section className="container-page mt-20 sm:mt-24" aria-labelledby="bedrijf-titel">
+        <div className="grid gap-8 overflow-hidden rounded-2xl border border-line border-l-[3px] border-l-[#ff8a05] bg-surface px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">Voor bedrijven</p>
+            <h2
+              id="bedrijf-titel"
+              className="mt-3 max-w-[16ch] font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
+            >
+              Een tennisuitje, door de trainer geregeld.
+            </h2>
+            <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted">
+              Voor een team, een afdeling of een relatie. Clinic of een reeks trainingen. De trainer stemt niveau en duur
+              af, reserveert de baan en geeft de training.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link to="/aanvragen?type=proefles&programme=bedrijven" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
+                Plan het uitje
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link to="/contact" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
+                Stuur een bericht
+              </Link>
+            </div>
+          </div>
+          <ul className="grid gap-3">
+            {[
+              ['De baan', 'De trainer reserveert de baan die bij de groep past.'],
+              ['Het programma', 'Niveau en duur worden vooraf afgestemd.'],
+              ['De vorm', 'Een clinic op één dag, of een reeks trainingen.'],
+            ].map(([title, body]) => (
+              <li key={title} className="rounded-xl border border-line bg-paper px-4 py-3.5">
+                <p className="text-[14.5px] font-semibold tracking-[-0.02em]">{title}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="zonder-titel">
         <div className="rounded-2xl border border-line bg-paper-deep/70 px-6 py-10 sm:px-10 sm:py-12">
           <div className="max-w-[54ch]">
             <h2 id="zonder-titel" className="text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]">
-              Elke les een stap verder.
+              Elke training een stap verder.
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
-              Eén trainer, één tarief en een les die past bij jouw agenda. Je werkt in een kleine groep of één-op-één aan
-              je spel, met duidelijke doelen per blok.
+              Eén trainer, één tarief en een training die past bij jouw agenda. Je werkt in een groep van 2 tot 4 of één-op-één aan
+              je spel, met duidelijke doelen per training.
             </p>
           </div>
 
@@ -315,7 +405,7 @@ export function Home() {
               Zo werkt een aanvraag
             </h2>
             <p className="mt-3 max-w-[38ch] text-[14.5px] leading-[1.7] text-muted">
-              Je vraagt online aan, de trainer bevestigt. Geen account nodig om een tennisles te plannen.
+              Je vraagt online aan, de trainer bevestigt. Geen account nodig om een training te plannen.
             </p>
             <Link
               to="/aanvragen?type=proefles"
@@ -346,19 +436,19 @@ export function Home() {
         <div className="on-dark relative overflow-hidden rounded-[30px] border-l-[5px] border-orange bg-[linear-gradient(135deg,#0b241c,#1a4a38)] px-6 py-10 text-white sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Tag tone="ball">Tennisles</Tag>
+              <Tag tone="ball">Training</Tag>
               {/* "plan je moment" blijft aan elkaar: anders staat "je" alleen
                   aan het begin van de tweede regel. */}
               <h2 className="mt-5 max-w-[20ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
-                Kies je les,{' '}
+                Kies je training,{' '}
                 <span className="whitespace-nowrap">plan je moment.</span>
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-paper/80">
                 Je geeft een dag door, de trainer bevestigt het moment. Zo weet je snel waar je staat.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'lg')}>
-                  Plan je tennisles
+                <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg')}>
+                  Plan je privétraining
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link
@@ -386,8 +476,8 @@ export function Home() {
               Jij kiest de baan.
             </h2>
             <p className="mt-2 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted">
-              Er is geen vaste leslocatie. Je speelt waar jij wilt: bij je eigen vereniging, op de openbare banen in de buurt
-              of op een park verderop. Je geeft het door bij je aanvraag; de school boekt de baan.
+              Er is geen vaste trainingslocatie. Je speelt waar jij wilt: bij je eigen vereniging, op de openbare banen in de buurt
+              of op een park verderop. Je geeft het door bij je aanvraag; de trainer boekt de baan.
             </p>
           </div>
           <Link

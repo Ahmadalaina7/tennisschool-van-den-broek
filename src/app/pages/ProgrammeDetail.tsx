@@ -5,7 +5,7 @@ import { AUDIENCE_LABELS, FORMAT_LABELS, LEVEL_LABELS } from '../../shared/types
 import { usePublicContent } from '../lib/api'
 import { PageMeta } from '../components/PageMeta'
 import { ProgrammeCard } from '../components/ProgrammeCard'
-import { buttonClass, Callout, Tag } from '../components/ui'
+import { buttonClass, Tag } from '../components/ui'
 import { euro, duration } from '../lib/format'
 
 export function ProgrammeDetail() {
@@ -29,13 +29,13 @@ export function ProgrammeDetail() {
   if (!programme) {
     return (
       <div className="container-page pt-16">
-        <PageMeta title="Les niet gevonden" />
+        <PageMeta title="Training niet gevonden" />
         <Tag tone="clay">Niet gevonden</Tag>
         <h1 className="mt-5 max-w-[24ch] font-display text-[clamp(1.9rem,4vw,2.8rem)] font-semibold tracking-[-0.04em]">
-          Deze les is er niet meer.
+          Deze training is er niet meer.
         </h1>
         <p className="mt-3 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
-          De les is aangepast of verwijderd. In het volledige aanbod zie je wat er nu wel is.
+          De training is aangepast of verwijderd. In het volledige aanbod zie je wat er nu wel is.
         </p>
         <Link to="/aanbod" className={buttonClass('primary', 'md', 'mt-6')}>
           Bekijk het aanbod
@@ -82,15 +82,6 @@ export function ProgrammeDetail() {
               ))}
             </div>
 
-            {programme.schedule ? null : (
-              <div className="mt-8">
-                <Callout>
-                  <strong className="font-medium text-ink">Nog geen vaste lestijd?</strong> In het aanvraagformulier geef je
-                  een voorkeursdag en -moment door; de school bevestigt het definitieve moment en de indeling. De baan wordt
-                  door de school geboekt, jij hoeft niets te reserveren.
-                </Callout>
-              </div>
-            )}
           </div>
 
           <aside className="lg:pt-2">
@@ -117,7 +108,7 @@ export function ProgrammeDetail() {
                 ) : null}
                 {programme.schedule ? (
                   <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="shrink-0 text-muted">Lestijden</dt>
+                    <dt className="shrink-0 text-muted">Trainingstijden</dt>
                     <dd className="whitespace-pre-line text-right font-medium text-ink">{programme.schedule}</dd>
                   </div>
                 ) : null}
@@ -133,17 +124,11 @@ export function ProgrammeDetail() {
               </dl>
 
               <Link
-                to={`/aanvragen?type=inschrijving&programme=${programme.slug}`}
+                to={`/aanvragen?type=proefles&programme=${programme.slug}`}
                 className={buttonClass('primary', 'lg', 'mt-5 w-full')}
               >
-                Inschrijven
+                Plan je training
                 <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link
-                to={`/aanvragen?type=proefles&programme=${programme.slug}`}
-                className={buttonClass('secondary', 'md', 'mt-2 w-full')}
-              >
-                Plan een tennisles
               </Link>
 
               <ul className="mt-5 space-y-2 border-t border-line pt-4 text-[12.5px] text-muted">

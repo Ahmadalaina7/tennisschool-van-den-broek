@@ -69,7 +69,11 @@ function normalizeParticipants(value: unknown) {
 publicRoutes.get('/content', async (c) => {
   const db = c.get('db')
   const [programmes, coaches, locations] = await Promise.all([
-    listAll<Record<string, unknown>>(db.prepare('SELECT * FROM programmes WHERE published = 1 ORDER BY sort_order, title')),
+    listAll<Record<string, unknown>>(
+      db.prepare(
+        `SELECT * FROM programmes WHERE published = 1 AND format NOT IN ('kamp', 'proefles') ORDER BY sort_order, title`,
+      ),
+    ),
     listAll<Record<string, unknown>>(db.prepare('SELECT * FROM coaches WHERE published = 1 ORDER BY sort_order, name')),
     listAll<Record<string, unknown>>(db.prepare('SELECT * FROM locations WHERE published = 1 ORDER BY sort_order, name')),
   ])
@@ -130,12 +134,12 @@ publicRoutes.post('/requests', async (c) => {
   )
   if (!result.ok || !programme) {
     const errors = result.ok ? {} : { ...result.errors }
-    if (!programme) errors.programmeId = 'Kies een les uit het aanbod.'
+    if (!programme) errors.programmeId = 'Kies een training uit het aanbod.'
     return c.json({ error: 'validation', errors }, 400)
   }
   const value = result.value
 
-  // Voorkom dubbele aanvragen binnen een dag voor dezelfde les.
+  // Voorkom dubbele aanvragen binnen een dag voor dezelfde training.
   const duplicate = await firstOf<{ reference: string }>(
     db
       .prepare(
@@ -149,7 +153,7 @@ publicRoutes.post('/requests', async (c) => {
     return c.json(
       {
         error: 'duplicate',
-        message: `Deze aanvraag is al eerder ontvangen onder nummer ${duplicate.reference}. De school neemt die in behandeling; neem contact op als je iets wilt wijzigen.`,
+        message: `Deze aanvraag is al eerder ontvangen onder nummer ${duplicate.reference}. De trainer neemt die in behandeling; neem contact op als je iets wilt wijzigen.`,
         reference: duplicate.reference,
       },
       409,

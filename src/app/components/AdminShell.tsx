@@ -10,7 +10,7 @@ const ITEMS = [
   { to: '/beheer', label: 'Overzicht', icon: LayoutDashboard, end: true },
   { to: '/beheer/aanvragen', label: 'Aanvragen', icon: CalendarCheck },
   { to: '/beheer/berichten', label: 'Berichten', icon: Mail },
-  { to: '/beheer/lessen', label: 'Lessen', icon: GraduationCap },
+  { to: '/beheer/trainingen', label: 'Trainingen', icon: GraduationCap },
   { to: '/beheer/trainers', label: 'Trainers', icon: Users },
 ]
 

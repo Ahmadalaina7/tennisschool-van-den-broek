@@ -8,11 +8,11 @@ import { buttonClass, PlaceholderNotice } from '../components/ui'
 const OPTIONS = [
   {
     title: 'Je eigen vereniging',
-    body: 'Speel je al bij een club of vereniging? Dan kan de les vaak gewoon op de banen waar je lid bent. Geef de naam en de plaats door; de trainer stemt het af met de club.',
+    body: 'Speel je al bij een club of vereniging? Dan kan de training vaak gewoon op de banen waar je lid bent. Geef de naam en de plaats door; de trainer stemt het af met de club.',
   },
   {
     title: 'Openbare banen',
-    body: 'Er zijn genoeg openbare banen die per uur te huur zijn. De school reserveert de baan voor je les, jij hoeft niets te regelen.'
+    body: 'Er zijn genoeg openbare banen die per uur te huur zijn. De trainer reserveert de baan voor je training, jij hoeft niets te regelen.'
   },
   {
     title: 'Nog geen baan',
@@ -26,7 +26,7 @@ const STEPS = [
     body: 'In het aanvraagformulier geef je door waar je wilt trainen: de vereniging, het park of gewoon de plaats.',
   },
   {
-    title: 'De school boekt',
+    title: 'De trainer boekt',
     body: 'De trainer controleert of de baan vrij is, reserveert hem en stemt het moment met je af.',
   },
   {
@@ -40,7 +40,7 @@ export function Locaties() {
     <>
       <PageMeta
         title="Waar je speelt"
-        description={`Tennisschool ${site.name} heeft geen vaste leslocatie: je kiest zelf de baan. De school boekt die baan en bevestigt het moment.`}
+        description={`Tennisschool ${site.name} heeft geen vaste trainingslocatie: je kiest zelf de baan. De trainer boekt die baan en bevestigt het moment.`}
       />
 
       <section className="container-page pt-12 sm:pt-16">
@@ -49,7 +49,7 @@ export function Locaties() {
           Jij kiest de baan.
         </h1>
         <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-muted">
-          Geen vaste leslocatie: je speelt bij je eigen vereniging, op openbare banen of op een park verderop.
+          Geen vaste trainingslocatie: je speelt bij je eigen vereniging, op openbare banen of op een park verderop.
         </p>
       </section>
 
@@ -58,7 +58,7 @@ export function Locaties() {
           <div className="max-w-[36rem]">
             <p className="text-[12px] font-medium tracking-[0.16em] text-clay uppercase">De baan</p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
-              Eerst de plek, daarna de les.
+              Eerst de plek, daarna de training.
             </h2>
             <p className="mt-4 text-[15.5px] leading-relaxed text-ink-soft">
               Je geeft door waar je wilt trainen. De trainer boekt de baan en bevestigt het moment. Je hoeft zelf niets te
@@ -71,7 +71,7 @@ export function Locaties() {
               </li>
               <li className="flex items-start gap-2">
                 <CalendarCheck className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden />
-                De school regelt de reservering en laat weten waar je speelt.
+                De trainer regelt de reservering en laat weten waar je speelt.
               </li>
               <li className="flex items-start gap-2">
                 <Users className="mt-0.5 size-4 shrink-0 text-clay" aria-hidden />
@@ -79,7 +79,7 @@ export function Locaties() {
               </li>
             </ul>
             <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-7')}>
-              Plan je tennisles
+              Plan je training
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>

@@ -23,12 +23,12 @@ export const SLOT_OPTIONS = [
 
 export const REQUEST_TYPES: Record<RequestType, { label: string; short: string; blurb: string }> = {
   proefles: {
-    label: 'Plan je tennisles',
-    short: 'Tennisles',
-    blurb: 'Eén losse les op de baan die jij kiest.',
+    label: 'Plan je training',
+    short: 'Training',
+    blurb: 'Een training op de baan die jij kiest.',
   },
   inschrijving: {
-    label: 'Inschrijven voor een les',
+    label: 'Inschrijven voor een training',
     short: 'Inschrijving',
     blurb: 'Direct een plek aanvragen in een van de trainingen.',
   },
@@ -86,10 +86,10 @@ export function validateRequest(input: RequestInput): Validated<{
 }> {
   const errors: Errors = {}
   const type = input.type === 'inschrijving' ? 'inschrijving' : input.type === 'proefles' ? 'proefles' : null
-  if (!type) errors.type = 'Kies of je een tennisles wilt plannen of je wilt inschrijven.'
+  if (!type) errors.type = 'Kies of je een training wilt plannen of je wilt inschrijven.'
 
   const programmeId = clean(input.programmeId)
-  if (!programmeId) errors.programmeId = 'Kies een les uit het aanbod.'
+  if (!programmeId) errors.programmeId = 'Kies een training uit het aanbod.'
 
   const list = Array.isArray(input.participants) ? input.participants : []
   const participants: ValidatedParticipant[] = []
@@ -123,7 +123,7 @@ export function validateRequest(input: RequestInput): Validated<{
     participants.push({ name, age, experience })
   })
 
-  // De school heeft geen vaste leslocatie: de klant geeft zelf een baan of plaats door.
+  // De school heeft geen vaste trainingslocatie: de klant geeft zelf een baan of plaats door.
   const locationName = cleanMultiline(input.locationName)
   if (locationName.length > 160) errors.locationName = 'Gebruik maximaal 160 tekens voor de baan of locatie.'
 

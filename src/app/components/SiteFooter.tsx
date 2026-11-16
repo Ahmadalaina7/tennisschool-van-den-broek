@@ -19,7 +19,7 @@ export function SiteFooter() {
             to="/aanvragen?type=proefles"
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/50 px-4 py-2 text-[13px] font-medium text-paper transition-colors duration-150 hover:border-gold hover:text-ball"
           >
-            Plan je tennisles
+            Plan je training
             <ArrowUpRight className="size-3.5" aria-hidden />
           </Link>
         </div>
@@ -36,7 +36,7 @@ export function SiteFooter() {
             ))}
             <li>
               <Link to="/aanvragen" className="transition-colors duration-150 hover:text-paper">
-                Tennisles of inschrijving
+                Plan je training
               </Link>
             </li>
           </ul>

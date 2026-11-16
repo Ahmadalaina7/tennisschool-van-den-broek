@@ -10,8 +10,8 @@ import { initials } from '../lib/format'
 const FACTS = [
   { label: 'Vorm', value: 'Zelfstandige tennisschool' },
   { label: 'Niveaus', value: 'Alle niveaus' },
-  { label: 'Voor wie', value: 'Jeugd en volwassenen' },
-  { label: 'Eerste stap', value: 'Losse les' },
+  { label: 'Voor wie', value: 'Jeugd, volwassenen, scholen en bedrijven' },
+  { label: 'Eerste stap', value: 'Training plannen' },
 ]
 
 export function OverOns() {
@@ -48,13 +48,12 @@ export function OverOns() {
 
             <div className="mt-6 space-y-4">
               <p className="prose-copy">
-                Tennisschool {site.name} is een zelfstandige school. {site.role} geeft les aan jeugd en volwassenen, op de
-                baan die jij kiest: groepstrainingen, privétrainingen, clinics en kampen.
+                Tennisschool {site.name} is een zelfstandige school. {site.role} geeft training aan jeugd en volwassenen, op de
+                baan die jij kiest. Privétraining staat voorop. Daarnaast groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.
               </p>
               <p className="prose-copy">
-                Je schrijft je in voor een les of een blok, spreekt het tarief met de trainer af en staat daarna gewoon op
-                de baan. De school boekt die baan; daar hoef je zelf niets voor te regelen. Speel je al bij een club, dan
-                kan de les vaak op de banen waar je speelt.
+                Je schrijft je in voor een training, spreekt het tarief met de trainer af en staat daarna gewoon op
+                de baan. De trainer boekt die baan; daar hoef je zelf niets voor te regelen.
               </p>
               <p className="prose-copy">
                 Bij de indeling kijkt de trainer naar leeftijd en speelervaring. Beginners starten met de basis van techniek
@@ -65,7 +64,7 @@ export function OverOns() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Plan je tennisles
+                Plan je training
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/aanbod" className={buttonClass('secondary', 'md')}>
@@ -144,7 +143,7 @@ Waar je speelt en hoe je de baan kiest
       <section className="container-page mt-20" aria-labelledby="team-titel">
         <div className="max-w-[58ch]">
           <h2 id="team-titel" className="text-[clamp(1.7rem,3.2vw,2.4rem)] font-semibold tracking-[-0.038em]">
-            Wie er lesgeeft
+            Wie er training geeft
           </h2>
           {coaches.length === 0 ? (
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
@@ -198,11 +197,11 @@ Waar je speelt en hoe je de baan kiest
         <div className="rounded-2xl border border-line bg-surface px-6 py-8 shadow-soft sm:px-9">
           <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">Klaar om te beginnen?</h2>
           <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-muted">
-            Je plant een losse les of schrijft je meteen in voor een reeks. Je geeft een voorkeursdag door; de trainer
+            Je plant een training of schrijft je meteen in voor een reeks. Je geeft een voorkeursdag door; de trainer
             bevestigt het moment.
           </p>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-5')}>
-            Plan je tennisles
+            Plan je training
             <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>

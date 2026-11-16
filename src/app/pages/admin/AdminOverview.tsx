@@ -93,7 +93,7 @@ export function AdminOverview() {
                 <CalendarCheck className="mx-auto size-5 text-faint" aria-hidden />
                 <p className="mt-3 text-[13.5px] font-medium text-ink">Nog geen aanvragen</p>
                 <p className="mt-1 text-[12.5px] text-muted">
-                  Zodra iemand een tennisles of inschrijving aanvraagt, verschijnt die hier.
+                  Zodra iemand een training of inschrijving aanvraagt, verschijnt die hier.
                 </p>
               </div>
             ) : (
@@ -161,13 +161,13 @@ export function AdminOverview() {
           <div className="mt-4 rounded-card border border-line bg-surface p-4">
             <p className="text-[11.5px] uppercase tracking-[0.1em] text-faint">Aanbod</p>
             <p className="mt-2 text-[13px] text-muted">
-              {data?.programmes.published ?? 0} van {data?.programmes.total ?? 0} lessen staan online.
+              {data?.programmes.published ?? 0} van {data?.programmes.total ?? 0} trainingen staan online.
             </p>
             <Link
-              to="/beheer/lessen"
+              to="/beheer/trainingen"
               className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-clay hover:text-clay-deep"
             >
-              Lessen beheren
+              Trainingen beheren
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>

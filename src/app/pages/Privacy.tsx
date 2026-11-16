@@ -49,7 +49,7 @@ export function Privacy() {
               <p>De website kent drie soorten formulieren en daarbij horende gegevens:</p>
               <ul className="space-y-2 pl-5">
                 <li className="list-disc">
-                  <strong>Aanvraag tennisles of inschrijving:</strong> naam van de leerling, leeftijd (nodig voor de
+                  <strong>Aanvraag training of inschrijving:</strong> naam van de leerling, leeftijd (nodig voor de
                   jeugdindeling), speelervaring, gewenste startdatum, voorkeursmoment, optionele toelichting, naam, e-mailadres
                   en eventueel telefoonnummer van de contactpersoon, of je ouder of verzorger bent, en het moment waarop je
                   akkoord ging met deze verklaring. Daarnaast wordt een aanvraagnummer aangemaakt en het tijdstip van
@@ -74,20 +74,20 @@ export function Privacy() {
 
             <Section id="doel" title="Waarom we ze verwerken">
               <ul className="space-y-2 pl-5">
-                <li className="list-disc">Om je tennisles- of inschrijvingsaanvraag te beoordelen en te bevestigen.</li>
+                <li className="list-disc">Om je trainings- of inschrijvingsaanvraag te beoordelen en te bevestigen.</li>
                 <li className="list-disc">Om contact met je op te nemen over die aanvraag of je vraag.</li>
                 <li className="list-disc">Om de administratie van de school bij te houden, bijvoorbeeld welke aanvragen lopen.</li>
                 <li className="list-disc">Om de website en de beheeromgeving te beveiligen tegen misbruik.</li>
               </ul>
               <p>
-                De gegevens zijn nodig om je aanvraag te kunnen behandelen; zonder die gegevens kan de school geen plek of
-                les bevestigen.
+                De gegevens zijn nodig om je aanvraag te kunnen behandelen; zonder die gegevens kan de trainer geen plek of
+                training bevestigen.
               </p>
             </Section>
 
             <Section id="bewaren" title="Hoe lang we ze bewaren">
               <p>
-                Aanvragen en berichten bewaren we maximaal twee jaar na de laatste activiteit, zodat we vragen over een les
+                Aanvragen en berichten bewaren we maximaal twee jaar na de laatste activiteit, zodat we vragen over een training
                 of factuur kunnen afhandelen. Daarna worden de gegevens verwijderd of geanonimiseerd, tenzij er een wettelijke
                 bewaarplicht geldt.
               </p>
@@ -128,14 +128,14 @@ export function Privacy() {
                 Veel leerlingen zijn jonger dan 18 jaar. Daarom vragen we bij een leerling onder 18 jaar om de gegevens van een
                 ouder of verzorger als contactpersoon, en om een bevestiging dat diegene de aanvraag mag doen. We vragen geen
                 geboortedatum, BSN, medische gegevens of andere gevoelige informatie. De leeftijd wordt alleen gebruikt om de
-                juiste lesgroep te kunnen voorstellen.
+                juiste trainingsgroep te kunnen voorstellen.
               </p>
             </Section>
 
             <Section id="rechten" title="Je rechten">
               <p>
                 Je kunt vragen om inzage in je gegevens, correctie of verwijdering, en om beperking van de verwerking. Ook kun je
-                bezwaar maken tegen de verwerking. Stuur je verzoek naar <PlaceholderNotice value={site.email} />; de school
+                bezwaar maken tegen de verwerking. Stuur je verzoek naar <PlaceholderNotice value={site.email} />; de trainer
                 reageert binnen de wettelijke termijn.
               </p>
               <p>
@@ -155,7 +155,7 @@ export function Privacy() {
 
             <Section id="wijzigingen" title="Wijzigingen">
               <p>
-                Als deze werkwijze verandert, wordt deze pagina aangepast. Bij ingrijpende wijzigingen informeert de school
+                Als deze werkwijze verandert, wordt deze pagina aangepast. Bij ingrijpende wijzigingen informeert de trainer
                 mensen met een lopende aanvraag daarover.
               </p>
             </Section>

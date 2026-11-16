@@ -22,9 +22,9 @@ export const adminRoutes = new Hono<AppContext>()
 
 const REQUEST_STATUSES = ['nieuw', 'in_behandeling', 'bevestigd', 'afgewezen', 'geannuleerd'] as const
 const MESSAGE_STATUSES = ['nieuw', 'in_behandeling', 'afgehandeld'] as const
-const AUDIENCES = ['jeugd', 'volwassenen', 'alle'] as const
+const AUDIENCES = ['jeugd', 'volwassenen', 'scholen', 'bedrijven', 'alle'] as const
 const LEVELS = ['beginner', 'gevorderd', 'alle'] as const
-const FORMATS = ['groep', 'prive', 'clinic', 'kamp', 'proefles'] as const
+const FORMATS = ['groep', 'prive', 'duo', 'clinic', 'kamp', 'proefles'] as const
 
 async function readBody(request: Request): Promise<Record<string, unknown> | null> {
   try {
@@ -265,7 +265,7 @@ adminRoutes.delete('/requests/:id', async (c) => {
   return c.json({ ok: true })
 })
 
-// Lessen
+// Trainingen
 
 adminRoutes.get('/programmes', async (c) => {
   const db = c.get('db')
@@ -394,7 +394,7 @@ adminRoutes.patch('/programmes/:id', async (c) => {
   if (!parsed.ok) return c.json({ error: 'validation', errors: parsed.errors }, 400)
 
   const existing = await firstOf<Record<string, unknown>>(db.prepare('SELECT * FROM programmes WHERE id = ?').bind(c.req.param('id')))
-  if (!existing) return c.json({ error: 'not_found', message: 'Deze les bestaat niet meer.' }, 404)
+  if (!existing) return c.json({ error: 'not_found', message: 'Deze training bestaat niet meer.' }, 404)
 
   await db
     .prepare(

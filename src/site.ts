@@ -1,7 +1,7 @@
 /**
  * Eén plek voor alle bedrijfsgegevens van de tennisschool.
  *
- * Dit zijn de echte gegevens van de school; alleen tarieven en lestijden staan
+ * Dit zijn de echte gegevens van de school; alleen tarieven en trainingstijden staan
  * bewust op "op aanvraag", omdat de trainer die per leerling afstemt.
  */
 export const site = {
@@ -9,7 +9,7 @@ export const site = {
   name: 'R.W. van den Broek',
   /** Hoe de trainer zich positioneert. */
   role: 'Zelfstandig tennistrainer',
-  /** Werkgebied: de school heeft geen vaste leslocatie, de klant kiest de baan. */
+  /** Werkgebied: de school heeft geen vaste trainingslocatie, de klant kiest de baan. */
   region: 'Op de baan die jij kiest',
   /** De slogan van de school, op de homepage, in de footer en in de paginatitel. */
   slogan: 'Elke slag met een plan.',
@@ -24,8 +24,8 @@ export const site = {
   existingWebsite: null as string | null,
   /** Reactietermijn die de school hanteert. */
   responsePromise: 'Je krijgt binnen één werkdag antwoord.',
-  /** Waar elke les op voortbouwt. */
-  promise: 'Elke les begint bij wat je al kunt en bouwt van daaruit verder.',
+  /** Waar elke training op voortbouwt. */
+  promise: 'Elke training begint bij wat je al kunt en bouwt van daaruit verder.',
 } as const
 
 export type SiteConfig = typeof site
@@ -34,7 +34,7 @@ export type SiteConfig = typeof site
 export const telHref = `tel:+${site.whatsappNumber}`
 
 /** Start een WhatsApp-gesprek met een korte openingszin, zodat niemand hoeft te beginnen. */
-export function whatsappHref(message = 'Hallo, ik heb een vraag over tennisles.') {
+export function whatsappHref(message = 'Hallo, ik heb een vraag over training.') {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 

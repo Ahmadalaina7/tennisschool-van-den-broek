@@ -89,51 +89,8 @@ function StepChoices({
   return (
     <div className="space-y-8">
       <fieldset>
-        <legend className="text-[14px] font-medium text-ink">Soort aanvraag</legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          {(['proefles', 'inschrijving'] as const).map((type) => {
-            const active = form.type === type
-            return (
-              <label
-                key={type}
-                className={cx(
-                  'choice-card relative cursor-pointer rounded-card border p-4 transition-[border-color,background-color,box-shadow] duration-150',
-                  active ? 'border-court bg-court-tint/40 shadow-[inset_0_0_0_1px_var(--color-court)]' : 'border-line bg-surface hover:border-line-strong',
-                )}
-              >
-                <input
-                  type="radio"
-                  name="type"
-                  value={type}
-                  checked={active}
-                  onChange={() => update('type', type)}
-                  className="sr-only"
-                />
-                <span className="flex items-start justify-between gap-3">
-                  <span>
-                    <span className="block text-[14.5px] font-medium text-ink">{REQUEST_TYPES[type].label}</span>
-                    <span className="mt-1 block text-[12.5px] leading-relaxed text-muted">{REQUEST_TYPES[type].blurb}</span>
-                  </span>
-                  <span
-                    className={cx(
-                      'mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-full border',
-                      active ? 'border-court bg-court text-white' : 'border-line-strong',
-                    )}
-                    aria-hidden
-                  >
-                    {active ? <Check className="size-3" /> : null}
-                  </span>
-                </span>
-              </label>
-            )
-          })}
-        </div>
-        {errors.type ? <p className="mt-2 text-[12.5px] font-medium text-clay-deep">{errors.type}</p> : null}
-      </fieldset>
-
-      <fieldset>
-        <legend className="text-[14px] font-medium text-ink">Welke les?</legend>
-        <p className="mt-1 text-[12.5px] text-faint">Kies de lesvorm die je wilt proberen of volgen.</p>
+        <legend className="text-[14px] font-medium text-ink">Welke training?</legend>
+        <p className="mt-1 text-[12.5px] text-faint">Kies de trainingsvorm die je wilt proberen of volgen.</p>
         <div className="mt-3 grid gap-2.5">
           {programmes.map((programme) => {
             const active = form.programmeId === programme.id
@@ -363,10 +320,9 @@ export function Aanvraag() {
   useEffect(() => {
     if (initialised.current || programmes.length === 0) return
     initialised.current = true
-    const type = params.get('type') === 'inschrijving' ? 'inschrijving' : 'proefles'
     const slug = params.get('programme')
     const programme = programmes.find((item) => item.slug === slug)
-    setForm((prev) => ({ ...prev, type, programmeId: programme?.id ?? prev.programmeId }))
+    setForm((prev) => ({ ...prev, type: 'proefles', programmeId: programme?.id ?? prev.programmeId }))
   }, [params, programmes])
 
   useEffect(() => {
@@ -469,7 +425,7 @@ export function Aanvraag() {
             Aanvraag ontvangen
           </span>
           <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,2.8rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
-            Je aanvraag staat bij de school.
+            Je aanvraag staat bij de trainer.
           </h1>
           <p className="mt-3 max-w-[54ch] text-[14.5px] leading-relaxed text-muted">
             {site.responsePromise} Er is geen automatische bevestigingsmail verstuurd; bewaar het nummer hieronder, dan kun je
@@ -485,7 +441,7 @@ export function Aanvraag() {
                 <dd className="font-medium text-ink">{REQUEST_TYPES[receipt.type === 'inschrijving' ? 'inschrijving' : 'proefles'].short}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
-                <dt className="text-muted">Les</dt>
+                <dt className="text-muted">Training</dt>
                 <dd className="text-right font-medium text-ink">{receipt.programmeTitle}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
@@ -519,7 +475,7 @@ export function Aanvraag() {
 
           <div className="mt-5">
             <Callout>
-              Je gaf door waar je wilt spelen. De school stemt de baan af, boekt hem en bevestigt je plek, de indeling en de startdatum. Je hoort van hen per e-mail of telefoon.
+              Je gaf door waar je wilt spelen. De trainer stemt de baan af, boekt hem en bevestigt je plek, de indeling en de startdatum. Je hoort van hem per e-mail of telefoon.
             </Callout>
           </div>
 
@@ -552,18 +508,18 @@ export function Aanvraag() {
   return (
     <>
       <PageMeta
-        title="Tennisles of inschrijving aanvragen"
-        description={`Vraag online een tennisles of inschrijving aan bij tennisschool ${site.name}. Kies een les, geef een voorkeursdag door en laat je gegevens achter.`}
+        title="Plan je training"
+        description={`Vraag online een training aan bij tennisschool ${site.name}. Kies een training, geef een voorkeursdag door en laat je gegevens achter.`}
       />
 
       <div className="container-page pt-10 sm:pt-14">
         <div className="max-w-[62ch]">
           <Tag tone="court">Aanvraag</Tag>
           <h1 className="mt-5 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-            Tennisles of inschrijving
+            Plan je training
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
-            Vier korte stappen. Je gegevens gaan alleen naar de school; er is geen account nodig.
+            Vier korte stappen. Je gegevens gaan alleen naar de trainer; er is geen account nodig.
           </p>
         </div>
       </div>
@@ -633,12 +589,12 @@ export function Aanvraag() {
               </h2>
               <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
                 {step === 0
-                  ? 'Kies een losse tennisles of een inschrijving, en de les die je wilt volgen.'
+                  ? 'Kies de training die je wilt volgen.'
                   : step === 1
-                    ? 'Zo kan de school de aanvraag goed beoordelen en de juiste groep voorstellen.'
+                    ? 'Zo kan de trainer de aanvraag goed beoordelen en de juiste training voorstellen.'
                     : step === 2
-                      ? 'Geef door waar je wilt spelen en welke dag schikt. De school boekt de baan en bevestigt het moment.'
-                      : 'Deze gegevens gebruikt de school om contact met je op te nemen over de aanvraag.'}
+                      ? 'Geef door waar je wilt spelen en welke dag schikt. De trainer boekt de baan en bevestigt het moment.'
+                      : 'Deze gegevens gebruikt de trainer om contact met je op te nemen over de aanvraag.'}
               </p>
             </div>
 
@@ -671,7 +627,7 @@ export function Aanvraag() {
               {step === 0 ? (
                 programmes.length === 0 ? (
                   <div className="rounded-card border border-dashed border-line-strong px-5 py-8 text-[13.5px] text-muted">
-                    {content.isLoading ? 'Aanbod laden…' : 'Er staat nog geen aanbod online. Neem contact op met de school om de mogelijkheden te bespreken.'}
+                    {content.isLoading ? 'Aanbod laden…' : 'Er staat nog geen aanbod online. Neem contact op met de trainer om de mogelijkheden te bespreken.'}
                   </div>
                 ) : (
                   <StepChoices programmes={programmes} form={form} update={update} errors={errors} />
@@ -689,7 +645,7 @@ export function Aanvraag() {
                       error={errors.locationName}
                     />
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-                      De school heeft geen vaste leslocatie: je speelt waar jij wilt. Noem de vereniging, het park of alleen
+                      Er is geen vaste trainingslocatie: je speelt waar jij wilt. Noem de vereniging, het park of alleen
                       de plaats, bijvoorbeeld “Tennispark bij jou in de buurt”. Laat het leeg als je nog geen baan hebt, dan
                       denkt de trainer mee.
                     </p>
@@ -752,7 +708,7 @@ export function Aanvraag() {
                   <Callout>
                     <span className="flex items-start gap-2">
                       <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                      Je geeft door waar je wilt spelen. De school boekt de baan, jij hoeft niets te reserveren en betaalt vooraf
+                      Je geeft door waar je wilt spelen. De trainer boekt de baan, jij hoeft niets te reserveren en betaalt vooraf
                       niets; de trainer bevestigt het moment en laat weten waar je terechtkomt.
                     </span>
                   </Callout>
@@ -779,7 +735,7 @@ export function Aanvraag() {
                       value={form.contactEmail}
                       onChange={(event) => update('contactEmail', event.target.value)}
                       error={errors.contactEmail}
-                      hint="Hierop neemt de school contact op."
+                      hint="Hierop neemt de trainer contact op."
                     />
                   </div>
                   <TextField
@@ -791,7 +747,7 @@ export function Aanvraag() {
                     value={form.contactPhone}
                     onChange={(event) => update('contactPhone', event.target.value)}
                     error={errors.contactPhone}
-                    hint="Optioneel, handig als de school je snel wil bereiken."
+                    hint="Optioneel, handig als de trainer je snel wil bereiken."
                   />
                   <TextAreaField
                     id="message"
@@ -838,7 +794,7 @@ export function Aanvraag() {
                         <dd className="font-medium text-ink">{REQUEST_TYPES[form.type].short}</dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-muted">Les</dt>
+                        <dt className="text-muted">Training</dt>
                         <dd className="text-right font-medium text-ink">{selectedProgramme?.title ?? '-'}</dd>
                       </div>
                       <div className="flex justify-between gap-4">
@@ -932,7 +888,7 @@ export function Aanvraag() {
                   <dd className="mt-0.5 font-medium text-ink">{REQUEST_TYPES[form.type].short}</dd>
                 </div>
                 <div>
-                  <dt className="text-faint">Les</dt>
+                  <dt className="text-faint">Training</dt>
                   <dd className="mt-0.5 font-medium text-ink">{selectedProgramme?.title ?? 'Nog niet gekozen'}</dd>
                 </div>
                 <div>
@@ -966,7 +922,7 @@ export function Aanvraag() {
               </dl>
               <div className="mt-5 flex items-start gap-2 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
                 <CalendarDays className="mt-0.5 size-3.5 shrink-0 text-faint" aria-hidden />
-                Een voorkeur is geen bevestiging. De school neemt contact op over het definitieve moment.
+                Een voorkeur is geen bevestiging. De trainer neemt contact op over het definitieve moment.
               </div>
             </div>
           </aside>

@@ -14,28 +14,25 @@ import {
   Callout,
   Checkbox,
   PlaceholderNotice,
-  SelectField,
   TextAreaField,
   TextField,
   WhatsAppIcon,
 } from '../components/ui'
 import { cx } from '../lib/cx'
 
-const SUBJECTS = [
-  'Vraag over het aanbod',
-  'Tennisles of inschrijving',
-  'Clinic of kamp voor een groep',
-  'Iets anders',
-]
-
 const EMPTY: MessageInput & { website: string } = {
   name: '',
   email: '',
   phone: '',
-  subject: SUBJECTS[0],
+  subject: 'Bericht',
   body: '',
   privacyAccepted: false,
   website: '',
+}
+
+function subjectFromBody(body: string) {
+  const line = body.trim().split('\n')[0]?.trim() ?? ''
+  return (line || 'Bericht').slice(0, 120)
 }
 
 export function Contact() {
@@ -64,7 +61,7 @@ export function Contact() {
     setForm((prev) => ({ ...prev, [key]: value }))
   }
 
-  const stepFields = step === 0 ? ['subject', 'body'] : ['name', 'email', 'phone', 'privacyAccepted']
+  const stepFields = step === 0 ? ['body'] : ['name', 'email', 'phone', 'privacyAccepted']
   const stepErrors = Object.fromEntries(Object.entries(errors).filter(([key]) => stepFields.includes(key)))
 
   function focusAlert() {
@@ -84,7 +81,8 @@ export function Contact() {
   }
 
   async function send() {
-    const result = validateMessage(form)
+    const payload = { ...form, subject: subjectFromBody(form.body) }
+    const result = validateMessage(payload)
     if (!result.ok) {
       applyErrors(result.errors)
       return
@@ -92,7 +90,7 @@ export function Contact() {
     setSending(true)
     setServerError(null)
     try {
-      const response = await submitMessage(form)
+      const response = await submitMessage(payload)
       setReference(response.message.reference)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (error) {
@@ -112,7 +110,7 @@ export function Contact() {
     <>
       <PageMeta
         title="Contact"
-        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over trainingen, clinics of een losse les.`}
+        description={`Neem contact op met tennisschool ${site.name}. Stel je vraag over trainingen, clinics, scholen of bedrijven.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">
@@ -122,7 +120,7 @@ export function Contact() {
           </h1>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
             Vraag over het aanbod, een clinic voor een groep of iets anders? Stuur een bericht; je krijgt antwoord per
-            e-mail of telefoon. Voor een tennisles plan je direct een moment in de agenda.
+            e-mail of telefoon. Voor een training plan je direct een moment in de agenda.
           </p>
         </div>
       </section>
@@ -137,10 +135,10 @@ export function Contact() {
                   Bericht ontvangen
                 </span>
                 <h2 className="mt-4 font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">
-                  Bedankt, je bericht staat bij de school.
+                  Bedankt, je bericht staat bij de trainer.
                 </h2>
                 <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed text-muted">
-                  De school leest je bericht en neemt contact op via het opgegeven e-mailadres of telefoonnummer. Er is geen
+                  De trainer leest je bericht en neemt contact op via het opgegeven e-mailadres of telefoonnummer. Er is geen
                   automatische bevestigingsmail verstuurd; bewaar je referentie.
                 </p>
                 <p className="mt-5 text-[11.5px] uppercase tracking-[0.12em] text-faint">Referentie</p>
@@ -159,7 +157,7 @@ export function Contact() {
                     Nieuw bericht
                   </button>
                   <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                    Plan je tennisles
+                    Plan je training
                   </Link>
                 </div>
               </div>
@@ -218,7 +216,7 @@ export function Contact() {
                   tabIndex={-1}
                   className="mt-5 scroll-mt-28 font-display text-[20px] font-semibold tracking-[-0.03em] outline-none"
                 >
-                  {step === 0 ? 'Waar gaat je bericht over?' : 'Hoe kan de school je bereiken?'}
+                  {step === 0 ? 'Schrijf je vraag' : 'Hoe kan de trainer je bereiken?'}
                 </h2>
 
                 {Object.keys(stepErrors).length > 0 ? (
@@ -248,20 +246,6 @@ export function Contact() {
 
                 {step === 0 ? (
                   <div className="mt-5 space-y-5">
-                    <SelectField
-                      id="subject"
-                      label="Onderwerp"
-                      required
-                      value={form.subject}
-                      onChange={(event) => update('subject', event.target.value)}
-                      error={errors.subject}
-                    >
-                      {SUBJECTS.map((subject) => (
-                        <option key={subject} value={subject}>
-                          {subject}
-                        </option>
-                      ))}
-                    </SelectField>
                     <TextAreaField
                       id="body"
                       label="Je bericht"
@@ -311,8 +295,7 @@ export function Contact() {
                     />
                     <div className="rounded-field border border-line bg-paper/60 p-4 text-[13px]">
                       <p className="text-[11.5px] uppercase tracking-[0.12em] text-faint">Je bericht</p>
-                      <p className="mt-2 font-medium text-ink">{form.subject}</p>
-                      <p className="mt-1 line-clamp-4 whitespace-pre-line leading-relaxed text-muted">{form.body || '-'}</p>
+                      <p className="mt-2 line-clamp-4 whitespace-pre-line leading-relaxed text-muted">{form.body || '-'}</p>
                       <button
                         type="button"
                         onClick={() => setStep(0)}
@@ -368,7 +351,6 @@ export function Contact() {
                       size="md"
                       onClick={() => {
                         const nextErrors: Errors = {}
-                        if (form.subject.trim().length < 3) nextErrors.subject = 'Waar gaat je bericht over?'
                         if (form.body.trim().length < 10) nextErrors.body = 'Schrijf je vraag in minimaal 10 tekens.'
                         setErrors(nextErrors)
                         if (Object.keys(nextErrors).length > 0) {
@@ -448,11 +430,11 @@ export function Contact() {
             <div className="rounded-card border border-court/20 bg-court-tint/50 p-5">
               <div className="flex items-center gap-2 text-[12px] font-medium text-court">
                 <CalendarDays className="size-3.5" aria-hidden />
-                Direct een les aanvragen
+                Direct een training aanvragen
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
                 Geef in het aanvraagformulier door met hoeveel personen je komt, wie er meespeelt en waar je wilt trainen. De
-                school boekt de baan.
+                trainer boekt de baan.
               </p>
               <Link to="/aanvragen?type=proefles" className={buttonClass('dark', 'md', 'mt-4 w-full')}>
                 Naar het formulier

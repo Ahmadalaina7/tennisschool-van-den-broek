@@ -47,7 +47,7 @@ de document root.
 ## Wat er wel en niet werkt
 
 - Wel: alle publieke pagina's, de vormgeving, de foto's en de links.
-- Niet: het lesaanbod uit de database, het aanvraagformulier, het
+- Niet: het trainingsaanbod uit de database, het aanvraagformulier, het
   contactformulier en `/beheer`. Die praten met de Worker-API en die kan Plesk
   niet draaien.
 

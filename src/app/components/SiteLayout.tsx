@@ -25,10 +25,10 @@ function MobileCta() {
   if (pathname.startsWith('/aanvragen') || pathname.startsWith('/contact') || pathname.startsWith('/beheer')) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
       <div className="mx-auto flex max-w-[520px] items-center gap-2">
         <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'flex-1')}>
-          Plan je tennisles
+          Plan je training
           <ArrowRight className="size-4" aria-hidden />
         </Link>
         <a
@@ -56,7 +56,7 @@ export function SiteLayout() {
   useScrollReset()
   const { pathname } = useLocation()
   return (
-    <div className="flex min-h-dvh flex-col pb-[84px] lg:pb-0">
+    <div className="flex min-h-dvh flex-col pb-[84px] sm:pb-0">
       <a
         href="#inhoud"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-field focus:bg-ink focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:text-white"

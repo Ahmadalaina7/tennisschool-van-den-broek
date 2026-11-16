@@ -12,6 +12,7 @@ import { NotFound } from './pages/NotFound'
 import { OverOns } from './pages/OverOns'
 import { Privacy } from './pages/Privacy'
 import { ProgrammeDetail } from './pages/ProgrammeDetail'
+import { Visitekaartje } from './pages/Visitekaartje'
 import { AdminCoaches } from './pages/admin/AdminCoaches'
 import { AdminGate } from './pages/admin/AdminGate'
 import { AdminMessages } from './pages/admin/AdminMessages'
@@ -44,12 +45,14 @@ export function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
 
+          <Route path="visitekaartje" element={<Visitekaartje />} />
+
           <Route path="beheer" element={<AdminGate />}>
             <Route index element={<AdminOverview />} />
             <Route path="aanvragen" element={<AdminRequests />} />
             <Route path="aanvragen/:id" element={<AdminRequestDetail />} />
             <Route path="berichten" element={<AdminMessages />} />
-            <Route path="lessen" element={<AdminProgrammes />} />
+            <Route path="trainingen" element={<AdminProgrammes />} />
             <Route path="trainers" element={<AdminCoaches />} />
           </Route>
         </Routes>

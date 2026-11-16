@@ -82,14 +82,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <Link
-            to="/contact"
-            className="hidden rounded-full px-3 py-2 text-[13px] font-medium text-muted transition-colors duration-200 hover:text-ink md:inline-flex lg:hidden"
-          >
-            Contact
-          </Link>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
-            Plan je tennisles
+            Plan je training
             <ArrowRight className="size-4" aria-hidden />
           </Link>
           <button
@@ -158,15 +152,8 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className={buttonClass('primary', 'lg', 'w-full')}
               >
-                Plan je tennisles
+                Plan je training
                 <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link
-                to="/aanvragen?type=inschrijving"
-                onClick={() => setOpen(false)}
-                className={buttonClass('secondary', 'lg', 'w-full')}
-              >
-                Inschrijven voor een les
               </Link>
             </div>
 

@@ -1,6 +1,6 @@
-export type Audience = 'jeugd' | 'volwassenen' | 'alle'
+export type Audience = 'jeugd' | 'volwassenen' | 'scholen' | 'bedrijven' | 'alle'
 export type Level = 'beginner' | 'gevorderd' | 'alle'
-export type Format = 'groep' | 'prive' | 'clinic' | 'kamp' | 'proefles'
+export type Format = 'groep' | 'prive' | 'duo' | 'clinic' | 'kamp' | 'proefles'
 
 export type RequestType = 'proefles' | 'inschrijving'
 export type RequestStatus = 'nieuw' | 'in_behandeling' | 'bevestigd' | 'afgewezen' | 'geannuleerd'
@@ -15,7 +15,7 @@ export interface Programme {
   format: Format
   summary: string
   description: string
-  /** Vaste lestijden, bijvoorbeeld "Woensdag 16:00–17:00 · zaterdag 10:00–11:00". */
+  /** Vaste trainingstijden, bijvoorbeeld "Woensdag 16:00–17:00 · zaterdag 10:00–11:00". */
   schedule: string | null
   durationMin: number | null
   priceCents: number | null
@@ -194,6 +194,8 @@ export interface LocationInput {
 export const AUDIENCE_LABELS: Record<Audience, string> = {
   jeugd: 'Jeugd',
   volwassenen: 'Volwassenen',
+  scholen: 'Scholen',
+  bedrijven: 'Bedrijven',
   alle: 'Alle leeftijden',
 }
 
@@ -204,11 +206,12 @@ export const LEVEL_LABELS: Record<Level, string> = {
 }
 
 export const FORMAT_LABELS: Record<Format, string> = {
-  groep: 'Groepsles',
-  prive: 'Privéles',
+  groep: 'Groepstraining',
+  prive: 'Privétraining',
+  duo: 'Duotraining',
   clinic: 'Clinic',
   kamp: 'Kamp',
-  proefles: 'Losse les',
+  proefles: 'Losse training',
 }
 
 export const STATUS_LABELS: Record<RequestStatus, string> = {

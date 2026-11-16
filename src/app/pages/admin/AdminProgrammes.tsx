@@ -108,18 +108,18 @@ export function AdminProgrammes() {
 
   return (
     <>
-      <PageMeta title="Lessen beheren" />
+      <PageMeta title="Trainingen beheren" />
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[clamp(1.8rem,3.4vw,2.4rem)] font-semibold tracking-[-0.038em]">Lessen</h1>
+          <h1 className="font-display text-[clamp(1.8rem,3.4vw,2.4rem)] font-semibold tracking-[-0.038em]">Trainingen</h1>
           <p className="mt-1.5 text-[13.5px] text-muted">
             Wat hier online staat, verschijnt op de website en in het aanvraagformulier.
           </p>
         </div>
         <Button variant="dark" onClick={startNew}>
           <Plus className="size-4" aria-hidden />
-          Nieuwe les
+          Nieuwe training
         </Button>
       </div>
 
@@ -129,7 +129,7 @@ export function AdminProgrammes() {
         <section className="mt-6 rounded-card border border-line bg-surface p-5">
           <div className="flex items-start justify-between gap-4">
             <h2 className="font-display text-[17px] font-semibold tracking-[-0.025em]">
-              {editing === 'new' ? 'Nieuwe les' : 'Les bewerken'}
+              {editing === 'new' ? 'Nieuwe training' : 'Training bewerken'}
             </h2>
             <button type="button" onClick={close} className="rounded p-1 text-faint hover:text-ink" aria-label="Editor sluiten">
               <X className="size-4" aria-hidden />
@@ -223,7 +223,7 @@ export function AdminProgrammes() {
 
             <TextAreaField
               id="schedule"
-              label="Lestijden"
+              label="Trainingstijden"
               value={values.schedule}
               onChange={(event) => set('schedule', event.target.value)}
               error={errors.schedule}
@@ -259,7 +259,7 @@ export function AdminProgrammes() {
                 value={values.priceNote}
                 onChange={(event) => set('priceNote', event.target.value)}
                 error={errors.priceNote}
-                hint="Bijv. per les of per seizoen."
+                hint="Bijv. per training of per seizoen."
               />
             </div>
 
@@ -292,8 +292,8 @@ export function AdminProgrammes() {
             ))}
           </div>
         ) : (programmes.data?.items.length ?? 0) === 0 ? (
-          <EmptyState title="Nog geen lessen" action={<Button onClick={startNew}>Eerste les toevoegen</Button>}>
-            Voeg een les toe om hem op de website te tonen.
+          <EmptyState title="Nog geen trainingen" action={<Button onClick={startNew}>Eerste training toevoegen</Button>}>
+            Voeg een training toe om hem op de website te tonen.
           </EmptyState>
         ) : (
           <ul className="space-y-2">

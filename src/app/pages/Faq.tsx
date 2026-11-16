@@ -8,19 +8,28 @@ import { buttonClass } from '../components/ui'
 
 const ITEMS: AccordionItem[] = [
   {
-    question: 'Voor wie zijn de trainingen bedoeld?',
+    question: 'Ik ben op vakantie in Nederland. Kan ik een training volgen?',
     answer: (
       <>
-        Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt
-        waar je staat en deelt je in bij een groep of plant een privéles.
+        Ja. Eén training of een paar dagen achter elkaar. Privé of als duo. Je kiest de baan, de
+        trainer reserveert hem. Plan de training via het formulier of stuur een WhatsApp-bericht.
       </>
     ),
   },
   {
-    question: 'Hoe plan ik een tennisles?',
+    question: 'Voor wie zijn de trainingen bedoeld?',
     answer: (
       <>
-        Kies in het formulier “tennisles”, de les die je wilt volgen en een voorkeursdag in de agenda. Daarna vul je per
+        Voor jeugd en volwassenen, van beginner tot gevorderde. Je geeft je niveau en voorkeursdag door; de trainer kijkt
+        waar je staat en deelt je in bij een groep of plant een privétraining.
+      </>
+    ),
+  },
+  {
+    question: 'Hoe plan ik een training?',
+    answer: (
+      <>
+        Kies in het formulier “training”, de training die je wilt volgen en een voorkeursdag in de agenda. Daarna vul je per
         deelnemer de naam, leeftijd en speelervaring in, geef je door waar je wilt trainen en laat je je contactgegevens achter. Je ziet
         direct een aanvraagnummer op het scherm; bewaar dat nummer als je later iets wilt vragen.
       </>
@@ -30,7 +39,7 @@ const ITEMS: AccordionItem[] = [
     question: 'Is mijn voorkeursdag al een afspraak?',
     answer: (
       <>
-        Nee. De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De school bevestigt het definitieve
+        Nee. De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve
         moment en de indeling. Daarom tonen we nergens “beschikbare” of “volgeboekte” momenten die niet actueel zijn.
       </>
     ),
@@ -39,31 +48,31 @@ const ITEMS: AccordionItem[] = [
     question: 'Moet ik zelf een baan reserveren?',
     answer: (
       <>
-        Nee. Je geeft in het formulier door waar je wilt trainen en de school boekt de baan. Je hoeft dus geen baan te
+        Nee. Je geeft in het formulier door waar je wilt trainen en de trainer boekt de baan. Je hoeft dus geen baan te
         reserveren en betaalt vooraf niets. Weet je nog geen baan, dan denkt de trainer mee; bij de bevestiging hoor je op
         welke baan je terechtkomt.
       </>
     ),
   },
   {
-    question: 'Waar vind ik de lestijden?',
+    question: 'Waar vind ik de trainingstijden?',
     answer: (
       <>
         In het{' '}
         <Link to="/aanbod" className="font-medium text-clay underline underline-offset-2">
           aanbod
         </Link>{' '}
-        zie je per les wat erbij hoort. Lestijden en duur verschillen per groep; de trainer bevestigt ze bij je aanvraag.
-        Je voorkeursdag in de agenda is een wens: de school kijkt welke groep en welk moment het beste passen.
+        zie je per training wat erbij hoort. Trainingstijden en duur verschillen per groep; de trainer bevestigt ze bij je aanvraag.
+        Je voorkeursdag in de agenda is een wens: de trainer kijkt welke groep en welk moment het beste passen.
       </>
     ),
   },
   {
-    question: 'Wat kost een les en hoe betaal ik?',
+    question: 'Wat kost een training en hoe betaal ik?',
     answer: (
       <>
-        Dat verschilt per lesvorm en per groep. Het definitieve tarief bevestigt de trainer bij je aanvraag. Betalen gaat in
-        overleg met de school; op deze site zit geen online betaalproces.
+        Dat verschilt per trainingsvorm en per groep. Het definitieve tarief bevestigt de trainer bij je aanvraag. Betalen gaat in
+        overleg met de trainer; op deze site zit geen online betaalproces.
       </>
     ),
   },
@@ -71,7 +80,7 @@ const ITEMS: AccordionItem[] = [
     question: 'Heb ik een account nodig?',
     answer: (
       <>
-        Nee. Een tennisles of inschrijving vraag je aan zonder account. Alleen medewerkers van de school loggen in op het
+        Nee. Een training of inschrijving vraag je aan zonder account. Alleen medewerkers van de school loggen in op het
         beheer om aanvragen te behandelen.
       </>
     ),
@@ -90,11 +99,11 @@ const ITEMS: AccordionItem[] = [
     ),
   },
   {
-    question: 'Kan ik me inschrijven zonder eerst een losse les?',
+    question: 'Kan ik me direct inschrijven voor een training?',
     answer: (
       <>
-        Ja. Kies “inschrijving” in het formulier als je al weet welke les je wilt volgen. Geef je speelervaring en een
-        voorkeursdag door; de school laat weten of er plek is en wanneer de les start.
+        Ja. Kies in het formulier de training die je wilt volgen. Geef je speelervaring en een
+        voorkeursdag door; de trainer laat weten of er plek is en wanneer de training start.
       </>
     ),
   },
@@ -108,10 +117,10 @@ const ITEMS: AccordionItem[] = [
     ),
   },
   {
-    question: 'Kan ik een clinic of kamp voor een groep aanvragen?',
+    question: 'Kan ik een training voor een school of bedrijf aanvragen?',
     answer: (
       <>
-        Dat kan via het contactformulier. Beschrijf het aantal deelnemers, de gewenste periode en het onderwerp. De school
+        Dat kan via het contactformulier. Beschrijf het aantal deelnemers, de gewenste periode en het onderwerp. De trainer
         kijkt wat er mogelijk is en laat de voorwaarden weten voordat er iets vastligt.
       </>
     ),
@@ -120,7 +129,7 @@ const ITEMS: AccordionItem[] = [
     question: 'Wat als ik een fout heb gemaakt in mijn aanvraag?',
     answer: (
       <>
-        Neem contact op met de school en noem je aanvraagnummer. Medewerkers kunnen de gegevens in het beheer corrigeren; je
+        Neem contact op met de trainer en noem je aanvraagnummer. De trainer kan de gegevens in het beheer corrigeren; je
         hoeft dan geen tweede aanvraag te versturen.
       </>
     ),
@@ -146,7 +155,7 @@ export function Faq() {
             </p>
             <div className="mt-6 rounded-card border border-line bg-surface p-5">
               <p className="text-[13.5px] leading-relaxed text-ink-soft">
-                Staat je vraag er niet bij? Stuur een bericht; je krijgt antwoord van de school.
+                Staat je vraag er niet bij? Stuur een bericht; je krijgt antwoord van de trainer.
               </p>
               <Link to="/contact" className={buttonClass('secondary', 'md', 'mt-4 w-full sm:w-auto')}>
                 Stel je vraag
@@ -159,7 +168,7 @@ export function Faq() {
             <Accordion items={ITEMS} />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Plan je tennisles
+                Plan je training
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/aanbod" className={buttonClass('ghost', 'md')}>

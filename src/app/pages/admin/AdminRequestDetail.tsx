@@ -128,7 +128,7 @@ export function AdminRequestDetail() {
             <span className="text-[12px] tabular text-faint">{request.reference}</span>
             <StatusPill status={request.status} label={STATUS_LABELS[request.status]} />
             <Tag tone={request.type === 'proefles' ? 'clay' : 'court'}>
-              {request.type === 'proefles' ? 'Tennisles' : 'Inschrijving'}
+              {request.type === 'proefles' ? 'Training' : 'Inschrijving'}
             </Tag>
             {request.participants.length > 1 ? <Tag>{request.participants.length} personen</Tag> : null}
             {request.isGuardian ? <Tag>Ouder/verzorger</Tag> : null}
@@ -155,7 +155,7 @@ export function AdminRequestDetail() {
             <h2 className="text-[13px] font-medium text-ink">Aanvraag</h2>
             <dl className="mt-3 divide-y divide-line text-[13px]">
               <div className="flex items-baseline justify-between gap-4 py-2.5">
-                <dt className="text-muted">Les</dt>
+                <dt className="text-muted">Training</dt>
                 <dd className="text-right font-medium text-ink">{request.programmeTitle}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-2.5">

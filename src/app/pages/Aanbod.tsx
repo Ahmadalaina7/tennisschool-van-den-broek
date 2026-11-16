@@ -18,6 +18,8 @@ const AUDIENCE_OPTIONS: { value: AudienceFilter; label: string }[] = [
   { value: 'alle', label: 'Iedereen' },
   { value: 'jeugd', label: 'Jeugd' },
   { value: 'volwassenen', label: 'Volwassenen' },
+  { value: 'scholen', label: 'Scholen' },
+  { value: 'bedrijven', label: 'Bedrijven' },
 ]
 
 const LEVEL_OPTIONS: { value: LevelFilter; label: string }[] = [
@@ -28,11 +30,10 @@ const LEVEL_OPTIONS: { value: LevelFilter; label: string }[] = [
 
 const FORMAT_OPTIONS: { value: FormatFilter; label: string }[] = [
   { value: 'alle', label: 'Alle vormen' },
-  { value: 'groep', label: 'Groep' },
   { value: 'prive', label: 'Privé' },
-  { value: 'proefles', label: 'Losse les' },
+  { value: 'duo', label: 'Duo' },
+  { value: 'groep', label: 'Groep, 2 tot 4' },
   { value: 'clinic', label: 'Clinic' },
-  { value: 'kamp', label: 'Kamp' },
 ]
 
 function FilterRow<T extends string>({
@@ -47,8 +48,8 @@ function FilterRow<T extends string>({
   onChange: (value: T) => void
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 w-24 shrink-0 text-[11.5px] uppercase tracking-[0.1em] text-faint">{label}</span>
+    <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+      <span className="text-[11.5px] uppercase tracking-[0.1em] text-faint sm:mr-1 sm:w-24 sm:shrink-0">{label}</span>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
         {options.map((option) => (
           <button
@@ -86,7 +87,7 @@ export function Aanbod() {
         const levelMatch = level === 'alle' || programme.level === level || programme.level === 'alle'
         const formatMatch = format === 'alle' || programme.format === format
         return audienceMatch && levelMatch && formatMatch
-      }),
+      }).sort((a, b) => Number(b.format === 'prive') - Number(a.format === 'prive') || a.sortOrder - b.sortOrder),
     [programmes, audience, level, format],
   )
 
@@ -95,19 +96,19 @@ export function Aanbod() {
   return (
     <>
       <PageMeta
-        title="Trainingen en aanbod"
-        description={`Bekijk het trainingsaanbod van tennisschool ${site.name}: jeugd, volwassenen, privé, clinics, kampen en losse trainingen.`}
+        title="Privétraining en ander aanbod"
+        description={`Privétraining bij tennisschool ${site.name}, op de baan die jij kiest. Ook groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.`}
       />
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div className="max-w-[62ch]">
             <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-              Trainingen voor jeugd en volwassenen
+              Privétraining, en de andere trainingen
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              Van de eerste kennismaking tot gericht werken aan je spel. Bij elke les zie je wat erbij hoort; tarieven,
-              lestijden en de indeling bevestigt de trainer na je aanvraag. De school boekt de baan.
+              Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven.
+              Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.
             </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep shadow-soft">
@@ -181,7 +182,7 @@ export function Aanbod() {
               </button>
             }
           >
-            Pas de filters aan of bekijk het volledige aanbod. Staat je vorm er niet tussen? Stuur een bericht; de school
+            Pas de filters aan of bekijk het volledige aanbod. Staat je vorm er niet tussen? Stuur een bericht; de trainer
             kijkt wat mogelijk is.
           </EmptyState>
         ) : (
@@ -198,16 +199,15 @@ export function Aanbod() {
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.03em]">
-                Nog niet zeker welke les past?
+                Nog niet zeker welke training past?
               </h2>
               <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed text-muted">
-                Plan een losse tennisles of beschrijf je situatie in het contactformulier. De school denkt mee over niveau en
-                groepsindeling.
+                Beschrijf voor wie de training is, of stuur een bericht. De trainer denkt mee over niveau en groepsindeling.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Plan je tennisles
+                Plan je training
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={buttonClass('secondary', 'md')}>

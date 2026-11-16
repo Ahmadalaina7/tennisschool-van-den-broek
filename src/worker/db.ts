@@ -161,16 +161,15 @@ export const requireDb: MiddlewareHandler<AppContext> = async (c, next) => {
     )
   }
   await ensureSchema(db)
+  try {
+    await seedContent(db)
+  } catch (error) {
+    // Volgende request probeert het opnieuw in plaats van stil door te gaan
+    // met een half gevulde database.
+    throw error
+  }
   if (!seeded) {
     seeded = true
-    try {
-      await seedContent(db)
-    } catch (error) {
-      // Volgende request probeert het opnieuw in plaats van stil door te gaan
-      // met een half gevulde database.
-      seeded = false
-      throw error
-    }
     void cleanSubmissionLog(db)
   }
   c.set('db', db)
@@ -187,7 +186,7 @@ export function slugify(input: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  return base || `les-${Math.random().toString(36).slice(2, 7)}`
+  return base || `training-${Math.random().toString(36).slice(2, 7)}`
 }
 
 export function reference(prefix: string): string {
@@ -209,9 +208,9 @@ export function mapProgramme(row: Row) {
     id: String(row.id),
     slug: String(row.slug),
     title: String(row.title),
-    audience: String(row.audience) as 'jeugd' | 'volwassenen' | 'alle',
+    audience: String(row.audience) as 'jeugd' | 'volwassenen' | 'scholen' | 'bedrijven' | 'alle',
     level: String(row.level) as 'beginner' | 'gevorderd' | 'alle',
-    format: String(row.format) as 'groep' | 'prive' | 'clinic' | 'kamp' | 'proefles',
+    format: String(row.format) as 'groep' | 'prive' | 'duo' | 'clinic' | 'kamp' | 'proefles',
     summary: String(row.summary ?? ''),
     description: String(row.description ?? ''),
     schedule: text(row.schedule),
