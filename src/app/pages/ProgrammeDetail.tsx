@@ -20,7 +20,7 @@ export function ProgrammeDetail() {
   const programme = found ? localizeProgramme(found, lang) : undefined
   const others = (content.data?.programmes ?? []).filter((item) => item.slug !== slug).slice(0, 3)
   const price = euro(programme?.priceCents ?? null)
-  const length = duration(programme?.durationMin ?? null)
+  const length = duration(programme?.durationMin ?? null, lang)
 
   if (content.isLoading) {
     return (

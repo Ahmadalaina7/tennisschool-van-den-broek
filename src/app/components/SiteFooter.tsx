@@ -81,7 +81,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} Tennisschool {site.name} · KvK <PlaceholderNotice value={site.chamberOfCommerce} />
           </p>
-          <nav aria-label="Juridisch" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label={t('Juridisch')} className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="transition-colors duration-150 hover:text-paper">
               {t('Privacyverklaring')}
             </Link>

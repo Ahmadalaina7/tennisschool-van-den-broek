@@ -411,7 +411,14 @@ export function Aanvraag() {
     setSending(true)
     setServerError(null)
     try {
-      const response = await submitRequest({ ...form, locale: lang, programmeTitle: selectedProgramme?.title ?? '' })
+      // De trainer houdt de Nederlandse naam van de training aan; alleen het
+      // scherm van de bezoeker toont de vertaalde titel.
+      const baseProgramme = content.data?.programmes.find((item) => item.id === form.programmeId)
+      const response = await submitRequest({
+        ...form,
+        locale: lang,
+        programmeTitle: baseProgramme?.title ?? selectedProgramme?.title ?? '',
+      })
       setReceipt(response.request)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (error) {
@@ -474,7 +481,7 @@ export function Aanvraag() {
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-muted">{t('Training')}</dt>
-                <dd className="text-right font-medium text-ink">{receipt.programmeTitle}</dd>
+                <dd className="text-right font-medium text-ink">{selectedProgramme?.title ?? receipt.programmeTitle}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="shrink-0 text-muted">
@@ -496,7 +503,7 @@ export function Aanvraag() {
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-muted">{t('Voorkeursdag')}</dt>
-                <dd className="text-right font-medium capitalize text-ink">{dateLong(receipt.preferredDate)}</dd>
+                <dd className="text-right font-medium capitalize text-ink">{dateLong(receipt.preferredDate, lang)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-muted">{t('Voorkeursmoment')}</dt>
@@ -916,7 +923,7 @@ export function Aanvraag() {
                       </div>
                       <div className="flex justify-between gap-4">
                         <dt className="text-muted">{t('Voorkeursdag')}</dt>
-                        <dd className="text-right font-medium capitalize text-ink">{dateLong(form.preferredDate)}</dd>
+                        <dd className="text-right font-medium capitalize text-ink">{dateLong(form.preferredDate, lang)}</dd>
                       </div>
                       <div className="flex justify-between gap-4">
                         <dt className="text-muted">{t('Moment')}</dt>
@@ -1025,7 +1032,7 @@ export function Aanvraag() {
                 <div>
                   <dt className="text-faint">{t('Voorkeursdag')}</dt>
                   <dd className="mt-0.5 font-medium capitalize text-ink">
-                    {form.preferredDate ? dateLong(form.preferredDate) : t('Nog niet gekozen')}
+                    {form.preferredDate ? dateLong(form.preferredDate, lang) : t('Nog niet gekozen')}
                   </dd>
                 </div>
                 <div>

@@ -509,6 +509,34 @@ const de: Record<string, string> = {
     'Tennisschule {name}: Privattraining in Vlissingen und an der zeeländischen Küste, auf dem Platz, den du wählst. Auch während des Urlaubs. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
   'Zelfstandig tennistrainer in Vlissingen. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven. Jij kiest de baan in Zeeland; de trainer reserveert hem.':
     'Selbstständiger Tennistrainer in Vlissingen. Gibt Privattraining, Gruppen, Duo und Clinics sowie Training für Schulen und Firmen. Du wählst den Platz in Zeeland; der Trainer reserviert ihn.',
+
+  // Fehlermeldungen in den Formularen und Texte des Datumwählers
+  'Kies of je een training wilt plannen of je wilt inschrijven.': 'Wähle, ob du ein Training planen oder dich anmelden möchtest.',
+  'Vul maximaal 6 personen in; voor een grotere groep kun je contact opnemen.':
+    'Trage höchstens 6 Personen ein; für eine größere Gruppe kannst du Kontakt aufnehmen.',
+  'Gebruik maximaal 80 tekens.': 'Verwende höchstens 80 Zeichen.',
+  'Gebruik maximaal 120 tekens.': 'Verwende höchstens 120 Zeichen.',
+  'Gebruik maximaal 1000 tekens.': 'Verwende höchstens 1000 Zeichen.',
+  'Gebruik maximaal 2000 tekens.': 'Verwende höchstens 2000 Zeichen.',
+  'Gebruik maximaal 160 tekens voor de baan of locatie.': 'Verwende höchstens 160 Zeichen für Platz oder Ort.',
+  'Deze datum bestaat niet. Kies een datum in de agenda.': 'Dieses Datum gibt es nicht. Wähle ein Datum im Kalender.',
+  'Kies een datum vanaf vandaag.': 'Wähle ein Datum ab heute.',
+  'Kies een datum binnen vier maanden.': 'Wähle ein Datum innerhalb von vier Monaten.',
+  'Vul een telefoonnummer met alleen cijfers, spaties of een +.':
+    'Gib eine Telefonnummer mit nur Ziffern, Leerzeichen oder einem + ein.',
+  'Vul de gegevens van een ouder of verzorger in voor een deelnemer onder 18 jaar.':
+    'Gib die Daten eines Elternteils oder Erziehungsberechtigten für einen Teilnehmer unter 18 Jahren ein.',
+  'Vul je naam in.': 'Gib deinen Namen ein.',
+  'Vul een geldig e-mailadres in.': 'Gib eine gültige E-Mail-Adresse ein.',
+  'Waar gaat je bericht over?': 'Worum geht es in deiner Nachricht?',
+  Juridisch: 'Rechtliches',
+  'Vorige maand': 'Voriger Monat',
+  'Volgende maand': 'Nächster Monat',
+  'Kies een voorkeursdatum': 'Wunschdatum wählen',
+  'Gekozen:': 'Gewählt:',
+  'Kies een dag waarop het zou passen. Dit is een voorkeur, nog geen bevestigde afspraak.':
+    'Wähle einen Tag, der passen würde. Das ist ein Wunsch, noch kein bestätigter Termin.',
+  vandaag: 'heute',
 }
 
 export default de

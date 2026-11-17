@@ -18,6 +18,9 @@ export const LANGS: { code: Lang; label: string; short: string }[] = [
 
 export const DEFAULT_LANG: Lang = 'nl'
 
+/** Intl-locale per taal, voor datums en getallen. */
+export const LOCALES: Record<Lang, string> = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE' }
+
 const DICTS: Record<Lang, Record<string, string>> = { nl: {}, en, de }
 
 const LangContext = createContext<Lang>(DEFAULT_LANG)

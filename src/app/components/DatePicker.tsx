@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
+import { LOCALES, useLang, useT } from '../../i18n/core'
 import { toDateValue } from '../../shared/validation'
 import { cx } from '../lib/cx'
-
-const WEEKDAYS = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo']
 
 export const MAX_DAYS_AHEAD = 120
 
@@ -33,9 +32,6 @@ function fromValue(value: string): Date | null {
   return Number.isNaN(date.getTime()) ? null : date
 }
 
-const monthLabel = new Intl.DateTimeFormat('nl-NL', { month: 'long', year: 'numeric' })
-const dayLabel = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
-
 export function DatePicker({
   value,
   onChange,
@@ -47,6 +43,22 @@ export function DatePicker({
   error?: string
   describedBy?: string
 }) {
+  const t = useT()
+  const locale = LOCALES[useLang()]
+  const formatters = useMemo(
+    () => ({
+      month: new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+      day: new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+      weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+    }),
+    [locale],
+  )
+  // De week begint op maandag; 1 januari 2024 was een maandag.
+  const weekdays = useMemo(
+    () => Array.from({ length: 7 }, (_, index) => formatters.weekday.format(new Date(2024, 0, 1 + index)).slice(0, 2)),
+    [formatters],
+  )
+
   const today = useMemo(() => startOfDay(new Date()), [])
   const max = useMemo(() => addDays(today, MAX_DAYS_AHEAD), [today])
   const selected = fromValue(value)
@@ -141,19 +153,19 @@ export function DatePicker({
             type="button"
             onClick={() => canGoBack && setVisibleMonth(addMonths(visibleMonth, -1))}
             disabled={!canGoBack}
-            aria-label="Vorige maand"
+            aria-label={t('Vorige maand')}
             className="grid size-9 place-items-center rounded-[8px] border border-line text-ink transition-colors hover:border-line-strong disabled:opacity-35"
           >
             <ChevronLeft className="size-4" aria-hidden />
           </button>
           <p aria-live="polite" className="text-[13.5px] font-medium capitalize text-ink">
-            {monthLabel.format(visibleMonth)}
+            {formatters.month.format(visibleMonth)}
           </p>
           <button
             type="button"
             onClick={() => canGoForward && setVisibleMonth(addMonths(visibleMonth, 1))}
             disabled={!canGoForward}
-            aria-label="Volgende maand"
+            aria-label={t('Volgende maand')}
             className="grid size-9 place-items-center rounded-[8px] border border-line text-ink transition-colors hover:border-line-strong disabled:opacity-35"
           >
             <ChevronRight className="size-4" aria-hidden />
@@ -161,7 +173,7 @@ export function DatePicker({
         </div>
 
         <div className="mt-3 grid grid-cols-7 gap-0.5 sm:gap-1" aria-hidden>
-          {WEEKDAYS.map((weekday) => (
+          {weekdays.map((weekday) => (
             <span key={weekday} className="pb-1 text-center text-[11px] font-medium uppercase tracking-[0.06em] text-faint">
               {weekday}
             </span>
@@ -171,7 +183,7 @@ export function DatePicker({
         <div
           ref={gridRef}
           role="group"
-          aria-label="Kies een voorkeursdatum"
+          aria-label={t('Kies een voorkeursdatum')}
           aria-describedby={describedBy}
           className="grid grid-cols-7 gap-0.5 sm:gap-1"
         >
@@ -189,7 +201,7 @@ export function DatePicker({
                 data-focused={isFocused ? 'true' : undefined}
                 tabIndex={isFocused ? 0 : -1}
                 aria-pressed={isSelected}
-                aria-label={`${dayLabel.format(date)}${isToday ? ' (vandaag)' : ''}`}
+                aria-label={`${formatters.day.format(date)}${isToday ? ` (${t('vandaag')})` : ''}`}
                 onClick={() => {
                   setFocused(date)
                   onChange(toDateValue(date))
@@ -213,10 +225,11 @@ export function DatePicker({
       <p className="mt-2 text-[12.5px] text-muted">
         {selected ? (
           <span>
-            Gekozen: <strong className="font-medium capitalize text-ink">{dayLabel.format(selected)}</strong>
+            {t('Gekozen:')}{' '}
+            <strong className="font-medium capitalize text-ink">{formatters.day.format(selected)}</strong>
           </span>
         ) : (
-          'Kies een dag waarop het zou passen. Dit is een voorkeur, nog geen bevestigde afspraak.'
+          t('Kies een dag waarop het zou passen. Dit is een voorkeur, nog geen bevestigde afspraak.')
         )}
       </p>
     </div>

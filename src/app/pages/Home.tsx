@@ -94,12 +94,13 @@ const LOCATION_CHOICES = [
 ]
 
 function AgendaSketch() {
+  const t = useT()
   return (
     <svg
       viewBox="0 0 240 200"
       className="w-full max-w-[260px]"
       role="img"
-      aria-label="Illustratie van een agenda waarin een voorkeursdag wordt aangewezen"
+      aria-label={t('Illustratie van een agenda waarin een voorkeursdag wordt aangewezen')}
     >
       <rect x="4" y="16" width="232" height="180" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.16)" />
       <path d="M4 56h232" stroke="rgba(255,255,255,0.16)" />

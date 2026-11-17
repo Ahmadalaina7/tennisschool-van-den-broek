@@ -13,7 +13,7 @@ export function ProgrammeCard({ programme: source }: { programme: Programme }) {
   const t = useT()
   const programme = localizeProgramme(source, lang)
   const price = euro(programme.priceCents)
-  const length = duration(programme.durationMin)
+  const length = duration(programme.durationMin, lang)
 
   return (
     <Link
