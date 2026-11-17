@@ -237,10 +237,19 @@ publicRoutes.post('/requests', async (c) => {
     isGuardian: request.isGuardian,
     locale: normalizeLocale(body.locale),
   }
-  const [confirmationEmail] = await Promise.all([
+  const [confirmationEmail, trainerMail] = await Promise.all([
     sendRequestConfirmation(c.env, mail),
     sendTrainerNotification(c.env, mail),
   ])
+
+  // Leg vast of het seintje aankwam, zodat het beheer laat zien welke aanvragen
+  // handmatig opgepakt moeten worden. Zonder mailkoppeling blijft het leeg.
+  if (trainerMail !== 'unavailable') {
+    await db
+      .prepare('UPDATE requests SET trainer_mail_status = ? WHERE id = ?')
+      .bind(trainerMail, rowId)
+      .run()
+  }
 
   c.header('Cache-Control', 'no-store')
   return c.json(

@@ -388,6 +388,11 @@ export function buildMessageTrainerNotification(message: MessageMail): { subject
 }
 
 /** Eén plek voor de afzender, zodat beide mails hetzelfde domein gebruiken. */
+/** Eén plek voor de ontvanger van de interne mails. */
+function trainerAddress(env: Env): string {
+  return env.TRAINER_EMAIL?.trim() || site.email
+}
+
 function fromAddress(env: Env): string {
   return env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.nl>`
 }
@@ -436,17 +441,16 @@ export async function sendRequestConfirmation(env: Env, mail: RequestMail): Prom
 }
 
 /** Seintje aan de trainer; reply-to is de bezoeker, zodat antwoorden direct goed gaan. */
-export async function sendTrainerNotification(env: Env, mail: RequestMail): Promise<boolean> {
-  const to = env.TRAINER_EMAIL?.trim() || site.email
-  if (!env.RESEND_API_KEY?.trim()) return false
+export async function sendTrainerNotification(env: Env, mail: RequestMail): Promise<ConfirmationEmail> {
+  if (!env.RESEND_API_KEY?.trim()) return 'unavailable'
   const { subject, html, text } = buildTrainerNotification(mail)
-  return sendEmail(env, { to, replyTo: mail.contactEmail, subject, html, text })
+  const sent = await sendEmail(env, { to: trainerAddress(env), replyTo: mail.contactEmail, subject, html, text })
+  return sent ? 'sent' : 'failed'
 }
 
 /** Seintje bij een contactbericht, met het adres van de bezoeker als reply-to. */
 export async function sendMessageTrainerNotification(env: Env, message: MessageMail): Promise<boolean> {
-  const to = env.TRAINER_EMAIL?.trim() || site.email
   if (!env.RESEND_API_KEY?.trim()) return false
   const { subject, html, text } = buildMessageTrainerNotification(message)
-  return sendEmail(env, { to, replyTo: message.email, subject, html, text })
+  return sendEmail(env, { to: trainerAddress(env), replyTo: message.email, subject, html, text })
 }

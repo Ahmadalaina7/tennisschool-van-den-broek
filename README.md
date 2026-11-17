@@ -142,7 +142,11 @@ formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
    zodat de site nooit iets belooft wat niet gebeurt. De trainer krijgt
    daarnaast een seintje met alle gegevens en een knop naar het beheer;
    antwoorden op die mail gaat rechtstreeks naar de bezoeker. Met
-   `TRAINER_EMAIL` kies je een ander adres dan het schooladres.
+   `TRAINER_EMAIL` kies je een ander adres dan het schooladres. Lukt dat seintje
+   niet (providerfout), dan staat er in de lijst en op de detailpagina van de
+   aanvraag een waarschuwing, zodat je weet welke aanvragen je handmatig moet
+   oppakken. Zonder `RESEND_API_KEY` wordt er niets geprobeerd en blijft die
+   waarschuwing weg.
 
 In `/beheer/aanvragen` filter je op status, soort, zoekterm en datum, en werk je
 per aanvraag de status bij (nieuw → in behandeling → bevestigd/afgewezen/

@@ -149,6 +149,15 @@ export function AdminRequestDetail() {
         </div>
       ) : null}
 
+      {request.trainerMailStatus === 'failed' ? (
+        <div className="mt-5">
+          <Callout tone="warn">
+            <strong>Het seintje per e-mail is niet verstuurd.</strong> De mailkoppeling gaf een fout, dus je hebt
+            geen mail over deze aanvraag ontvangen. Pak de aanvraag hier handmatig op: mail of bel de bezoeker.
+          </Callout>
+        </div>
+      ) : null}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
         <div className="space-y-6">
           <section className="rounded-card border border-line bg-surface p-5">

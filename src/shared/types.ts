@@ -87,6 +87,8 @@ export interface LessonRequest {
   isGuardian: boolean
   status: RequestStatus
   adminNote: string | null
+  /** Of het seintje aan de trainer aankwam; null als er niets is geprobeerd. */
+  trainerMailStatus: 'sent' | 'failed' | null
   createdAt: number
   updatedAt: number
   decidedAt: number | null

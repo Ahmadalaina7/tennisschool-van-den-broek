@@ -120,6 +120,7 @@ const COLUMNS = [
   'ALTER TABLE requests ADD COLUMN location_id TEXT',
   'ALTER TABLE requests ADD COLUMN location_name TEXT',
   'ALTER TABLE requests ADD COLUMN court_type TEXT',
+  'ALTER TABLE requests ADD COLUMN trainer_mail_status TEXT',
 ]
 
 export function ensureSchema(db: D1Database): Promise<void> {
@@ -311,6 +312,7 @@ export function mapRequest(row: Row) {
     isGuardian: Boolean(row.is_guardian),
     status: String(row.status) as 'nieuw' | 'in_behandeling' | 'bevestigd' | 'afgewezen' | 'geannuleerd',
     adminNote: text(row.admin_note),
+    trainerMailStatus: (text(row.trainer_mail_status) as 'sent' | 'failed' | null) ?? null,
     createdAt: num(row.created_at),
     updatedAt: num(row.updated_at),
     decidedAt: row.decided_at === null || row.decided_at === undefined ? null : num(row.decided_at),

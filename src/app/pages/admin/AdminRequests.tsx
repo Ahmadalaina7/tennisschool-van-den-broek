@@ -165,6 +165,7 @@ export function AdminRequests() {
                           {request.type === 'proefles' ? 'Training' : 'Inschrijving'}
                         </Tag>
                         {request.isGuardian ? <Tag>Ouder/verzorger</Tag> : null}
+                        {request.trainerMailStatus === 'failed' ? <Tag tone="clay">Seintje mislukt</Tag> : null}
                       </div>
                       <p className="mt-1.5 text-[14.5px] font-medium text-ink">
                         {request.studentName}
