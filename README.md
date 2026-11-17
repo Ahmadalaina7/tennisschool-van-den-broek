@@ -139,7 +139,10 @@ formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
    `IN-…` inschrijving) en stuurt, als `RESEND_API_KEY` is gezet, een
    bevestigingsmail in de taal van het formulier (NL, EN of DE). Zonder sleutel
    wordt er niets verstuurd en zegt het scherm dat er geen mail is verstuurd,
-   zodat de site nooit iets belooft wat niet gebeurt.
+   zodat de site nooit iets belooft wat niet gebeurt. De trainer krijgt
+   daarnaast een seintje met alle gegevens en een knop naar het beheer;
+   antwoorden op die mail gaat rechtstreeks naar de bezoeker. Met
+   `TRAINER_EMAIL` kies je een ander adres dan het schooladres.
 
 In `/beheer/aanvragen` filter je op status, soort, zoekterm en datum, en werk je
 per aanvraag de status bij (nieuw → in behandeling → bevestigd/afgewezen/

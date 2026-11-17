@@ -1,9 +1,11 @@
 import { site } from '../site'
 import type { ConfirmationEmail, Participant } from '../shared/types'
+import { EXPERIENCE_OPTIONS } from '../shared/validation'
 import type { Env } from './env'
 
 /**
- * Bevestigingsmail na een aanvraag.
+ * Mail na een aanvraag: een bevestiging aan de bezoeker en een seintje aan de
+ * trainer, zodat die niet hoeft in te loggen om te zien dat er werk ligt.
  *
  * Versturen gaat via de HTTP-API van Resend, zodat er geen SDK of Node-runtime
  * nodig is. Zonder RESEND_API_KEY verstuurt de site niets en zegt de bevestiging
@@ -21,8 +23,11 @@ export type RequestMail = {
   courtType: string | null
   preferredDate: string | null
   preferredSlot: string | null
+  message: string | null
   contactName: string
   contactEmail: string
+  contactPhone: string | null
+  isGuardian: boolean
   locale: string
 }
 
@@ -114,6 +119,17 @@ const COPY: Record<
 
 const INTL_LOCALE: Record<MailLocale, string> = { nl: 'nl-NL', en: 'en-GB', de: 'de-DE' }
 
+/** Nederlandse labels voor het interne seintje aan de trainer. */
+const TRAINER_COPY: {
+  kinds: Record<string, string>
+  courts: Record<string, string>
+  slots: Record<string, string>
+} = {
+  kinds: { proefles: 'Proefles / training', inschrijving: 'Inschrijving' },
+  courts: { binnen: 'Binnenbaan (overdekt)', buiten: 'Buitenbaan', geen_voorkeur: 'Geen voorkeur' },
+  slots: { ochtend: 'Ochtend', middag: 'Middag', avond: 'Avond', geen_voorkeur: 'Geen voorkeur' },
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -121,6 +137,11 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+/** Regeleinden mogen in de mail zichtbaar blijven. */
+function escapeMultiline(value: string): string {
+  return escapeHtml(value).replace(/\n/g, '<br />')
 }
 
 /** Datum als "3 december 2026", zonder tijdzone-verschuiving. */
@@ -138,6 +159,10 @@ function participantLine(participants: Participant[]): string {
       return `${person.name}${age}`
     })
     .join(', ')
+}
+
+function experienceLabel(value: string | null): string {
+  return EXPERIENCE_OPTIONS.find((option) => option.value === value)?.label ?? ''
 }
 
 /** Bouwt de bevestigingsmail; los van het versturen, zodat hij te controleren is. */
@@ -220,36 +245,139 @@ export function buildRequestConfirmation(mail: RequestMail): { subject: string; 
 }
 
 /**
- * Verstuurt de bevestiging. Geeft terug wat er is gebeurd, zodat het scherm
- * eerlijk kan zeggen of er een mail onderweg is.
+ * Intern seintje aan de trainer: alles wat nodig is om de aanvraag te
+ * beoordelen, met een knop naar het beheer. Antwoorden gaat rechtstreeks naar
+ * de bezoeker via de reply-to.
  */
-export async function sendRequestConfirmation(env: Env, mail: RequestMail): Promise<ConfirmationEmail> {
-  const key = env.RESEND_API_KEY?.trim()
-  if (!key) return 'unavailable'
+export function buildTrainerNotification(mail: RequestMail): { subject: string; html: string; text: string } {
+  const kind = TRAINER_COPY.kinds[mail.type]
+  const day = formatDate(mail.preferredDate, 'nl')
+  const court = [mail.locationName || '', TRAINER_COPY.courts[mail.courtType ?? 'geen_voorkeur']]
+    .filter(Boolean)
+    .join(' · ')
+  const slot = TRAINER_COPY.slots[mail.preferredSlot ?? 'geen_voorkeur'] ?? TRAINER_COPY.slots.geen_voorkeur
+  const people = mail.participants
+    .map((person) => {
+      const details = [person.age === null ? '' : `${person.age} jaar`, experienceLabel(person.experience)]
+        .filter(Boolean)
+        .join(', ')
+      return details ? `${person.name} (${details})` : person.name
+    })
+    .join('\n')
 
-  const { subject, html, text } = buildRequestConfirmation(mail)
+  const rows: { label: string; value: string }[] = [
+    { label: 'Aanvraagnummer', value: mail.reference },
+    { label: 'Soort', value: kind },
+    { label: 'Training', value: mail.programmeTitle },
+    { label: 'Deelnemers', value: people },
+    { label: 'Baan', value: court },
+    { label: 'Voorkeursdag', value: day ?? 'Nog niet bekend' },
+    { label: 'Voorkeursmoment', value: slot },
+    { label: 'Contactpersoon', value: mail.contactName },
+    { label: 'E-mail', value: mail.contactEmail },
+    { label: 'Telefoon', value: mail.contactPhone || 'Niet opgegeven' },
+    { label: 'Ouder of verzorger', value: mail.isGuardian ? 'Ja' : 'Nee' },
+    { label: 'Toelichting', value: mail.message || 'Geen' },
+  ]
+
+  const subject = mail.type === 'inschrijving'
+    ? `Nieuwe inschrijving ${mail.reference} · ${mail.programmeTitle}`
+    : `Nieuwe aanvraag ${mail.reference} · ${mail.programmeTitle}`
+
+  const adminUrl = `${site.url}/beheer/aanvragen`
+  const text = [
+    `${subject}`,
+    '',
+    ...rows.map((row) => `${row.label}: ${row.value}`),
+    '',
+    `Behandel de aanvraag in het beheer: ${adminUrl}`,
+    `Antwoorden op deze mail gaat naar ${mail.contactEmail}.`,
+  ].join('\n')
+
+  const html = `<!doctype html>
+<html lang="nl">
+  <body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
+    <div style="max-width:560px;margin:0 auto;padding:26px 18px 34px;">
+      <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL · BEHEER</p>
+      <div style="border-radius:24px;background:#ffffff;padding:24px;border:1px solid #dfe4d8;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#b2441f;">Nieuwe aanvraag</p>
+        <h1 style="margin:0 0 18px;font-size:21px;line-height:1.3;color:#123f2d;">${escapeHtml(mail.programmeTitle)} <span style="color:#5b6b5f;font-weight:400;">· ${escapeHtml(mail.reference)}</span></h1>
+        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
+          ${rows
+            .map(
+              (row) => `<tr>
+            <td style="padding:8px 12px 8px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">${escapeHtml(row.label)}</td>
+            <td style="padding:8px 0;color:#123f2d;font-weight:600;">${escapeMultiline(row.value)}</td>
+          </tr>`,
+            )
+            .join('\n          ')}
+        </table>
+        <p style="margin:20px 0 0;font-size:14px;line-height:1.6;">
+          <a href="${adminUrl}" style="display:inline-block;border-radius:999px;background:#123f2d;color:#ffffff;padding:11px 18px;text-decoration:none;font-weight:600;">Open de aanvraag in het beheer</a>
+        </p>
+        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">
+          Antwoorden op deze mail gaat rechtstreeks naar ${escapeHtml(mail.contactEmail)}.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>`
+
+  return { subject, html, text }
+}
+
+/** Eén plek voor de afzender, zodat beide mails hetzelfde domein gebruiken. */
+function fromAddress(env: Env): string {
+  return env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.nl>`
+}
+
+async function sendEmail(
+  env: Env,
+  message: { to: string; replyTo: string; subject: string; html: string; text: string },
+): Promise<boolean> {
+  const key = env.RESEND_API_KEY?.trim()
+  if (!key) return false
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.nl>`,
-        to: [mail.contactEmail],
-        reply_to: site.email,
-        subject,
-        html,
-        text,
+        from: fromAddress(env),
+        to: [message.to],
+        reply_to: message.replyTo,
+        subject: message.subject,
+        html: message.html,
+        text: message.text,
       }),
       signal: AbortSignal.timeout(8000),
     })
     if (!response.ok) {
       const detail = (await response.text().catch(() => '')).slice(0, 300)
-      console.error('Bevestigingsmail niet verstuurd', response.status, detail)
-      return 'failed'
+      console.error('Mail niet verstuurd', response.status, detail)
+      return false
     }
-    return 'sent'
+    return true
   } catch (error) {
-    console.error('Bevestigingsmail niet verstuurd', error)
-    return 'failed'
+    console.error('Mail niet verstuurd', error)
+    return false
   }
+}
+
+/**
+ * Verstuurt de bevestiging aan de bezoeker. Geeft terug wat er is gebeurd,
+ * zodat het scherm eerlijk kan zeggen of er een mail onderweg is.
+ */
+export async function sendRequestConfirmation(env: Env, mail: RequestMail): Promise<ConfirmationEmail> {
+  if (!env.RESEND_API_KEY?.trim()) return 'unavailable'
+  const { subject, html, text } = buildRequestConfirmation(mail)
+  const sent = await sendEmail(env, { to: mail.contactEmail, replyTo: site.email, subject, html, text })
+  return sent ? 'sent' : 'failed'
+}
+
+/** Seintje aan de trainer; reply-to is de bezoeker, zodat antwoorden direct goed gaan. */
+export async function sendTrainerNotification(env: Env, mail: RequestMail): Promise<boolean> {
+  const to = env.TRAINER_EMAIL?.trim() || site.email
+  if (!env.RESEND_API_KEY?.trim()) return false
+  const { subject, html, text } = buildTrainerNotification(mail)
+  return sendEmail(env, { to, replyTo: mail.contactEmail, subject, html, text })
 }

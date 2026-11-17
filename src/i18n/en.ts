@@ -450,7 +450,7 @@ const en: Record<string, string> = {
   'Met wie we ze delen': 'Who we share them with',
   'We verkopen geen gegevens en delen ze niet voor marketing. Drie dienstverleners zijn wel nodig om de site te laten werken:': 'We do not sell details and do not share them for marketing. Three service providers are needed to run the site:',
   'E-mail:': 'Email:',
-  'de bevestigingsmail versturen we via Resend. Die partij krijgt je e-mailadres en de gegevens die in die bevestiging staan: aanvraagnummer, training, deelnemers, baan en voorkeursdag.': 'we send the confirmation email through Resend. That party receives your email address and the details in that confirmation: request number, training, participants, court and preferred day.',
+  'de bevestigingsmail aan jou en het seintje aan de trainer versturen we via Resend. Die partij krijgt het e-mailadres en de gegevens van de aanvraag: aanvraagnummer, training, deelnemers, baan, voorkeursdag en de contactgegevens.': 'we send the confirmation email to you and the notification to the coach through Resend. That party receives the email address and the details of the request: request number, training, participants, court, preferred day and contact details.',
   'Hosting en database:': 'Hosting and database:',
   'de site draait bij Cloudflare (via Freebuff Sites). Formulieren worden opgeslagen in een database die alleen via de beveiligde beheeromgeving toegankelijk is.': 'the site runs at Cloudflare (via Freebuff Sites). Forms are stored in a database that is only accessible through the secured admin area.',
   'Inloggen:': 'Signing in:',

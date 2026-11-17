@@ -12,6 +12,8 @@ ADMIN_EMAILS=
 # de bevestiging op het scherm zegt dan dat er geen mail is verstuurd.
 RESEND_API_KEY=
 MAIL_FROM=
+# Ontvanger van het seintje bij een nieuwe aanvraag; leeg = het schooladres.
+TRAINER_EMAIL=
 
 FREEBUFF_CLIENT_ID=
 FREEBUFF_ISSUER=https://freebuff.com/oidc

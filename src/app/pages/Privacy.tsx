@@ -133,7 +133,7 @@ export function Privacy() {
                 <li className="list-disc">
                   <strong>{t('E-mail:')}</strong>{' '}
                   {t(
-                    'de bevestigingsmail versturen we via Resend. Die partij krijgt je e-mailadres en de gegevens die in die bevestiging staan: aanvraagnummer, training, deelnemers, baan en voorkeursdag.',
+                    'de bevestigingsmail aan jou en het seintje aan de trainer versturen we via Resend. Die partij krijgt het e-mailadres en de gegevens van de aanvraag: aanvraagnummer, training, deelnemers, baan, voorkeursdag en de contactgegevens.',
                   )}
                 </li>
               </ul>
