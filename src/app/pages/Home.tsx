@@ -171,7 +171,7 @@ export function Home() {
 
       <div className="page-glow relative pb-8 sm:pb-12">
         <section className="container-page relative pt-10 sm:pt-14 lg:pt-16">
-        <div className="grid items-end gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <HeroCopy />
 
         <figure className="relative lg:-ml-2">
