@@ -86,7 +86,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LanguageSwitcher className="mr-1 max-lg:hidden" />
+          <LanguageSwitcher className="mr-0.5" />
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
             {t('Plan je training')}
             <ArrowRight className="size-4" aria-hidden />
@@ -162,9 +162,7 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            <LanguageSwitcher className="mt-6" />
-
-            <p className="mt-6 text-[13px] text-muted">{t(site.promise)}</p>
+            <p className="mt-8 text-[13px] text-muted">{t(site.promise)}</p>
 
             <dl className="mt-6 space-y-2 text-[13.5px] text-muted">
               <div className="flex gap-2">

@@ -46,7 +46,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={t('Taal: {language}', { language: current.label })}
-        className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface pr-2 pl-3 text-[11.5px] font-bold tracking-[0.02em] text-ink transition-colors duration-150 hover:border-line-strong hover:bg-paper-deep"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface pr-2 pl-3 text-[11.5px] font-bold tracking-[0.02em] text-ink transition-colors duration-150 hover:border-line-strong hover:bg-paper-deep"
       >
         <span aria-hidden>{current.short}</span>
         <ChevronDown
