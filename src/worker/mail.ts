@@ -326,6 +326,72 @@ export function buildTrainerNotification(mail: RequestMail): { subject: string; 
   return { subject, html, text }
 }
 
+export type MessageMail = {
+  reference: string
+  name: string
+  email: string
+  phone: string | null
+  subject: string
+  body: string
+}
+
+/**
+ * Seintje bij een contactbericht: dezelfde opzet als bij een aanvraag, zodat de
+ * trainer ook zonder inloggen ziet dat er een vraag klaarstaat.
+ */
+export function buildMessageTrainerNotification(message: MessageMail): { subject: string; html: string; text: string } {
+  const rows: { label: string; value: string }[] = [
+    { label: 'Referentie', value: message.reference },
+    { label: 'Onderwerp', value: message.subject },
+    { label: 'Naam', value: message.name },
+    { label: 'E-mail', value: message.email },
+    { label: 'Telefoon', value: message.phone || 'Niet opgegeven' },
+    { label: 'Bericht', value: message.body },
+  ]
+
+  const subject = `Nieuw contactbericht ${message.reference} · ${message.subject}`
+  const adminUrl = `${site.url}/beheer/berichten`
+  const text = [
+    `${subject}`,
+    '',
+    ...rows.map((row) => `${row.label}: ${row.value}`),
+    '',
+    `Beantwoord het bericht in het beheer: ${adminUrl}`,
+    `Antwoorden op deze mail gaat naar ${message.email}.`,
+  ].join('\n')
+
+  const html = `<!doctype html>
+<html lang="nl">
+  <body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
+    <div style="max-width:560px;margin:0 auto;padding:26px 18px 34px;">
+      <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL · BEHEER</p>
+      <div style="border-radius:24px;background:#ffffff;padding:24px;border:1px solid #dfe4d8;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#b2441f;">Nieuw contactbericht</p>
+        <h1 style="margin:0 0 18px;font-size:21px;line-height:1.3;color:#123f2d;">${escapeHtml(message.subject)} <span style="color:#5b6b5f;font-weight:400;">· ${escapeHtml(message.reference)}</span></h1>
+        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
+          ${rows
+            .map(
+              (row) => `<tr>
+            <td style="padding:8px 12px 8px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">${escapeHtml(row.label)}</td>
+            <td style="padding:8px 0;color:#123f2d;font-weight:600;">${escapeMultiline(row.value)}</td>
+          </tr>`,
+            )
+            .join('\n          ')}
+        </table>
+        <p style="margin:20px 0 0;font-size:14px;line-height:1.6;">
+          <a href="${adminUrl}" style="display:inline-block;border-radius:999px;background:#123f2d;color:#ffffff;padding:11px 18px;text-decoration:none;font-weight:600;">Open het bericht in het beheer</a>
+        </p>
+        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">
+          Antwoorden op deze mail gaat rechtstreeks naar ${escapeHtml(message.email)}.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>`
+
+  return { subject, html, text }
+}
+
 /** Eén plek voor de afzender, zodat beide mails hetzelfde domein gebruiken. */
 function fromAddress(env: Env): string {
   return env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.nl>`
@@ -380,4 +446,12 @@ export async function sendTrainerNotification(env: Env, mail: RequestMail): Prom
   if (!env.RESEND_API_KEY?.trim()) return false
   const { subject, html, text } = buildTrainerNotification(mail)
   return sendEmail(env, { to, replyTo: mail.contactEmail, subject, html, text })
+}
+
+/** Seintje bij een contactbericht, met het adres van de bezoeker als reply-to. */
+export async function sendMessageTrainerNotification(env: Env, message: MessageMail): Promise<boolean> {
+  const to = env.TRAINER_EMAIL?.trim() || site.email
+  if (!env.RESEND_API_KEY?.trim()) return false
+  const { subject, html, text } = buildMessageTrainerNotification(message)
+  return sendEmail(env, { to, replyTo: message.email, subject, html, text })
 }

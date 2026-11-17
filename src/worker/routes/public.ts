@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 
 import { clean, validateMessage, validateRequest } from '../../shared/validation'
 import { appOrigin } from '../auth'
-import { normalizeLocale, sendRequestConfirmation, sendTrainerNotification } from '../mail'
+import { normalizeLocale, sendMessageTrainerNotification, sendRequestConfirmation, sendTrainerNotification } from '../mail'
 import { firstOf, id, listAll, mapCoach, mapLocation, mapMessage, mapProgramme, mapRequest, now, reference } from '../db'
 import type { AppContext } from '../env'
 
@@ -304,6 +304,18 @@ publicRoutes.post('/messages', async (c) => {
     .run()
 
   const row = await firstOf<Record<string, unknown>>(db.prepare('SELECT * FROM messages WHERE id = ?').bind(rowId))
+
+  // Seintje aan de trainer via dezelfde mailkoppeling als bij een aanvraag.
+  // Mislukt de mail, dan blijft het bericht gewoon in het beheer staan.
+  await sendMessageTrainerNotification(c.env, {
+    reference: ref,
+    name: result.value.name,
+    email: result.value.email,
+    phone: result.value.phone || null,
+    subject: result.value.subject,
+    body: result.value.body,
+  })
+
   c.header('Cache-Control', 'no-store')
   return c.json({ message: row ? mapMessage(row) : { reference: ref } }, 201)
 })

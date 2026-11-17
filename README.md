@@ -147,7 +147,10 @@ formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
 In `/beheer/aanvragen` filter je op status, soort, zoekterm en datum, en werk je
 per aanvraag de status bij (nieuw → in behandeling → bevestigd/afgewezen/
 geannuleerd) met een interne notitie. Elke statuswijziging wordt in
-`request_events` vastgelegd. Contactberichten staan in `/beheer/berichten`.
+`request_events` vastgelegd. Contactberichten staan in `/beheer/berichten`; ook
+bij een bericht krijgt de trainer, als `RESEND_API_KEY` is gezet, een seintje met
+de inhoud en een knop naar het beheer (zelfde afzender en `TRAINER_EMAIL`, met
+het adres van de bezoeker als reply-to).
 
 ## Waar dingen staan
 
