@@ -123,8 +123,22 @@ npm run build:plesk   # build + kopie naar public_html/
 
 Zonder de `.htaccess` geeft een verversing op `/aanbod` een 404; zonder de juiste
 document root (bijvoorbeeld de repo-root in plaats van `public_html`) laadt de
-browser de broncode in plaats van de build en blijft de pagina wit. De API, de
-formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
+browser de broncode in plaats van de build en blijft de pagina wit.
+
+Op Plesk draait geen Worker, dus doet PHP het werk:
+
+- **Aanbod**: de site leest `/api/public/content`; die bestaat hier niet en dan
+  valt de app terug op `src/shared/catalog.ts`, dezelfde lijst als de seed. Zo
+  blijven het aanbod, de detailpagina's en het aanvraagformulier gevuld.
+- **Formulieren**: `public_html/api/public/requests.php` en `messages.php`
+  (hulpjes in `public_html/api/_lib.php`) controleren de inzending, bewaren hem
+  als regel in `public_html/api/data/` (niet vanaf internet bereikbaar) en
+  sturen een seintje naar `TRAINER_EMAIL` uit `_lib.php` via de mailserver van de
+  hosting, met het adres van de bezoeker als reply-to. De afzender is
+  `no-reply@` op het eigen domein, zodat de mail niet als spam wordt gezien.
+- **Niet aanwezig**: `/beheer` (login en database horen bij de Worker-versie) en
+  de bevestigingsmail aan de bezoeker. Het beheer zegt dat nu ook eerlijk, en de
+  bedankpagina belooft geen mail die niet komt.
 
 ## Hoe aanvragen lopen
 

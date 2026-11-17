@@ -6,8 +6,12 @@
   RewriteEngine On
   RewriteBase /
 
-  # /api/* hoort bij de Worker-API. Die draait op Plesk niet: laat het pad met
-  # rust zodat de server zelf 404 geeft.
+  # De twee formulieren worden in public_html/api door PHP afgehandeld.
+  RewriteRule ^api/public/requests/?$ /public_html/api/public/requests.php [L]
+  RewriteRule ^api/public/messages/?$ /public_html/api/public/messages.php [L]
+
+  # De rest van /api/ (beheer, login, content) hoort bij de Worker en bestaat
+  # hier niet: laat het pad met rust zodat de server zelf 404 geeft.
   RewriteRule ^api/ - [L]
 
   # Alleen aanvragen buiten public_html/ omleiden; anders lus je door.

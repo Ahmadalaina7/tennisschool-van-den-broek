@@ -56,6 +56,32 @@ function SetupNeeded({ message }: { message: string }) {
   )
 }
 
+/**
+ * Op een hosting zonder Worker (Plesk) bestaat /api niet. Zeg dat gewoon, in
+ * plaats van "Er ging iets mis": het beheer hoort bij de versie met database.
+ */
+function NoBackend() {
+  return (
+    <div className="grid min-h-dvh place-items-center bg-paper px-6 py-16">
+      <div className="w-full max-w-md">
+        <BallMark className="size-8" />
+        <h1 className="mt-5 font-display text-[26px] font-semibold tracking-[-0.035em]">Het beheer hoort bij de online versie</h1>
+        <p className="mt-3 text-[14px] leading-relaxed text-muted">
+          Deze hosting serveert alleen de website; er is hier geen database of login. Nieuwe aanvragen en berichten komen per
+          e-mail binnen bij de trainer, met alle gegevens erin.
+        </p>
+        <a
+          href="/"
+          className="mt-6 inline-flex h-11 items-center gap-2 rounded-field bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#1c2620]"
+        >
+          Terug naar de website
+          <ArrowRight className="size-4" aria-hidden />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export function AdminGate() {
   const me = useMe()
   const auth = useAuthStatus()
@@ -72,6 +98,7 @@ export function AdminGate() {
     )
   }
 
+  if (me.error instanceof ApiError && me.error.status === 404) return <NoBackend />
   if (me.error instanceof ApiError && me.error.status === 503) return <SetupNeeded message={me.error.message} />
   if (me.error instanceof ApiError && me.error.status === 401) return <SignInCard development={auth.data?.mode === 'development'} />
   if (me.error instanceof ApiError && me.error.status === 403) return <NoAccess message={me.error.message} />

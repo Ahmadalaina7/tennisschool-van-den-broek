@@ -407,7 +407,7 @@ export function Aanvraag() {
     setSending(true)
     setServerError(null)
     try {
-      const response = await submitRequest({ ...form, locale: lang })
+      const response = await submitRequest({ ...form, locale: lang, programmeTitle: selectedProgramme?.title ?? '' })
       setReceipt(response.request)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (error) {

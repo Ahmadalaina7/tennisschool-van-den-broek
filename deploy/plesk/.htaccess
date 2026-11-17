@@ -49,8 +49,13 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # /api/* hoort bij de Worker-API. Die draait niet op Plesk: laat het pad
-  # met rust zodat de server zelf 404 geeft in plaats van de homepage.
+  # De twee formulieren worden op deze hosting door PHP afgehandeld; er is hier
+  # geen Worker. De paden blijven gelijk aan die van de Worker-API.
+  RewriteRule ^api/public/requests/?$ api/public/requests.php [L]
+  RewriteRule ^api/public/messages/?$ api/public/messages.php [L]
+
+  # De rest van /api/ (beheer, login, content) hoort bij de Worker en bestaat
+  # hier niet: laat het pad met rust zodat de server zelf 404 geeft.
   RewriteRule ^api/ - [L]
 
   # De vaste pagina's staan als echt HTML-bestand klaar: /aanbod -> aanbod.html,

@@ -24,4 +24,8 @@ rmSync(`${target}/.assetsignore`, { force: true })
 // /aanbod een 404 en kan de server .js verkeerd aanbieden.
 cpSync(`${root}deploy/plesk/.htaccess`, `${target}/.htaccess`)
 
+// De twee formulieren hebben op Plesk geen Worker: die lopen via PHP. De
+// inzendingen zelf (api/data) ontstaan op de server en staan niet in de repo.
+cpSync(`${root}deploy/plesk/api`, `${target}/api`, { recursive: true })
+
 console.log('public_html/ bijgewerkt voor Plesk')

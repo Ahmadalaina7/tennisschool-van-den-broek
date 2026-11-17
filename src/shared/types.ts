@@ -149,6 +149,8 @@ export interface RequestInput {
   /** Taal van de bezoeker; bepaalt de taal van de bevestigingsmail. */
   locale?: 'nl' | 'en' | 'de'
   programmeId: string | null
+  /** Titel van de gekozen training; de statische variant heeft geen database om die op te zoeken. */
+  programmeTitle?: string
   participants: ParticipantInput[]
   /** Waar de klant wil trainen: vrije tekst, mag leeg blijven. */
   locationName: string

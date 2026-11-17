@@ -12,3 +12,6 @@ dist
 .freebuff
 .cloud-attachments
 screenshot-*.png
+
+# Inzendingen van de PHP-formulieren staan op de server, niet in git.
+public_html/api/data/

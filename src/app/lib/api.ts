@@ -23,6 +23,7 @@ import type {
   CoachInput,
   LocationInput,
 } from '../../shared/types'
+import { fallbackContent } from './fallback-content'
 
 export class ApiError extends Error {
   constructor(
@@ -71,8 +72,22 @@ export const useAuthStatus = () =>
 export const useMe = () =>
   useQuery({ queryKey: ['me'], queryFn: () => api<Me>('/me'), retry: false, staleTime: 30_000 })
 
+/**
+ * Aanbod uit de API. Op een statische host (Plesk) bestaat die API niet; dan
+ * valt de site terug op het aanbod dat in de build zit, zodat pagina's en het
+ * formulier nooit leeg blijven.
+ */
+async function loadPublicContent(): Promise<PublicContent> {
+  try {
+    return await api<PublicContent>('/public/content')
+  } catch (error) {
+    console.warn('Aanbod uit de build gebruikt; de API is niet bereikbaar.', error)
+    return fallbackContent
+  }
+}
+
 export const usePublicContent = () =>
-  useQuery({ queryKey: ['public-content'], queryFn: () => api<PublicContent>('/public/content'), staleTime: 30_000 })
+  useQuery({ queryKey: ['public-content'], queryFn: loadPublicContent, staleTime: 30_000 })
 
 export const useAdminOverview = () =>
   useQuery({ queryKey: ['admin-overview'], queryFn: () => api<AdminOverview>('/admin/overview') })
