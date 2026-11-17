@@ -490,6 +490,17 @@ const en: Record<string, string> = {
   'Vul een leeftijd tussen 3 en 100 jaar in.': 'Enter an age between 3 and 100.',
   'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.': 'Enter a valid email address, for example name@example.com.',
   'Geef aan met hoeveel personen je komt tennissen.': 'Indicate how many people are coming to play.',
+
+  // Nagelopen teksten die nog op Nederlands terugvielen
+  Trainingen: 'Training sessions',
+  'Terug naar de homepage': 'Back to the homepage',
+  'Wat kost een training en hoe betaal ik?': 'What does a training cost and how do I pay?',
+  'Dat verschilt per trainingsvorm en per groep. Het definitieve tarief bevestigt de trainer bij je aanvraag. Betalen gaat in overleg met de trainer; op deze site zit geen online betaalproces.':
+    'That differs per format and per group. The coach confirms the final rate with your request. Payment is agreed with the coach; there is no online payment process on this site.',
+  'Antwoorden over tennistrainingen, inschrijven, niveaus, gegevens en de afhandeling van aanvragen.':
+    'Answers about tennis training, enrolling, levels, details and how requests are handled.',
+  'Tennisschool {name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Tennis school {name}: private training on the court you choose, also during your holiday in the Netherlands. Also in a group, as a duo or clinic, and for schools and companies.',
 }
 
 export default en
