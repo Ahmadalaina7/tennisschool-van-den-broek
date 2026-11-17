@@ -62,8 +62,8 @@ const en: Record<string, string> = {
   'Aandacht voor de basis': 'Attention to the basics',
   'Grepen, voetenwerk, balans en controle.': 'Grips, footwork, balance and control.',
   'Alle trainingen': 'All training sessions',
-  'Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en de baan stemt de trainer met je af.':
-    'Private training comes first. Next to that: youth groups, adult groups, duo, clinic, schools and companies. The coach agrees rates and the court with you.',
+  'Privétraining staat bovenaan. Daarnaast tenniskids, jeugdtraining, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en de baan stemt de trainer met je af.':
+    'Private training comes first. Next to that: tennis kids, youth training, adult groups, duo, clinic, schools and companies. The coach agrees rates and the court with you.',
   'Het aanbod wordt hier binnenkort geplaatst. Neem intussen contact op om de mogelijkheden te bespreken.':
     'The offer will be published here shortly. In the meantime, get in touch to discuss the options.',
   'Voor bedrijven': 'For companies',
@@ -170,8 +170,8 @@ const en: Record<string, string> = {
   'Privétraining bij tennisschool {name}, op de baan die jij kiest. Ook groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.':
     'Private training at tennis school {name}, on the court you choose. Also group training, duo, clinics, and training for schools and companies.',
   'Privétraining, en de andere trainingen': 'Private training, and the other training sessions',
-  'Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.':
-    'Private training comes first. Next to that youth groups, adult groups, duo, clinic, schools and companies. The coach confirms rates and grouping after your request. The coach books the court.',
+  'Privétraining staat bovenaan. Daarnaast tenniskids, jeugdtraining, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.':
+    'Private training comes first. Next to that tennis kids, youth training, adult groups, duo, clinic, schools and companies. The coach confirms rates and grouping after your request. The coach books the court.',
   'Trainingen voor jeugd en volwassenen': 'Training for young people and adults',
   'Van de eerste kennismaking tot gericht werken aan je spel. Bij elke training zie je wat erbij hoort; tarieven, lestijden en de indeling bevestigt de trainer na je aanvraag. De school boekt de baan.':
     'From a first introduction to focused work on your game. Each training shows what is included; rates, times and grouping are confirmed by the coach after your request. The school books the court.',

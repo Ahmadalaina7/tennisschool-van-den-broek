@@ -110,7 +110,7 @@ export function Aanbod() {
               {t('Privétraining, en de andere trainingen')}
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              {t('Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.')}
+              {t('Privétraining staat bovenaan. Daarnaast tenniskids, jeugdtraining, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.')}
             </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep shadow-soft">

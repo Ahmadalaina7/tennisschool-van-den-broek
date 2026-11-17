@@ -12,7 +12,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-16-uitje'
+const SEED_VERSION = 'live-2026-11-17-tenniskids-2'
 
 type Starter = {
   slug: string
@@ -31,19 +31,34 @@ type Starter = {
 
 const PROGRAMMES: Starter[] = [
   {
+    slug: 'tenniskids',
+    title: 'Tenniskids',
+    audience: 'jeugd',
+    level: 'beginner',
+    format: 'groep',
+    summary: 'Kinderen van 6 tot 12 jaar leren spelenderwijs tennissen, in kleine groepen.',
+    description:
+      'Kinderen leren spelenderwijs tennis: balgevoel, coördinatie en de eerste slagen, met plezier op de baan als uitgangspunt. De indeling volgt leeftijd en niveau: rood (6 t/m 9 jaar), oranje (8 t/m 11 jaar) en groen (10 t/m 12 jaar). Een eigen racket is in het begin niet nodig.',
+    schedule: null,
+    durationMin: null,
+    priceCents: null,
+    priceNote: '',
+    sortOrder: 10,
+  },
+  {
     slug: 'jeugdgroepen',
-    title: 'Jeugdgroepen',
+    title: 'Jeugdtraining',
     audience: 'jeugd',
     level: 'alle',
     format: 'groep',
-    summary: 'Groep van 2 tot 4, vaste trainer, elke week een stap verder.',
+    summary: 'Groep van 2 tot 4 voor jeugdspelers die verder willen groeien.',
     description:
       'Kinderen leren de basis van tennis in een vaste groep van 2 tot 4, ingedeeld naar leeftijd en speelniveau. Elke training begint bij wat je al kunt: grip, voetenwerk, balans en controle, en daarna puntjes spelen. Een eigen racket is in het begin niet nodig.',
     schedule: null,
     durationMin: null,
     priceCents: null,
     priceNote: '',
-    sortOrder: 10,
+    sortOrder: 20,
   },
   {
     slug: 'volwassenengroepen',
@@ -58,7 +73,7 @@ const PROGRAMMES: Starter[] = [
     durationMin: null,
     priceCents: null,
     priceNote: '',
-    sortOrder: 20,
+    sortOrder: 30,
   },
   {
     slug: 'priveles',

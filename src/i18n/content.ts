@@ -8,9 +8,15 @@ import type { Lang } from './core'
 type ProgrammeText = { title: string; summary: string; description: string }
 
 const EN: Record<string, ProgrammeText> = {
+  tenniskids: {
+    title: 'Tennis kids',
+    summary: 'Children aged 6 to 12 learn tennis through play, in small groups.',
+    description:
+      'Children learn tennis through play: ball feel, coordination and the first strokes, with fun on the court as the starting point. Grouping follows age and level: red (6 to 9 years), orange (8 to 11 years) and green (10 to 12 years). Your own racket is not needed at first.',
+  },
   jeugdgroepen: {
-    title: 'Youth groups',
-    summary: 'Group of 2 to 4, one coach, one step further every week.',
+    title: 'Youth training',
+    summary: 'Group of 2 to 4 for young players who want to grow further.',
     description:
       'Children learn the basics of tennis in a fixed group of 2 to 4, grouped by age and playing level. Every training starts with what you can already do: grip, footwork, balance and control, and then playing points. Your own racket is not needed at first.',
   },
@@ -53,9 +59,15 @@ const EN: Record<string, ProgrammeText> = {
 }
 
 const DE: Record<string, ProgrammeText> = {
+  tenniskids: {
+    title: 'Tennis-Kids',
+    summary: 'Kinder von 6 bis 12 Jahren lernen Tennis spielerisch, in kleinen Gruppen.',
+    description:
+      'Kinder lernen Tennis spielerisch: Ballgefühl, Koordination und die ersten Schläge, mit Spaß auf dem Platz als Ausgangspunkt. Die Einteilung folgt Alter und Niveau: Rot (6 bis 9 Jahre), Orange (8 bis 11 Jahre) und Grün (10 bis 12 Jahre). Ein eigener Schläger ist am Anfang nicht nötig.',
+  },
   jeugdgroepen: {
-    title: 'Jugendgruppen',
-    summary: 'Gruppe von 2 bis 4, fester Trainer, jede Woche ein Schritt weiter.',
+    title: 'Jugendtraining',
+    summary: 'Gruppe von 2 bis 4 für Jugendspieler, die weiter wachsen wollen.',
     description:
       'Kinder lernen die Grundlagen des Tennis in einer festen Gruppe von 2 bis 4, eingeteilt nach Alter und Spielniveau. Jede Training beginnt bei dem, was du schon kannst: Griff, Beinarbeit, Balance und Kontrolle, danach Punkte spielen. Ein eigener Schläger ist am Anfang nicht nötig.',
   },

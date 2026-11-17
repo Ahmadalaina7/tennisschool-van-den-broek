@@ -307,7 +307,7 @@ export function Home() {
               {t('Alle trainingen')}
             </h2>
             <p className="mt-2 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted">
-              {t('Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en de baan stemt de trainer met je af.')}
+              {t('Privétraining staat bovenaan. Daarnaast tenniskids, jeugdtraining, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en de baan stemt de trainer met je af.')}
             </p>
           </div>
           <Link
