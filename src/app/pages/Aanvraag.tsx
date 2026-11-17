@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { Link } from '../../i18n/router'
+import { localizeProgramme } from '../../i18n/content'
 import { useHref, useLang, useT } from '../../i18n/core'
 import {
   AlertCircle,
@@ -317,7 +318,10 @@ export function Aanvraag() {
   const href = useHref()
   const [params] = useSearchParams()
   const content = usePublicContent()
-  const programmes = content.data?.programmes ?? []
+  const programmes = useMemo(
+    () => (content.data?.programmes ?? []).map((programme) => localizeProgramme(programme, lang)),
+    [content.data, lang],
+  )
   const [form, setForm] = useState<RequestInput & { website: string }>(EMPTY_FORM)
   const [step, setStep] = useState(0)
   const [errors, setErrors] = useState<Errors>({})
