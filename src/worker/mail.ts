@@ -245,9 +245,68 @@ export function buildRequestConfirmation(mail: RequestMail): { subject: string; 
 }
 
 /**
- * Intern seintje aan de trainer: alles wat nodig is om de aanvraag te
- * beoordelen, met een knop naar het beheer. Antwoorden gaat rechtstreeks naar
- * de bezoeker via de reply-to.
+ * Opbouw van de interne mails: één kaart met een rij per gegeven en een knop
+ * naar het beheer, zodat het seintje bij een aanvraag en bij een contactbericht
+ * hetzelfde blijft voelen.
+ */
+type AdminMail = {
+  subject: string
+  kicker: string
+  title: string
+  reference: string
+  rows: { label: string; value: string }[]
+  actionLabel: string
+  actionText: string
+  actionUrl: string
+  replyTo: string
+}
+
+function buildAdminMail(mail: AdminMail): { subject: string; html: string; text: string } {
+  const text = [
+    mail.subject,
+    '',
+    ...mail.rows.map((row) => `${row.label}: ${row.value}`),
+    '',
+    `${mail.actionText}: ${mail.actionUrl}`,
+    `Antwoorden op deze mail gaat naar ${mail.replyTo}.`,
+  ].join('\n')
+
+  const html = `<!doctype html>
+<html lang="nl">
+  <body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
+    <div style="max-width:560px;margin:0 auto;padding:26px 18px 34px;">
+      <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL · BEHEER</p>
+      <div style="border-radius:24px;background:#ffffff;padding:24px;border:1px solid #dfe4d8;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#b2441f;">${escapeHtml(mail.kicker)}</p>
+        <h1 style="margin:0 0 18px;font-size:21px;line-height:1.3;color:#123f2d;">${escapeHtml(mail.title)} <span style="color:#5b6b5f;font-weight:400;">· ${escapeHtml(mail.reference)}</span></h1>
+        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
+          ${mail.rows
+            .map(
+              (row) => `<tr>
+            <td style="padding:8px 12px 8px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">${escapeHtml(row.label)}</td>
+            <td style="padding:8px 0;color:#123f2d;font-weight:600;">${escapeMultiline(row.value)}</td>
+          </tr>`,
+            )
+            .join('\n          ')}
+        </table>
+        <p style="margin:20px 0 0;font-size:14px;line-height:1.6;">
+          <a href="${mail.actionUrl}" style="display:inline-block;border-radius:999px;background:#123f2d;color:#ffffff;padding:11px 18px;text-decoration:none;font-weight:600;">${escapeHtml(mail.actionLabel)}</a>
+        </p>
+        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">
+          Antwoorden op deze mail gaat rechtstreeks naar ${escapeHtml(mail.replyTo)}.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>`
+
+  return { subject: mail.subject, html, text }
+}
+
+/**
+ * Intern seintje aan de trainer bij een aanvraag: alles wat nodig is om de
+ * aanvraag te beoordelen, met een knop naar het beheer. Antwoorden gaat
+ * rechtstreeks naar de bezoeker via de reply-to.
  */
 export function buildTrainerNotification(mail: RequestMail): { subject: string; html: string; text: string } {
   const kind = TRAINER_COPY.kinds[mail.type]
@@ -265,65 +324,33 @@ export function buildTrainerNotification(mail: RequestMail): { subject: string; 
     })
     .join('\n')
 
-  const rows: { label: string; value: string }[] = [
-    { label: 'Aanvraagnummer', value: mail.reference },
-    { label: 'Soort', value: kind },
-    { label: 'Training', value: mail.programmeTitle },
-    { label: 'Deelnemers', value: people },
-    { label: 'Baan', value: court },
-    { label: 'Voorkeursdag', value: day ?? 'Nog niet bekend' },
-    { label: 'Voorkeursmoment', value: slot },
-    { label: 'Contactpersoon', value: mail.contactName },
-    { label: 'E-mail', value: mail.contactEmail },
-    { label: 'Telefoon', value: mail.contactPhone || 'Niet opgegeven' },
-    { label: 'Ouder of verzorger', value: mail.isGuardian ? 'Ja' : 'Nee' },
-    { label: 'Toelichting', value: mail.message || 'Geen' },
-  ]
-
-  const subject = mail.type === 'inschrijving'
-    ? `Nieuwe inschrijving ${mail.reference} · ${mail.programmeTitle}`
-    : `Nieuwe aanvraag ${mail.reference} · ${mail.programmeTitle}`
-
-  const adminUrl = `${site.url}/beheer/aanvragen`
-  const text = [
-    `${subject}`,
-    '',
-    ...rows.map((row) => `${row.label}: ${row.value}`),
-    '',
-    `Behandel de aanvraag in het beheer: ${adminUrl}`,
-    `Antwoorden op deze mail gaat naar ${mail.contactEmail}.`,
-  ].join('\n')
-
-  const html = `<!doctype html>
-<html lang="nl">
-  <body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
-    <div style="max-width:560px;margin:0 auto;padding:26px 18px 34px;">
-      <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL · BEHEER</p>
-      <div style="border-radius:24px;background:#ffffff;padding:24px;border:1px solid #dfe4d8;">
-        <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#b2441f;">Nieuwe aanvraag</p>
-        <h1 style="margin:0 0 18px;font-size:21px;line-height:1.3;color:#123f2d;">${escapeHtml(mail.programmeTitle)} <span style="color:#5b6b5f;font-weight:400;">· ${escapeHtml(mail.reference)}</span></h1>
-        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
-          ${rows
-            .map(
-              (row) => `<tr>
-            <td style="padding:8px 12px 8px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">${escapeHtml(row.label)}</td>
-            <td style="padding:8px 0;color:#123f2d;font-weight:600;">${escapeMultiline(row.value)}</td>
-          </tr>`,
-            )
-            .join('\n          ')}
-        </table>
-        <p style="margin:20px 0 0;font-size:14px;line-height:1.6;">
-          <a href="${adminUrl}" style="display:inline-block;border-radius:999px;background:#123f2d;color:#ffffff;padding:11px 18px;text-decoration:none;font-weight:600;">Open de aanvraag in het beheer</a>
-        </p>
-        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">
-          Antwoorden op deze mail gaat rechtstreeks naar ${escapeHtml(mail.contactEmail)}.
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`
-
-  return { subject, html, text }
+  return buildAdminMail({
+    subject:
+      mail.type === 'inschrijving'
+        ? `Nieuwe inschrijving ${mail.reference} · ${mail.programmeTitle}`
+        : `Nieuwe aanvraag ${mail.reference} · ${mail.programmeTitle}`,
+    kicker: 'Nieuwe aanvraag',
+    title: mail.programmeTitle,
+    reference: mail.reference,
+    rows: [
+      { label: 'Aanvraagnummer', value: mail.reference },
+      { label: 'Soort', value: kind },
+      { label: 'Training', value: mail.programmeTitle },
+      { label: 'Deelnemers', value: people },
+      { label: 'Baan', value: court },
+      { label: 'Voorkeursdag', value: day ?? 'Nog niet bekend' },
+      { label: 'Voorkeursmoment', value: slot },
+      { label: 'Contactpersoon', value: mail.contactName },
+      { label: 'E-mail', value: mail.contactEmail },
+      { label: 'Telefoon', value: mail.contactPhone || 'Niet opgegeven' },
+      { label: 'Ouder of verzorger', value: mail.isGuardian ? 'Ja' : 'Nee' },
+      { label: 'Toelichting', value: mail.message || 'Geen' },
+    ],
+    actionLabel: 'Open de aanvraag in het beheer',
+    actionText: 'Behandel de aanvraag in het beheer',
+    actionUrl: `${site.url}/beheer/aanvragen`,
+    replyTo: mail.contactEmail,
+  })
 }
 
 export type MessageMail = {
@@ -336,60 +363,28 @@ export type MessageMail = {
 }
 
 /**
- * Seintje bij een contactbericht: dezelfde opzet als bij een aanvraag, zodat de
- * trainer ook zonder inloggen ziet dat er een vraag klaarstaat.
+ * Seintje bij een contactbericht: dezelfde opbouw als bij een aanvraag, zodat
+ * de trainer ook zonder inloggen ziet dat er een vraag klaarstaat.
  */
 export function buildMessageTrainerNotification(message: MessageMail): { subject: string; html: string; text: string } {
-  const rows: { label: string; value: string }[] = [
-    { label: 'Referentie', value: message.reference },
-    { label: 'Onderwerp', value: message.subject },
-    { label: 'Naam', value: message.name },
-    { label: 'E-mail', value: message.email },
-    { label: 'Telefoon', value: message.phone || 'Niet opgegeven' },
-    { label: 'Bericht', value: message.body },
-  ]
-
-  const subject = `Nieuw contactbericht ${message.reference} · ${message.subject}`
-  const adminUrl = `${site.url}/beheer/berichten`
-  const text = [
-    `${subject}`,
-    '',
-    ...rows.map((row) => `${row.label}: ${row.value}`),
-    '',
-    `Beantwoord het bericht in het beheer: ${adminUrl}`,
-    `Antwoorden op deze mail gaat naar ${message.email}.`,
-  ].join('\n')
-
-  const html = `<!doctype html>
-<html lang="nl">
-  <body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
-    <div style="max-width:560px;margin:0 auto;padding:26px 18px 34px;">
-      <p style="margin:0 0 16px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL · BEHEER</p>
-      <div style="border-radius:24px;background:#ffffff;padding:24px;border:1px solid #dfe4d8;">
-        <p style="margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#b2441f;">Nieuw contactbericht</p>
-        <h1 style="margin:0 0 18px;font-size:21px;line-height:1.3;color:#123f2d;">${escapeHtml(message.subject)} <span style="color:#5b6b5f;font-weight:400;">· ${escapeHtml(message.reference)}</span></h1>
-        <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
-          ${rows
-            .map(
-              (row) => `<tr>
-            <td style="padding:8px 12px 8px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">${escapeHtml(row.label)}</td>
-            <td style="padding:8px 0;color:#123f2d;font-weight:600;">${escapeMultiline(row.value)}</td>
-          </tr>`,
-            )
-            .join('\n          ')}
-        </table>
-        <p style="margin:20px 0 0;font-size:14px;line-height:1.6;">
-          <a href="${adminUrl}" style="display:inline-block;border-radius:999px;background:#123f2d;color:#ffffff;padding:11px 18px;text-decoration:none;font-weight:600;">Open het bericht in het beheer</a>
-        </p>
-        <p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">
-          Antwoorden op deze mail gaat rechtstreeks naar ${escapeHtml(message.email)}.
-        </p>
-      </div>
-    </div>
-  </body>
-</html>`
-
-  return { subject, html, text }
+  return buildAdminMail({
+    subject: `Nieuw contactbericht ${message.reference} · ${message.subject}`,
+    kicker: 'Nieuw contactbericht',
+    title: message.subject,
+    reference: message.reference,
+    rows: [
+      { label: 'Referentie', value: message.reference },
+      { label: 'Onderwerp', value: message.subject },
+      { label: 'Naam', value: message.name },
+      { label: 'E-mail', value: message.email },
+      { label: 'Telefoon', value: message.phone || 'Niet opgegeven' },
+      { label: 'Bericht', value: message.body },
+    ],
+    actionLabel: 'Open het bericht in het beheer',
+    actionText: 'Beantwoord het bericht in het beheer',
+    actionUrl: `${site.url}/beheer/berichten`,
+    replyTo: message.email,
+  })
 }
 
 /** Eén plek voor de afzender, zodat beide mails hetzelfde domein gebruiken. */
