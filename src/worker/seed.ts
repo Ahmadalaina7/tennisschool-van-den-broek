@@ -12,7 +12,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-17-tenniskids-2'
+const SEED_VERSION = 'live-2026-11-17-tenniskids-3'
 
 type Starter = {
   slug: string
@@ -36,9 +36,9 @@ const PROGRAMMES: Starter[] = [
     audience: 'jeugd',
     level: 'beginner',
     format: 'groep',
-    summary: 'Kinderen van 6 tot 12 jaar leren spelenderwijs tennissen, in kleine groepen.',
+    summary: 'Kinderen van ongeveer 6 tot 12 jaar leren spelenderwijs tennissen, in kleine groepen.',
     description:
-      'Kinderen leren spelenderwijs tennis: balgevoel, coördinatie en de eerste slagen, met plezier op de baan als uitgangspunt. De indeling volgt leeftijd en niveau: rood (6 t/m 9 jaar), oranje (8 t/m 11 jaar) en groen (10 t/m 12 jaar). Een eigen racket is in het begin niet nodig.',
+      'Kinderen leren spelenderwijs tennis: balgevoel, coördinatie en de eerste slagen, met plezier op de baan als uitgangspunt. De indeling gebeurt op leeftijd en niveau. Een eigen racket is in het begin niet nodig.',
     schedule: null,
     durationMin: null,
     priceCents: null,

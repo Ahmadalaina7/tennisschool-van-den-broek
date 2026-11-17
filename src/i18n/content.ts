@@ -10,9 +10,9 @@ type ProgrammeText = { title: string; summary: string; description: string }
 const EN: Record<string, ProgrammeText> = {
   tenniskids: {
     title: 'Tennis kids',
-    summary: 'Children aged 6 to 12 learn tennis through play, in small groups.',
+    summary: 'Children of around 6 to 12 years learn tennis through play, in small groups.',
     description:
-      'Children learn tennis through play: ball feel, coordination and the first strokes, with fun on the court as the starting point. Grouping follows age and level: red (6 to 9 years), orange (8 to 11 years) and green (10 to 12 years). Your own racket is not needed at first.',
+      'Children learn tennis through play: ball feel, coordination and the first strokes, with fun on the court as the starting point. Grouping is by age and level. Your own racket is not needed at first.',
   },
   jeugdgroepen: {
     title: 'Youth training',
@@ -61,9 +61,9 @@ const EN: Record<string, ProgrammeText> = {
 const DE: Record<string, ProgrammeText> = {
   tenniskids: {
     title: 'Tennis-Kids',
-    summary: 'Kinder von 6 bis 12 Jahren lernen Tennis spielerisch, in kleinen Gruppen.',
+    summary: 'Kinder von etwa 6 bis 12 Jahren lernen Tennis spielerisch, in kleinen Gruppen.',
     description:
-      'Kinder lernen Tennis spielerisch: Ballgefühl, Koordination und die ersten Schläge, mit Spaß auf dem Platz als Ausgangspunkt. Die Einteilung folgt Alter und Niveau: Rot (6 bis 9 Jahre), Orange (8 bis 11 Jahre) und Grün (10 bis 12 Jahre). Ein eigener Schläger ist am Anfang nicht nötig.',
+      'Kinder lernen Tennis spielerisch: Ballgefühl, Koordination und die ersten Schläge, mit Spaß auf dem Platz als Ausgangspunkt. Die Einteilung erfolgt nach Alter und Niveau. Ein eigener Schläger ist am Anfang nicht nötig.',
   },
   jeugdgroepen: {
     title: 'Jugendtraining',
