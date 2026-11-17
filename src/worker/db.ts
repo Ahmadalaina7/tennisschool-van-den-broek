@@ -119,6 +119,7 @@ const COLUMNS = [
   'ALTER TABLE requests ADD COLUMN participants TEXT',
   'ALTER TABLE requests ADD COLUMN location_id TEXT',
   'ALTER TABLE requests ADD COLUMN location_name TEXT',
+  'ALTER TABLE requests ADD COLUMN court_type TEXT',
 ]
 
 export function ensureSchema(db: D1Database): Promise<void> {
@@ -300,6 +301,7 @@ export function mapRequest(row: Row) {
     participants: mapParticipants(row),
     locationId: text(row.location_id),
     locationName: text(row.location_name),
+    courtType: text(row.court_type) as 'binnen' | 'buiten' | 'geen_voorkeur' | null,
     preferredDate: text(row.preferred_date),
     preferredSlot: text(row.preferred_slot),
     message: text(row.message),

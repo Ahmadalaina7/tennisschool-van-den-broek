@@ -1,4 +1,5 @@
-import { Link } from 'react-router'
+import { useT } from '../../i18n/core'
+import { Link } from '../../i18n/router'
 import { ArrowUpRight } from 'lucide-react'
 
 import { nav, site, telHref, whatsappHref } from '../../site'
@@ -6,44 +7,45 @@ import { Brand } from './Brand'
 import { PlaceholderNotice, WhatsAppIcon } from './ui'
 
 export function SiteFooter() {
+  const t = useT()
   return (
     <footer className="on-dark mt-16 border-t-4 border-orange bg-court-deep text-[#dad7e7]">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
         <div className="max-w-sm">
           <Brand tone="light" />
-          <p className="mt-5 text-[14px] leading-[1.7]">            {site.slogan}</p>
+          <p className="mt-5 text-[14px] leading-[1.7]">            {t(site.slogan)}</p>
           <p className="mt-3 text-[13px] leading-[1.7] text-paper/60">
-            {site.role}. {site.promise}
+            {t(site.role)}. {t(site.promise)}
           </p>
           <Link
             to="/aanvragen?type=proefles"
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/50 px-4 py-2 text-[13px] font-medium text-paper transition-colors duration-150 hover:border-gold hover:text-ball"
           >
-            Plan je training
+            {t('Plan je training')}
             <ArrowUpRight className="size-3.5" aria-hidden />
           </Link>
         </div>
 
         <div>
-          <h2 className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-gold-bright">Pagina’s</h2>
+          <h2 className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-gold-bright">{t('Pagina’s')}</h2>
           <ul className="mt-4 space-y-2.5 text-[14px]">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link to={item.href} className="transition-colors duration-150 hover:text-paper">
-                  {item.label}
+                  {t(item.label)}
                 </Link>
               </li>
             ))}
             <li>
               <Link to="/aanvragen" className="transition-colors duration-150 hover:text-paper">
-                Plan je training
+                {t('Plan je training')}
               </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h2 className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-gold-bright">Contact</h2>
+          <h2 className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-gold-bright">{t('Contact')}</h2>
           <ul className="mt-4 space-y-2.5 text-[14px]">
             <li>
               <PlaceholderNotice value={site.email} className="text-paper" />
@@ -69,7 +71,7 @@ export function SiteFooter() {
               <br />
               {site.postalCity}
             </li>
-            <li className="pt-2 text-paper/60">{site.region}</li>
+            <li className="pt-2 text-paper/60">{t(site.region)}</li>
           </ul>
         </div>
       </div>
@@ -81,10 +83,10 @@ export function SiteFooter() {
           </p>
           <nav aria-label="Juridisch" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/privacy" className="transition-colors duration-150 hover:text-paper">
-              Privacyverklaring
+              {t('Privacyverklaring')}
             </Link>
             <Link to="/faq" className="transition-colors duration-150 hover:text-paper">
-              Veelgestelde vragen
+              {t('Veelgestelde vragen')}
             </Link>
           </nav>
         </div>

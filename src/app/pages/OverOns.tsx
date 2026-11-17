@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../../i18n/router'
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 
 import { site } from '../../site'

@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router'
 
+import { LangProvider, langPrefix, type Lang } from '../i18n/core'
 import { SiteLayout } from './components/SiteLayout'
 import { Aanbod } from './pages/Aanbod'
 import { Aanvraag } from './pages/Aanvraag'
@@ -27,27 +29,55 @@ const client = new QueryClient({
   },
 })
 
+/** Alle publieke pagina's, gedeeld door de drie taalgroepen. */
+const PAGES: { path: string; element: ReactNode }[] = [
+  { path: '/', element: <Home /> },
+  { path: '/aanbod', element: <Aanbod /> },
+  { path: '/aanbod/:slug', element: <ProgrammeDetail /> },
+  { path: '/aanvragen', element: <Aanvraag /> },
+  { path: '/over-ons', element: <OverOns /> },
+  { path: '/locaties', element: <Locaties /> },
+  { path: '/faq', element: <Faq /> },
+  { path: '/privacy', element: <Privacy /> },
+  { path: '/contact', element: <Contact /> },
+]
+
+function LangShell({ lang }: { lang: Lang }) {
+  return (
+    <LangProvider lang={lang}>
+      <SiteLayout />
+    </LangProvider>
+  )
+}
+
+/**
+ * Eén taalgroep: Nederlands op "/", Engels op "/en" en Duits op "/de". De paden
+ * van de pagina's zijn relatief, zodat dezelfde lijst drie keer werkt.
+ */
+function siteGroup(lang: Lang) {
+  const prefix = langPrefix(lang)
+  return (
+    <Route key={lang} path={prefix || '/'} element={<LangShell lang={lang} />}>
+      {PAGES.map((page) =>
+        page.path === '/' ? (
+          <Route key={page.path} index element={page.element} />
+        ) : (
+          <Route key={page.path} path={page.path.slice(1)} element={page.element} />
+        ),
+      )}
+      <Route path="*" element={<NotFound />} />
+    </Route>
+  )
+}
+
 export function App() {
   return (
     <QueryClientProvider client={client}>
       <BrowserRouter>
         <Routes>
-          <Route element={<SiteLayout />}>
-            <Route index element={<Home />} />
-            <Route path="aanbod" element={<Aanbod />} />
-            <Route path="aanbod/:slug" element={<ProgrammeDetail />} />
-            <Route path="aanvragen" element={<Aanvraag />} />
-            <Route path="over-ons" element={<OverOns />} />
-            <Route path="locaties" element={<Locaties />} />
-            <Route path="faq" element={<Faq />} />
-            <Route path="privacy" element={<Privacy />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
+          <Route path="/visitekaartje" element={<Visitekaartje />} />
 
-          <Route path="visitekaartje" element={<Visitekaartje />} />
-
-          <Route path="beheer" element={<AdminGate />}>
+          <Route path="/beheer" element={<AdminGate />}>
             <Route index element={<AdminOverview />} />
             <Route path="aanvragen" element={<AdminRequests />} />
             <Route path="aanvragen/:id" element={<AdminRequestDetail />} />
@@ -55,6 +85,8 @@ export function App() {
             <Route path="trainingen" element={<AdminProgrammes />} />
             <Route path="trainers" element={<AdminCoaches />} />
           </Route>
+
+          {(['nl', 'en', 'de'] as Lang[]).map((lang) => siteGroup(lang))}
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>

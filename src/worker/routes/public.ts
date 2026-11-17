@@ -92,6 +92,7 @@ publicRoutes.post('/requests', async (c) => {
     programmeId: string
     participants: unknown
     locationName: string
+    courtType: string
     preferredDate: string
     preferredSlot: string
     message: string
@@ -122,6 +123,7 @@ publicRoutes.post('/requests', async (c) => {
       programmeId: programme ? clean(body.programmeId) : '',
       participants: normalizeParticipants(body.participants),
       locationName: String(body.locationName ?? ''),
+      courtType: String(body.courtType ?? ''),
       preferredDate: String(body.preferredDate ?? ''),
       preferredSlot: String(body.preferredSlot ?? ''),
       message: String(body.message ?? ''),
@@ -171,9 +173,9 @@ publicRoutes.post('/requests', async (c) => {
         .prepare(
           `INSERT INTO requests
             (id, reference, type, programme_id, programme_title, student_name, student_age, experience,
-             participants, location_id, location_name, preferred_date, preferred_slot, message, contact_name, contact_email, contact_phone,
+             participants, location_id, location_name, court_type, preferred_date, preferred_slot, message, contact_name, contact_email, contact_phone,
              is_guardian, status, admin_note, privacy_accepted_at, created_at, updated_at, decided_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nieuw', NULL, ?, ?, ?, NULL)`,
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nieuw', NULL, ?, ?, ?, NULL)`,
         )
         .bind(
           rowId,
@@ -187,6 +189,7 @@ publicRoutes.post('/requests', async (c) => {
           JSON.stringify(value.participants),
           null,
           value.locationName || null,
+          value.courtType,
           value.preferredDate,
           value.preferredSlot,
           value.message,
@@ -224,6 +227,7 @@ publicRoutes.post('/requests', async (c) => {
         studentName: request.studentName,
         participants: request.participants,
         locationName: request.locationName,
+        courtType: request.courtType,
         preferredDate: request.preferredDate,
         preferredSlot: request.preferredSlot,
         contactEmail: request.contactEmail,

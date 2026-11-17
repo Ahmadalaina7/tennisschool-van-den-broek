@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { ArrowRight, SlidersHorizontal } from 'lucide-react'
 
+import { useT } from '../../i18n/core'
+import { Link } from '../../i18n/router'
 import type { Audience, Format } from '../../shared/types'
 import { site } from '../../site'
 import { usePublicContent } from '../lib/api'
@@ -47,10 +48,11 @@ function FilterRow<T extends string>({
   value: T
   onChange: (value: T) => void
 }) {
+  const t = useT()
   return (
     <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
-      <span className="text-[11.5px] uppercase tracking-[0.1em] text-faint sm:mr-1 sm:w-24 sm:shrink-0">{label}</span>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label={label}>
+      <span className="text-[11.5px] uppercase tracking-[0.1em] text-faint sm:mr-1 sm:w-24 sm:shrink-0">{t(label)}</span>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t(label)}>
         {options.map((option) => (
           <button
             key={option.value}
@@ -64,7 +66,7 @@ function FilterRow<T extends string>({
                 : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink',
             )}
           >
-            {option.label}
+            {t(option.label)}
           </button>
         ))}
       </div>
@@ -73,6 +75,7 @@ function FilterRow<T extends string>({
 }
 
 export function Aanbod() {
+  const t = useT()
   const content = usePublicContent()
   const [audience, setAudience] = useState<AudienceFilter>('alle')
   const [level, setLevel] = useState<LevelFilter>('alle')
@@ -96,25 +99,24 @@ export function Aanbod() {
   return (
     <>
       <PageMeta
-        title="Privétraining en ander aanbod"
-        description={`Privétraining bij tennisschool ${site.name}, op de baan die jij kiest. Ook groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.`}
+        title={t('Privétraining en ander aanbod')}
+        description={t('Privétraining bij tennisschool {name}, op de baan die jij kiest. Ook groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.', { name: site.name })}
       />
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
           <div className="max-w-[62ch]">
             <h1 className="font-display text-[clamp(2.1rem,4.6vw,3.3rem)] font-semibold leading-[1] tracking-[-0.042em]">
-              Privétraining, en de andere trainingen
+              {t('Privétraining, en de andere trainingen')}
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven.
-              Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.
+              {t('Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.')}
             </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep shadow-soft">
             <img
               src="/images/jeugdles.jpg"
-              alt="Jeugdspelers oefenen samen op de tennisbaan"
+              alt={t('Jeugdspelers oefenen samen op de tennisbaan')}
               width={1200}
               height={797}
               className="h-[200px] w-full object-cover sm:h-[240px]"
@@ -129,7 +131,7 @@ export function Aanbod() {
         <div className="rounded-[15px] border border-line bg-surface/70 p-4 shadow-soft sm:p-5">
           <div className="flex items-center gap-2 pb-3 text-[12px] text-muted">
             <SlidersHorizontal className="size-3.5" aria-hidden />
-            Filter het aanbod
+            {t('Filter het aanbod')}
           </div>
           <div className="grid gap-3">
             <FilterRow label="Doelgroep" options={AUDIENCE_OPTIONS} value={audience} onChange={setAudience} />
@@ -138,7 +140,7 @@ export function Aanbod() {
           </div>
           <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-3">
             <p className="text-[12.5px] text-muted" aria-live="polite">
-              {content.isLoading ? 'Aanbod laden…' : `${filtered.length} ${filtered.length === 1 ? 'training' : 'trainingen'}`}
+              {content.isLoading ? t('Aanbod laden…') : `${filtered.length} ${t(filtered.length === 1 ? 'training' : 'trainingen')}`}
             </p>
             {filtersActive ? (
               <button
@@ -150,15 +152,15 @@ export function Aanbod() {
                 }}
                 className="text-[12.5px] font-medium text-clay transition-colors hover:text-clay-deep"
               >
-                Filters wissen
+                {t('Filters wissen')}
               </button>
             ) : null}
           </div>
         </div>
       </section>
 
-      <section className="container-page mt-8" aria-label="Trainingen">
-        <h2 className="sr-only">Trainingen en trainingsvormen</h2>
+      <section className="container-page mt-8" aria-label={t('Trainingen')}>
+        <h2 className="sr-only">{t('Trainingen en trainingsvormen')}</h2>
         {content.isLoading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -167,7 +169,7 @@ export function Aanbod() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            title="Geen trainingen met deze filters"
+            title={t('Geen trainingen met deze filters')}
             action={
               <button
                 type="button"
@@ -178,12 +180,11 @@ export function Aanbod() {
                 }}
                 className={buttonClass('secondary', 'md')}
               >
-                Toon alles
+                {t('Toon alles')}
               </button>
             }
           >
-            Pas de filters aan of bekijk het volledige aanbod. Staat je vorm er niet tussen? Stuur een bericht; de trainer
-            kijkt wat mogelijk is.
+            {t('Pas de filters aan of bekijk het volledige aanbod. Staat je vorm er niet tussen? Stuur een bericht; de trainer kijkt wat mogelijk is.')}
           </EmptyState>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -199,19 +200,19 @@ export function Aanbod() {
           <div className="flex flex-wrap items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-semibold tracking-[-0.03em]">
-                Nog niet zeker welke training past?
+                {t('Nog niet zeker welke training past?')}
               </h2>
               <p className="mt-2 max-w-[52ch] text-[14px] leading-relaxed text-muted">
-                Beschrijf voor wie de training is, of stuur een bericht. De trainer denkt mee over niveau en groepsindeling.
+                {t('Beschrijf voor wie de training is, of stuur een bericht. De trainer denkt mee over niveau en groepsindeling.')}
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md')}>
-                Plan je training
+                {t('Plan je training')}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={buttonClass('secondary', 'md')}>
-                Stel je vraag
+                {t('Stel je vraag')}
               </Link>
             </div>
           </div>

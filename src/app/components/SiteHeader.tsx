@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, NavLink, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { ArrowRight, Menu, X } from 'lucide-react'
 
 import { nav, site, telHref, whatsappHref } from '../../site'
+import { useT } from '../../i18n/core'
+import { Link, NavLink } from '../../i18n/router'
 import { cx } from '../lib/cx'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { Brand } from './Brand'
 import { buttonClass, WhatsAppIcon } from './ui'
 
 export function SiteHeader() {
+  const t = useT()
   const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
   const [open, setOpen] = useState(false)
@@ -64,7 +68,7 @@ export function SiteHeader() {
       <div className="container-page flex h-[76px] items-center justify-between gap-6">
         <Brand />
 
-        <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={t('Hoofdnavigatie')} className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => (
             <NavLink
               key={item.href}
@@ -76,21 +80,22 @@ export function SiteHeader() {
                 )
               }
             >
-              {item.label}
+              {t(item.label)}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
+          <LanguageSwitcher className="mr-1 max-lg:hidden" />
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
-            Plan je training
+            {t('Plan je training')}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
           <button
             type="button"
             onClick={() => setOpen(true)}
             className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-paper-deep lg:hidden"
-            aria-label="Menu openen"
+            aria-label={t('Menu openen')}
             aria-expanded={open}
             aria-controls="mobiel-menu"
           >
@@ -109,7 +114,7 @@ export function SiteHeader() {
           className="fixed inset-0 z-50 flex flex-col bg-paper lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu"
+          aria-label={t('Menu')}
         >
           <div className="container-page flex h-[76px] shrink-0 items-center justify-between">
             <Brand />
@@ -118,13 +123,13 @@ export function SiteHeader() {
               type="button"
               onClick={() => setOpen(false)}
               className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-paper-deep"
-              aria-label="Menu sluiten"
+              aria-label={t('Menu sluiten')}
             >
               <X className="size-5" aria-hidden />
             </button>
           </div>
 
-          <nav aria-label="Hoofdnavigatie" className="container-page flex-1 overflow-y-auto pb-8">
+          <nav aria-label={t('Hoofdnavigatie')} className="container-page flex-1 overflow-y-auto pb-8">
             <ul className="border-t border-line">
               {[{ href: '/', label: 'Home' }, ...nav].map((item) => (
                 <li key={item.href} className="border-b border-line">
@@ -139,7 +144,7 @@ export function SiteHeader() {
                       )
                     }
                   >
-                    {item.label}
+                    {t(item.label)}
                     <ArrowRight className="size-4 text-faint" aria-hidden />
                   </NavLink>
                 </li>
@@ -152,20 +157,22 @@ export function SiteHeader() {
                 onClick={() => setOpen(false)}
                 className={buttonClass('primary', 'lg', 'w-full')}
               >
-                Plan je training
+                {t('Plan je training')}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>
 
-            <p className="mt-6 text-[13px] text-muted">{site.promise}</p>
+            <LanguageSwitcher className="mt-6" />
+
+            <p className="mt-6 text-[13px] text-muted">{t(site.promise)}</p>
 
             <dl className="mt-6 space-y-2 text-[13.5px] text-muted">
               <div className="flex gap-2">
-                <dt className="w-20 shrink-0 text-faint">E-mail</dt>
+                <dt className="w-20 shrink-0 text-faint">{t('E-mail')}</dt>
                 <dd className="break-all">{site.email}</dd>
               </div>
               <div className="flex gap-2">
-                <dt className="w-20 shrink-0 text-faint">Telefoon</dt>
+                <dt className="w-20 shrink-0 text-faint">{t('Telefoon')}</dt>
                 <dd>
                   <a href={telHref} className="transition-colors duration-150 hover:text-ink">
                     {site.phone}
@@ -173,7 +180,7 @@ export function SiteHeader() {
                 </dd>
               </div>
               <div className="flex gap-2">
-                <dt className="w-20 shrink-0 text-faint">WhatsApp</dt>
+                <dt className="w-20 shrink-0 text-faint">{t('WhatsApp')}</dt>
                 <dd>
                   <a
                     href={whatsappHref()}
@@ -182,7 +189,7 @@ export function SiteHeader() {
                     className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-ink"
                   >
                     <WhatsAppIcon className="size-3.5" aria-hidden />
-                    Stuur een berichtje
+                    {t('Stuur een berichtje')}
                   </a>
                 </dd>
               </div>

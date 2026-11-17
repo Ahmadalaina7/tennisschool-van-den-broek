@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link } from '../../i18n/router'
 import { AlertCircle, ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react'
 
 import type { MessageInput } from '../../shared/types'

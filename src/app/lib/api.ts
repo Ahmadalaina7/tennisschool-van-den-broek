@@ -5,6 +5,7 @@ import type {
   AuthStatus,
   Coach,
   ContactMessage,
+  CourtType,
   LessonRequest,
   Location,
   Me,
@@ -225,6 +226,7 @@ export async function submitRequest(input: RequestInput) {
       studentName: string
       participants: Participant[]
       locationName: string | null
+      courtType: CourtType | null
       preferredDate: string | null
       preferredSlot: string | null
       contactEmail: string

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { AlertCircle, ArrowLeft, Check, Trash2 } from 'lucide-react'
 
 import type { LessonRequest, RequestStatus } from '../../../shared/types'
-import { STATUS_LABELS } from '../../../shared/types'
+import { COURT_LABELS, STATUS_LABELS } from '../../../shared/types'
 import { EXPERIENCE_OPTIONS, SLOT_OPTIONS } from '../../../shared/validation'
 import { ApiError, useAdminRequest, useDeleteRequest, useUpdateRequest } from '../../lib/api'
 import { PageMeta } from '../../components/PageMeta'
@@ -175,6 +175,12 @@ export function AdminRequestDetail() {
               <div className="flex items-baseline justify-between gap-4 py-2.5">
                 <dt className="shrink-0 text-muted">Baan</dt>
                 <dd className="text-right font-medium text-ink">{request.locationName ?? 'Niet opgegeven'}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-2.5">
+                <dt className="shrink-0 text-muted">Binnen of buiten</dt>
+                <dd className="text-right font-medium text-ink">
+                  {request.courtType ? (COURT_LABELS[request.courtType] ?? request.courtType) : 'Niet opgegeven'}
+                </dd>
               </div>
               {request.decidedAt ? (
                 <div className="flex items-baseline justify-between gap-4 py-2.5">

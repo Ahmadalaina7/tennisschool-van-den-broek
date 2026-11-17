@@ -5,6 +5,8 @@ export type Format = 'groep' | 'prive' | 'duo' | 'clinic' | 'kamp' | 'proefles'
 export type RequestType = 'proefles' | 'inschrijving'
 export type RequestStatus = 'nieuw' | 'in_behandeling' | 'bevestigd' | 'afgewezen' | 'geannuleerd'
 export type MessageStatus = 'nieuw' | 'in_behandeling' | 'afgehandeld'
+/** Voorkeur van de klant: overdekte baan, buitenbaan of geen voorkeur. */
+export type CourtType = 'binnen' | 'buiten' | 'geen_voorkeur'
 
 export interface Programme {
   id: string
@@ -74,6 +76,8 @@ export interface LessonRequest {
   /** Baan of locatie die de klant zelf opgaf; mag leeg zijn. */
   locationId: string | null
   locationName: string | null
+  /** Binnen- of buitenbaan; null als de klant geen voorkeur opgaf. */
+  courtType: CourtType | null
   preferredDate: string | null
   preferredSlot: string | null
   message: string | null
@@ -141,6 +145,8 @@ export interface RequestInput {
   participants: ParticipantInput[]
   /** Waar de klant wil trainen: vrije tekst, mag leeg blijven. */
   locationName: string
+  /** Waarde uit COURT_OPTIONS. */
+  courtType: string
   preferredDate: string
   preferredSlot: string
   message: string
@@ -226,6 +232,12 @@ export const MESSAGE_STATUS_LABELS: Record<MessageStatus, string> = {
   nieuw: 'Nieuw',
   in_behandeling: 'In behandeling',
   afgehandeld: 'Afgehandeld',
+}
+
+export const COURT_LABELS: Record<string, string> = {
+  binnen: 'Binnenbaan (overdekt)',
+  buiten: 'Buitenbaan',
+  geen_voorkeur: 'Geen voorkeur',
 }
 
 export const SLOT_LABELS: Record<string, string> = {

@@ -14,6 +14,12 @@ export const EXPERIENCE_OPTIONS = [
   { value: 'gevorderd', label: 'Ervaren speler' },
 ] as const
 
+export const COURT_OPTIONS = [
+  { value: 'binnen', label: 'Binnenbaan (overdekt)' },
+  { value: 'buiten', label: 'Buitenbaan' },
+  { value: 'geen_voorkeur', label: 'Geen voorkeur' },
+] as const
+
 export const SLOT_OPTIONS = [
   { value: 'ochtend', label: 'Ochtend' },
   { value: 'middag', label: 'Middag' },
@@ -75,6 +81,7 @@ export function validateRequest(input: RequestInput): Validated<{
   programmeId: string
   participants: ValidatedParticipant[]
   locationName: string
+  courtType: string
   preferredDate: string
   preferredSlot: string
   message: string | null
@@ -127,6 +134,12 @@ export function validateRequest(input: RequestInput): Validated<{
   const locationName = cleanMultiline(input.locationName)
   if (locationName.length > 160) errors.locationName = 'Gebruik maximaal 160 tekens voor de baan of locatie.'
 
+  // Binnen of buiten: de klant mag ook geen voorkeur opgeven.
+  const courtType = clean(input.courtType) || 'geen_voorkeur'
+  if (!COURT_OPTIONS.some((option) => option.value === courtType)) {
+    errors.courtType = 'Kies een binnenbaan, een buitenbaan of geen voorkeur.'
+  }
+
   const preferredDate = clean(input.preferredDate)
   const parsedDate = parseDateValue(preferredDate)
   if (!preferredDate) {
@@ -178,6 +191,7 @@ export function validateRequest(input: RequestInput): Validated<{
       programmeId,
       participants,
       locationName,
+      courtType,
       preferredDate,
       preferredSlot,
       message: message || null,

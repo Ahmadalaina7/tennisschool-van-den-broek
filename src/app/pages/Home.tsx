@@ -1,6 +1,7 @@
-import { Link } from 'react-router'
 import { ArrowRight, ArrowUpRight, Check, Mail, Phone } from 'lucide-react'
 
+import { useT } from '../../i18n/core'
+import { Link } from '../../i18n/router'
 import { site, telHref, whatsappHref } from '../../site'
 import { usePublicContent } from '../lib/api'
 import { Accordion } from '../components/Accordion'
@@ -126,33 +127,34 @@ function AgendaSketch() {
 }
 
 function HeroCopy() {
+  const t = useT()
   return (
     <div className="hero-copy max-w-[48rem]">
-      <p className="eyebrow">Tennisschool {site.name}</p>
+      <p className="eyebrow">{t('Tennisschool {name}', { name: site.name })}</p>
       <h1 className="mt-3 font-display text-[clamp(2.6rem,5.4vw,4.7rem)] font-extrabold leading-[0.97] tracking-[-0.06em] text-balance text-court">
-        <span className="sr-only">Tennisschool {site.name}. </span>
-        Elke slag <em className="whitespace-nowrap">met een plan</em>.
-          </h1>
+        <span className="sr-only">{t('Tennisschool {name}', { name: site.name })}. </span>
+        {t('Elke slag')} <em className="whitespace-nowrap">{t('met een plan')}</em>.
+      </h1>
 
-          <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-            Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.
-          </p>
+      <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
+        {t('Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.')}
+      </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
-          Plan je privétraining
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link to="/aanbod" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
-              Bekijk het aanbod
-            </Link>
-          </div>
-
-        </div>
+          {t('Plan je privétraining')}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+        <Link to="/aanbod" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
+          {t('Bekijk het aanbod')}
+        </Link>
+      </div>
+    </div>
   )
 }
 
 export function Home() {
+  const t = useT()
   const content = usePublicContent()
   const programmes = content.data?.programmes ?? []
   const featured = [...programmes].sort((a, b) => Number(b.format === 'prive') - Number(a.format === 'prive') || a.sortOrder - b.sortOrder)
@@ -160,8 +162,11 @@ export function Home() {
   return (
     <>
       <PageMeta
-        title={site.slogan}
-        description={`Tennisschool ${site.name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.`}
+        title={t(site.slogan)}
+        description={t(
+          'Tennisschool {name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.',
+          { name: site.name },
+        )}
       />
 
       <div className="page-glow relative pb-8 sm:pb-12">
@@ -172,7 +177,7 @@ export function Home() {
         <figure className="relative lg:-ml-2">
           <img
             src="/images/hero-tennis.jpg"
-            alt="Tennisser slaat een bal tijdens een training op de baan"
+            alt={t('Tennisser slaat een bal tijdens een training op de baan')}
             width={1600}
             height={1067}
             className="h-[210px] w-full object-cover shadow-[0_28px_68px_rgba(11,36,28,0.18)] [border-radius:24px_24px_66px_24px] sm:h-[420px] lg:h-[500px] lg:[border-radius:34px_34px_108px_34px]"
@@ -183,8 +188,8 @@ export function Home() {
             to="/locaties"
             className="relative z-10 mx-3.5 -mt-8 block max-w-none rounded-2xl bg-[linear-gradient(145deg,#1a4a38,#0b241c)] px-4 py-4 text-white shadow-[0_18px_40px_rgba(11,36,28,0.28)] sm:absolute sm:bottom-8 sm:left-0 sm:mx-0 sm:mt-0 sm:max-w-[250px] sm:-translate-x-3"
           >
-            <span className="block font-extrabold text-[#ffb86d]">Op jouw baan</span>
-            <span className="mt-1 block text-[14px] leading-snug text-white/80">De trainer boekt de baan. Jij komt spelen.</span>
+            <span className="block font-extrabold text-[#ffb86d]">{t('Op jouw baan')}</span>
+            <span className="mt-1 block text-[14px] leading-snug text-white/80">{t('De trainer boekt de baan. Jij komt spelen.')}</span>
           </Link>
         </figure>
         </div>
@@ -194,11 +199,11 @@ export function Home() {
       <section className="bg-[linear-gradient(90deg,#0b241c,#12382a_45%,#0b241c)] text-white">
         <div className="container-page flex flex-col items-center gap-1 py-3 text-center min-[1280px]:flex-row min-[1280px]:justify-center min-[1280px]:gap-3 min-[1280px]:py-3.5">
           <p className="max-w-[22rem] text-balance text-[14px] font-extrabold leading-tight min-[1280px]:max-w-none min-[1280px]:text-nowrap min-[1280px]:text-[15px]">
-            Training op de baan die jij kiest
+            {t('Training op de baan die jij kiest')}
           </p>
           <span aria-hidden className="hidden size-1.5 shrink-0 rounded-full bg-orange min-[1280px]:block" />
           <p className="max-w-[22rem] text-balance text-[14px] font-bold leading-tight text-[#ffb767] min-[1280px]:max-w-none min-[1280px]:text-[15px]">
-            {site.promise}
+            {t(site.promise)}
           </p>
         </div>
       </section>
@@ -212,18 +217,17 @@ export function Home() {
                 id="vakantie-titel"
                 className="mt-3 max-w-[14ch] font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.02] tracking-[-0.045em]"
               >
-                Training tijdens je vakantie.
+                {t('Training tijdens je vakantie.')}
               </h2>
               <p className="mt-4 max-w-[46ch] text-[16px] leading-[1.65] text-white">
-                Private tennis training during your stay. You choose the court.
+                {t('Private tennis training during your stay. You choose the court.')}
               </p>
               <p className="mt-3 max-w-[52ch] text-[14.5px] leading-[1.7] text-white/72">
-                Eén training of een paar dagen achter elkaar, privé of als duo. De trainer reserveert de baan aan de
-                Zeeuwse kust. Jij komt spelen.
+                {t('Eén training of een paar dagen achter elkaar, privé of als duo. De trainer reserveert de baan aan de Zeeuwse kust. Jij komt spelen.')}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
-                  Plan je training
+                  {t('Plan je training')}
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <a
@@ -246,9 +250,9 @@ export function Home() {
                 <li key={title} className="rounded-xl border border-white/12 bg-white/6 px-4 py-3.5">
                   <p className="flex items-center gap-2 text-[14.5px] font-semibold tracking-[-0.02em]">
                     <Check className="size-4 shrink-0 text-[#d7e56a]" aria-hidden />
-                    {title}
+                    {t(title)}
                   </p>
-                  <p className="mt-1 pl-6 text-[13px] leading-relaxed text-white/68">{body}</p>
+                  <p className="mt-1 pl-6 text-[13px] leading-relaxed text-white/68">{t(body)}</p>
                 </li>
               ))}
             </ul>
@@ -264,24 +268,23 @@ export function Home() {
                 id="baan-titel"
                 className="max-w-[20ch] text-[clamp(1.6rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]"
               >
-                Elke training begint bij wat je al kunt.
+                {t('Elke training begint bij wat je al kunt.')}
               </h2>
               <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.7] text-muted">
-                Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de training daarop af. Kleine
-                groepen, duidelijke doelen per training en begeleiding van een trainer die de groep kent.
+                {t('Je geeft je niveau en voorkeursdag door; de trainer kijkt waar je staat en stelt de training daarop af. Kleine groepen, duidelijke doelen per training en begeleiding van een trainer die de groep kent.')}
               </p>
               <Link
                 to="/locaties"
                 className="mt-5 inline-flex min-h-10 items-center gap-1.5 border-b border-ink/20 pb-1 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:border-clay hover:text-clay"
               >
-                Bekijk de locaties
+                {t('Bekijk de locaties')}
                 <ArrowUpRight className="size-3.5" aria-hidden />
               </Link>
             </div>
             <figure className="relative order-first mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl bg-surface lg:order-none lg:max-w-[380px]">
               <img
                 src="/images/baan-detail.jpg"
-                alt="Speelster slaat een backhand op de baan, met een lange schaduw in de zon"
+                alt={t('Speelster slaat een backhand op de baan, met een lange schaduw in de zon')}
                 width={1200}
                 height={1800}
                 className="kenburns h-[230px] w-full object-cover object-[50%_42%] sm:h-[300px] lg:h-[380px]"
@@ -289,8 +292,8 @@ export function Home() {
                 decoding="async"
               />
               <figcaption className="absolute inset-x-3 bottom-3 rounded-xl border border-line border-l-[3px] border-l-[#ff8a05] bg-surface px-3.5 py-2.5 shadow-[0_10px_24px_rgba(11,36,28,0.12)]">
-                <p className="text-[15px] font-bold tracking-[-0.02em] text-ink">Aandacht voor de basis</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-muted">Grepen, voetenwerk, balans en controle.</p>
+                <p className="text-[15px] font-bold tracking-[-0.02em] text-ink">{t('Aandacht voor de basis')}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-muted">{t('Grepen, voetenwerk, balans en controle.')}</p>
               </figcaption>
             </figure>
           </div>
@@ -301,18 +304,17 @@ export function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 id="aanbod-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
-              Alle trainingen
+              {t('Alle trainingen')}
             </h2>
             <p className="mt-2 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted">
-              Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven.
-              Tarieven en de baan stemt de trainer met je af.
+              {t('Privétraining staat bovenaan. Daarnaast jeugdgroepen, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en de baan stemt de trainer met je af.')}
             </p>
           </div>
           <Link
             to="/aanbod"
             className="group inline-flex min-h-10 items-center gap-1.5 pb-1 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:text-clay"
           >
-            Alle trainingen
+            {t('Alle trainingen')}
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
@@ -331,7 +333,7 @@ export function Home() {
 
         {!content.isLoading && featured.length === 0 ? (
           <p className="mt-8 rounded-[15px] border border-dashed border-line-strong px-5 py-6 text-[14px] text-muted">
-            Het aanbod wordt hier binnenkort geplaatst. Neem intussen contact op om de mogelijkheden te bespreken.
+            {t('Het aanbod wordt hier binnenkort geplaatst. Neem intussen contact op om de mogelijkheden te bespreken.')}
           </p>
         ) : null}
       </section>
@@ -339,24 +341,23 @@ export function Home() {
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="bedrijf-titel">
         <div className="grid gap-8 overflow-hidden rounded-2xl border border-line border-l-[3px] border-l-[#ff8a05] bg-surface px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">Voor bedrijven</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">{t('Voor bedrijven')}</p>
             <h2
               id="bedrijf-titel"
               className="mt-3 max-w-[16ch] font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
             >
-              Een tennisuitje, door de trainer geregeld.
+              {t('Een tennisuitje, door de trainer geregeld.')}
             </h2>
             <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted">
-              Voor een team, een afdeling of een relatie. Clinic of een reeks trainingen. De trainer stemt niveau en duur
-              af, reserveert de baan en geeft de training.
+              {t('Voor een team, een afdeling of een relatie. Clinic of een reeks trainingen. De trainer stemt niveau en duur af, reserveert de baan en geeft de training.')}
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/aanvragen?type=proefles&programme=bedrijven" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
-                Plan het uitje
+                {t('Plan het uitje')}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
-                Stuur een bericht
+                {t('Stuur een bericht')}
               </Link>
             </div>
           </div>
@@ -367,8 +368,8 @@ export function Home() {
               ['De vorm', 'Een clinic op één dag, of een reeks trainingen.'],
             ].map(([title, body]) => (
               <li key={title} className="rounded-xl border border-line bg-paper px-4 py-3.5">
-                <p className="text-[14.5px] font-semibold tracking-[-0.02em]">{title}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{body}</p>
+                <p className="text-[14.5px] font-semibold tracking-[-0.02em]">{t(title)}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">{t(body)}</p>
               </li>
             ))}
           </ul>
@@ -379,19 +380,18 @@ export function Home() {
         <div className="rounded-2xl border border-line bg-paper-deep/70 px-6 py-10 sm:px-10 sm:py-12">
           <div className="max-w-[54ch]">
             <h2 id="zonder-titel" className="text-[clamp(1.7rem,3.4vw,2.4rem)] font-semibold tracking-[-0.035em]">
-              Elke training een stap verder.
+              {t('Elke training een stap verder.')}
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
-              Eén trainer, één tarief en een training die past bij jouw agenda. Je werkt in een groep van 2 tot 4 of één-op-één aan
-              je spel, met duidelijke doelen per training.
+              {t('Eén trainer, één tarief en een training die past bij jouw agenda. Je werkt in een groep van 2 tot 4 of één-op-één aan je spel, met duidelijke doelen per training.')}
             </p>
           </div>
 
           <ol className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-6">
             {PILLARS.map((pillar) => (
               <li key={pillar.title} className="border-t border-gold/50 pt-5">
-                <h3 className="text-[16.5px] font-semibold tracking-[-0.02em]">{pillar.title}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{pillar.body}</p>
+                <h3 className="text-[16.5px] font-semibold tracking-[-0.02em]">{t(pillar.title)}</h3>
+                <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{t(pillar.body)}</p>
               </li>
             ))}
           </ol>
@@ -402,16 +402,16 @@ export function Home() {
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <h2 id="werkwijze-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
-              Zo werkt een aanvraag
+              {t('Zo werkt een aanvraag')}
             </h2>
             <p className="mt-3 max-w-[38ch] text-[14.5px] leading-[1.7] text-muted">
-              Je vraagt online aan, de trainer bevestigt. Geen account nodig om een training te plannen.
+              {t('Je vraagt online aan, de trainer bevestigt. Geen account nodig om een training te plannen.')}
             </p>
             <Link
               to="/aanvragen?type=proefles"
               className="mt-6 inline-flex min-h-10 items-center gap-1.5 border-b border-ink/20 pb-1 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:border-clay hover:text-clay"
             >
-              Start je aanvraag
+              {t('Start je aanvraag')}
               <ArrowUpRight className="size-3.5" aria-hidden />
             </Link>
           </div>
@@ -423,8 +423,8 @@ export function Home() {
                   {index + 1}
                 </span>
                 <div className="border-b border-line pb-6">
-                  <h3 className="text-[16.5px] font-semibold tracking-[-0.02em]">{step.title}</h3>
-                  <p className="mt-1.5 max-w-[52ch] text-[13.5px] leading-[1.65] text-muted">{step.body}</p>
+                  <h3 className="text-[16.5px] font-semibold tracking-[-0.02em]">{t(step.title)}</h3>
+                  <p className="mt-1.5 max-w-[52ch] text-[13.5px] leading-[1.65] text-muted">{t(step.body)}</p>
                 </div>
               </li>
             ))}
@@ -436,26 +436,26 @@ export function Home() {
         <div className="on-dark relative overflow-hidden rounded-[30px] border-l-[5px] border-orange bg-[linear-gradient(135deg,#0b241c,#1a4a38)] px-6 py-10 text-white sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Tag tone="ball">Training</Tag>
+              <Tag tone="ball">{t('Training')}</Tag>
               {/* "plan je moment" blijft aan elkaar: anders staat "je" alleen
                   aan het begin van de tweede regel. */}
               <h2 className="mt-5 max-w-[20ch] text-[clamp(1.9rem,4vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
-                Kies je training,{' '}
-                <span className="whitespace-nowrap">plan je moment.</span>
+                {t('Kies je training,')}{' '}
+                <span className="whitespace-nowrap">{t('plan je moment.')}</span>
               </h2>
               <p className="mt-4 max-w-[40ch] text-[14.5px] leading-[1.7] text-paper/80">
-                Je geeft een dag door, de trainer bevestigt het moment. Zo weet je snel waar je staat.
+                {t('Je geeft een dag door, de trainer bevestigt het moment. Zo weet je snel waar je staat.')}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg')}>
-                  Plan je privétraining
+                  {t('Plan je privétraining')}
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link
                   to="/aanbod"
                   className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[14.5px] font-medium text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/5 active:scale-[0.96]"
                 >
-                  Bekijk het aanbod
+                  {t('Bekijk het aanbod')}
                 </Link>
               </div>
             </div>
@@ -473,25 +473,24 @@ export function Home() {
               id="locaties-titel"
               className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]"
             >
-              Jij kiest de baan.
+              {t('Jij kiest de baan.')}
             </h2>
             <p className="mt-2 max-w-[58ch] text-[14.5px] leading-[1.7] text-muted">
-              Er is geen vaste trainingslocatie. Je speelt waar jij wilt: bij je eigen vereniging, op de openbare banen in de buurt
-              of op een park verderop. Je geeft het door bij je aanvraag; de trainer boekt de baan.
+              {t('Er is geen vaste trainingslocatie. Je speelt waar jij wilt: bij je eigen vereniging, op de openbare banen in de buurt of op een park verderop. Je geeft het door bij je aanvraag; de trainer boekt de baan.')}
             </p>
           </div>
           <Link
             to="/locaties"
             className="inline-flex min-h-10 items-center text-[13.5px] font-medium text-ink transition-colors duration-200 hover:text-clay"
           >
-            Meer over de baan
+            {t('Meer over de baan')}
           </Link>
         </div>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {LOCATION_CHOICES.map((choice) => (
             <li key={choice.title} className="card-lift rounded-2xl border border-line bg-surface p-5">
-              <h3 className="text-[16px] font-semibold tracking-[-0.02em]">{choice.title}</h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{choice.body}</p>
+              <h3 className="text-[16px] font-semibold tracking-[-0.02em]">{t(choice.title)}</h3>
+              <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{t(choice.body)}</p>
             </li>
           ))}
         </ul>
@@ -501,20 +500,20 @@ export function Home() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <h2 id="faq-titel" className="text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.038em]">
-              Veelgestelde vragen
+              {t('Veelgestelde vragen')}
             </h2>
             <p className="mt-3 max-w-[34ch] text-[14.5px] leading-[1.7] text-muted">
-              Staat je vraag er niet bij? Stuur een bericht; je krijgt antwoord van de trainer.
+              {t('Staat je vraag er niet bij? Stuur een bericht; je krijgt antwoord van de trainer.')}
             </p>
             <Link
               to="/faq"
               className="mt-5 inline-flex min-h-10 items-center gap-1.5 text-[13.5px] font-medium text-clay transition-colors duration-200 hover:text-clay-deep"
             >
-              Alle vragen
+              {t('Alle vragen')}
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           </div>
-          <Accordion items={FAQ} />
+          <Accordion items={FAQ.map((item) => ({ question: t(item.question), answer: t(item.answer) }))} />
         </div>
       </section>
 
@@ -523,13 +522,13 @@ export function Home() {
           <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-center">
             <div>
               <h2 className="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold tracking-[-0.035em]">
-                Liever eerst even overleggen?
+                {t('Liever eerst even overleggen?')}
               </h2>
               <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.7] text-muted">
-                Stel je vraag over niveau, groepsindeling of een clinic op maat. Je krijgt antwoord per e-mail of telefoon.
+                {t('Stel je vraag over niveau, groepsindeling of een clinic op maat. Je krijgt antwoord per e-mail of telefoon.')}
               </p>
               <Link to="/contact" className={buttonClass('dark', 'md', 'mt-6')}>
-                Stuur een bericht
+                {t('Stuur een bericht')}
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>
@@ -537,7 +536,7 @@ export function Home() {
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-faint">
                   <Mail className="size-3.5" aria-hidden />
-                  E-mail
+                  {t('E-mail')}
                 </dt>
                 <dd className="mt-1 text-[14.5px] text-ink">
                   <PlaceholderNotice value={site.email} />
@@ -546,7 +545,7 @@ export function Home() {
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-faint">
                   <Phone className="size-3.5" aria-hidden />
-                  Telefoon
+                  {t('Telefoon')}
                 </dt>
                 <dd className="mt-1 text-[14.5px] text-ink">
                   <a href={telHref} className="transition-colors duration-150 hover:text-clay">
@@ -557,7 +556,7 @@ export function Home() {
               <div>
                 <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-faint">
                   <WhatsAppIcon className="size-3.5" aria-hidden />
-                  WhatsApp
+                  {t('WhatsApp')}
                 </dt>
                 <dd className="mt-1 text-[14.5px] text-ink">
                   <a
@@ -566,14 +565,14 @@ export function Home() {
                     rel="noreferrer"
                     className="transition-colors duration-150 hover:text-clay"
                   >
-                    Stuur een berichtje
+                    {t('Stuur een berichtje')}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] uppercase tracking-[0.12em] text-faint">Werkgebied</dt>
+                <dt className="text-[11px] uppercase tracking-[0.12em] text-faint">{t('Werkgebied')}</dt>
                 <dd className="mt-1 text-[14.5px] text-ink">
-                  <PlaceholderNotice value={site.region} />
+                  {t(site.region)}
                 </dd>
               </div>
             </dl>
@@ -584,7 +583,7 @@ export function Home() {
       <section className="container-page mt-10">
         <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
           <Check className="mt-0.5 size-3.5 shrink-0 text-court" aria-hidden />
-          Je krijgt binnen één werkdag antwoord; bellen of een WhatsApp-bericht sturen kan ook.
+          {t('Je krijgt binnen één werkdag antwoord; bellen of een WhatsApp-bericht sturen kan ook.')}
         </p>
       </section>
     </>

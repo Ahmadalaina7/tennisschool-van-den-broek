@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
+
+import { Link } from '../../i18n/router'
 import {
   AlertCircle,
   ArrowLeft,
@@ -15,9 +17,10 @@ import {
 } from 'lucide-react'
 
 import type { Participant, Programme, RequestInput } from '../../shared/types'
-import { AUDIENCE_LABELS, FORMAT_LABELS, LEVEL_LABELS } from '../../shared/types'
+import { AUDIENCE_LABELS, COURT_LABELS, FORMAT_LABELS, LEVEL_LABELS } from '../../shared/types'
 import type { Errors } from '../../shared/validation'
 import {
+  COURT_OPTIONS,
   EXPERIENCE_OPTIONS,
   MAX_PARTICIPANTS,
   REQUEST_TYPES,
@@ -36,7 +39,7 @@ import { cx } from '../lib/cx'
 const STEPS = [
   { label: 'Keuze', fields: ['type', 'programmeId'] },
   { label: 'Wie', fields: ['participants'] },
-  { label: 'Moment', fields: ['locationName', 'preferredDate', 'preferredSlot'] },
+  { label: 'Moment', fields: ['locationName', 'courtType', 'preferredDate', 'preferredSlot'] },
   { label: 'Gegevens', fields: ['contactName', 'contactEmail', 'contactPhone', 'isGuardian', 'privacyAccepted', 'message'] },
 ] as const
 
@@ -52,6 +55,7 @@ const EMPTY_FORM: RequestInput & { website: string } = {
   programmeId: '',
   participants: [{ ...EMPTY_PERSON }],
   locationName: '',
+  courtType: 'geen_voorkeur',
   preferredDate: '',
   preferredSlot: '',
   message: '',
@@ -70,6 +74,7 @@ type Receipt = {
   studentName: string
   participants: Participant[]
   locationName: string | null
+  courtType: string | null
   preferredDate: string | null
   preferredSlot: string | null
   contactEmail: string
@@ -457,6 +462,12 @@ export function Aanvraag() {
                 <dd className="text-right font-medium text-ink">{receipt.locationName ?? 'Nog niet bekend'}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="shrink-0 text-muted">Binnen of buiten</dt>
+                <dd className="text-right font-medium text-ink">
+                  {receipt.courtType ? COURT_LABELS[receipt.courtType] ?? receipt.courtType : 'Geen voorkeur'}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-muted">Voorkeursdag</dt>
                 <dd className="text-right font-medium capitalize text-ink">{dateLong(receipt.preferredDate)}</dd>
               </div>
@@ -651,6 +662,45 @@ export function Aanvraag() {
                     </p>
                   </div>
 
+                  <fieldset>
+                    <legend className="text-[13px] font-medium text-ink">Binnen of buiten trainen?</legend>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+                      Wil je de training op een overdekte baan? De trainer zoekt een binnenbaan in de buurt en boekt die.
+                    </p>
+                    <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                      {COURT_OPTIONS.map((option) => {
+                        const active = form.courtType === option.value
+                        return (
+                          <label
+                            key={option.value}
+                            className={cx(
+                              'choice-card cursor-pointer rounded-field border px-3 py-2.5 text-center text-[13px] transition-[border-color,background-color,color] duration-150',
+                              active
+                                ? 'border-court bg-court text-white'
+                                : 'border-line bg-surface text-ink-soft hover:border-line-strong',
+                            )}
+                          >
+                            <input
+                              type="radio"
+                              name="courtType"
+                              value={option.value}
+                              checked={active}
+                              onChange={() => update('courtType', option.value)}
+                              className="sr-only"
+                            />
+                            {option.label}
+                          </label>
+                        )
+                      })}
+                    </div>
+                    {errors.courtType ? (
+                      <p className="mt-2 flex items-center gap-1.5 text-[12.5px] font-medium text-clay-deep">
+                        <AlertCircle className="size-3.5" aria-hidden />
+                        {errors.courtType}
+                      </p>
+                    ) : null}
+                  </fieldset>
+
                   <div>
                     <p className="text-[13px] font-medium text-ink">Voorkeursdag</p>
                     <div className="mt-2">
@@ -810,6 +860,10 @@ export function Aanvraag() {
                         <dd className="text-right font-medium text-ink">{clean(form.locationName) || '-'}</dd>
                       </div>
                       <div className="flex justify-between gap-4">
+                        <dt className="text-muted">Binnen of buiten</dt>
+                        <dd className="text-right font-medium text-ink">{COURT_LABELS[form.courtType] ?? '-'}</dd>
+                      </div>
+                      <div className="flex justify-between gap-4">
                         <dt className="text-muted">Voorkeursdag</dt>
                         <dd className="text-right font-medium capitalize text-ink">{dateLong(form.preferredDate)}</dd>
                       </div>
@@ -908,6 +962,10 @@ export function Aanvraag() {
                 <div>
                   <dt className="text-faint">Baan</dt>
                   <dd className="mt-0.5 font-medium text-ink">{clean(form.locationName) || 'Nog niet ingevuld'}</dd>
+                </div>
+                <div>
+                  <dt className="text-faint">Binnen of buiten</dt>
+                  <dd className="mt-0.5 font-medium text-ink">{COURT_LABELS[form.courtType] ?? 'Geen voorkeur'}</dd>
                 </div>
                 <div>
                   <dt className="text-faint">Voorkeursdag</dt>

@@ -1,12 +1,17 @@
-import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
 
+import { localizeProgramme } from '../../i18n/content'
+import { useLang, useT } from '../../i18n/core'
+import { Link } from '../../i18n/router'
 import type { Programme } from '../../shared/types'
 import { AUDIENCE_LABELS, FORMAT_LABELS, LEVEL_LABELS } from '../../shared/types'
 import { euro, duration } from '../lib/format'
 import { Tag } from './ui'
 
-export function ProgrammeCard({ programme }: { programme: Programme }) {
+export function ProgrammeCard({ programme: source }: { programme: Programme }) {
+  const lang = useLang()
+  const t = useT()
+  const programme = localizeProgramme(source, lang)
   const price = euro(programme.priceCents)
   const length = duration(programme.durationMin)
 
@@ -20,9 +25,9 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
         className="absolute inset-x-5 top-0 h-px origin-left scale-x-0 bg-gold transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 sm:inset-x-6"
       />
       <div className="flex flex-wrap items-center gap-2">
-        <Tag tone="court">{FORMAT_LABELS[programme.format]}</Tag>
+        <Tag tone="court">{t(FORMAT_LABELS[programme.format])}</Tag>
         <span className="text-[11.5px] text-faint">
-          {AUDIENCE_LABELS[programme.audience]} · {LEVEL_LABELS[programme.level]}
+          {t(AUDIENCE_LABELS[programme.audience])} · {t(LEVEL_LABELS[programme.level])}
         </span>
       </div>
 
@@ -31,9 +36,9 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
 
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         <div>
-          <span className="block text-[10.5px] uppercase tracking-[0.14em] text-faint">Tarief</span>
+          <span className="block text-[10.5px] uppercase tracking-[0.14em] text-faint">{t('Tarief')}</span>
           <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-            <span className="text-[17px] font-semibold tabular tracking-[-0.02em] text-ink">{price ?? 'Op aanvraag'}</span>
+            <span className="text-[17px] font-semibold tabular tracking-[-0.02em] text-ink">{price ?? t('Op aanvraag')}</span>
             {price && programme.priceNote ? (
               <span className="text-[12px] font-normal text-faint">{programme.priceNote}</span>
             ) : null}
