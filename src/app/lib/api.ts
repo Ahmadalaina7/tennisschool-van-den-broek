@@ -86,8 +86,19 @@ async function loadPublicContent(): Promise<PublicContent> {
   }
 }
 
+/**
+ * Dezelfde inhoud als de terugval meteen als eerste waarde, zodat de prerender
+ * (die geen API heeft) het aanbod en de trainer al in de HTML zet en de pagina
+ * bij het starten niet eerst leeg is. De query haalt daarna gewoon verse
+ * gegevens op.
+ */
 export const usePublicContent = () =>
-  useQuery({ queryKey: ['public-content'], queryFn: loadPublicContent, staleTime: 30_000 })
+  useQuery({
+    queryKey: ['public-content'],
+    queryFn: loadPublicContent,
+    placeholderData: fallbackContent,
+    staleTime: 30_000,
+  })
 
 export const useAdminOverview = () =>
   useQuery({ queryKey: ['admin-overview'], queryFn: () => api<AdminOverview>('/admin/overview') })
