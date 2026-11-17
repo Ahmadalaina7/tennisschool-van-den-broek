@@ -116,52 +116,112 @@ function reference(string $prefix): string
     return $prefix . '-' . date('ymd') . '-' . $code;
 }
 
-/** Map met inzendingen; nooit rechtstreeks bereikbaar via de browser. */
+/**
+ * Map met inzendingen. Bij voorkeur buiten de webroot, zodat de bestanden nooit
+ * via een URL te openen zijn. Lukt dat niet (open_basedir of rechten), dan
+ * blijft de map binnen de site staan en wordt hij hard dichtgezet.
+ *
+ * Volgorde: TENNISSCHOOL_DATA_DIR uit de omgeving, dan één map boven de
+ * webroot, dan api/data.
+ */
 function data_dir(): string
 {
-    $dir = __DIR__ . '/data';
-    if (!is_dir($dir)) {
-        mkdir($dir, 0775, true);
+    static $resolved = null;
+    if ($resolved !== null) {
+        return $resolved;
     }
+
+    $docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
+    $candidates = [];
+
+    $configured = trim((string) getenv('TENNISSCHOOL_DATA_DIR'));
+    if ($configured !== '') {
+        $candidates[] = $configured;
+    }
+    if ($docroot !== '') {
+        $candidates[] = dirname($docroot) . '/tennisschool-inzendingen';
+    }
+    $candidates[] = __DIR__ . '/data';
+
+    foreach ($candidates as $dir) {
+        if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
+            continue;
+        }
+        if (!is_writable($dir)) {
+            continue;
+        }
+        protect_dir($dir);
+        return $resolved = rtrim($dir, '/\\');
+    }
+
+    throw new RuntimeException('Geen schrijfbare map voor inzendingen gevonden.');
+}
+
+/**
+ * Zet de map dicht: geen HTTP-toegang, geen mapindex en bestanden alleen
+ * leesbaar voor de gebruiker van de site. Werkt ook als de map onverhoopt
+ * binnen de webroot staat.
+ */
+function protect_dir(string $dir): void
+{
     $guard = $dir . '/.htaccess';
     if (!is_file($guard)) {
         file_put_contents($guard, "Require all denied\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
+        @chmod($guard, 0600);
     }
-    return $dir;
+    $index = $dir . '/index.html';
+    if (!is_file($index)) {
+        file_put_contents($index, "<!doctype html><meta charset=\"utf-8\"><title>403</title><p>Geen toegang.</p>\n");
+        @chmod($index, 0600);
+    }
+    @chmod($dir, 0700);
 }
 
 /** Bewaart de inzending als regel in een JSONL-bestand, als achtervang naast de mail. */
 function store(string $name, array $row): void
 {
-    $file = data_dir() . '/' . $name . '.jsonl';
-    $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
-    file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
+    try {
+        $file = data_dir() . '/' . $name . '.jsonl';
+        $line = json_encode($row, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
+        file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
+        @chmod($file, 0600);
+    } catch (Throwable $error) {
+        // De mail is belangrijker dan de kopie: nooit de inzending laten klappen.
+        error_log('Inzending niet bewaard: ' . $error->getMessage());
+    }
 }
 
 /** Hooguit $max inzendingen per IP per tien minuten. */
 function allow_submission(string $bucket, int $max = 6): bool
 {
-    $dir = data_dir() . '/rate';
-    if (!is_dir($dir)) {
-        mkdir($dir, 0775, true);
-    }
-    $file = $dir . '/' . sha1($bucket . '|' . client_ip()) . '.txt';
-    $now = time();
-    $recent = [];
-    if (is_file($file)) {
-        foreach (explode("\n", (string) file_get_contents($file)) as $line) {
-            $stamp = (int) $line;
-            if ($stamp > $now - 600) {
-                $recent[] = $stamp;
+    try {
+        $dir = data_dir() . '/rate';
+        if (!is_dir($dir)) {
+            mkdir($dir, 0700, true);
+        }
+        $file = $dir . '/' . sha1($bucket . '|' . client_ip()) . '.txt';
+        $now = time();
+        $recent = [];
+        if (is_file($file)) {
+            foreach (explode("\n", (string) file_get_contents($file)) as $line) {
+                $stamp = (int) $line;
+                if ($stamp > $now - 600) {
+                    $recent[] = $stamp;
+                }
             }
         }
+        if (count($recent) >= $max) {
+            return false;
+        }
+        $recent[] = $now;
+        file_put_contents($file, implode("\n", $recent), LOCK_EX);
+        @chmod($file, 0600);
+        return true;
+    } catch (Throwable $error) {
+        // Zonder teller liever doorlaten dan een echte bezoeker blokkeren.
+        error_log('Rate limit niet beschikbaar: ' . $error->getMessage());
+        return true;
     }
-    if (count($recent) >= $max) {
-        return false;
-    }
-    $recent[] = $now;
-    file_put_contents($file, implode("\n", $recent), LOCK_EX);
-    return true;
 }
 
 function escape(string $value): string

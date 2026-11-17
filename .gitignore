@@ -15,3 +15,6 @@ screenshot-*.png
 
 # Inzendingen van de PHP-formulieren staan op de server, niet in git.
 public_html/api/data/
+
+# Buiten de webroot bewaarde inzendingen (lokale test van de PHP-formulieren).
+tennisschool-inzendingen/

@@ -57,7 +57,7 @@ export function Privacy() {
             </Section>
 
             <Section id="gegevens" title={t('Welke gegevens we verwerken')}>
-              <p>{t('De website kent drie soorten formulieren en daarbij horende gegevens:')}</p>
+              <p>{t('De website kent twee formulieren en daarbij horende gegevens:')}</p>
               <ul className="space-y-2 pl-5">
                 <li className="list-disc">
                   <strong>{t('Aanvraag training of inschrijving:')}</strong>{' '}
@@ -68,12 +68,6 @@ export function Privacy() {
                 <li className="list-disc">
                   <strong>{t('Contactformulier:')}</strong>{' '}
                   {t('naam, e-mailadres, eventueel telefoonnummer, onderwerp en de inhoud van je bericht.')}
-                </li>
-                <li className="list-disc">
-                  <strong>{t('Beheeromgeving:')}</strong>{' '}
-                  {t(
-                    'van medewerkers die inloggen wordt het account (naam, e-mailadres en account-ID van Sign in with Freebuff) gebruikt om toegang te controleren en wijzigingen aan aanvragen te herleiden.',
-                  )}
                 </li>
               </ul>
               <p>
@@ -90,7 +84,7 @@ export function Privacy() {
                 <li className="list-disc">
                   {t('Om de administratie van de school bij te houden, bijvoorbeeld welke aanvragen lopen.')}
                 </li>
-                <li className="list-disc">{t('Om de website en de beheeromgeving te beveiligen tegen misbruik.')}</li>
+                <li className="list-disc">{t('Om de website te beveiligen tegen misbruik.')}</li>
               </ul>
               <p>
                 {t(
@@ -106,7 +100,7 @@ export function Privacy() {
                 )}
               </p>
               <p>
-                {t('Medewerkers kunnen een aanvraag of bericht in het beheer verwijderen. Je kunt daar ook zelf om vragen via')}{' '}
+                {t('De trainer kan een aanvraag of bericht verwijderen. Je kunt daar ook zelf om vragen via')}{' '}
                 <PlaceholderNotice value={site.email} />.
               </p>
             </Section>
@@ -114,26 +108,20 @@ export function Privacy() {
             <Section id="delen" title={t('Met wie we ze delen')}>
               <p>
                 {t(
-                  'We verkopen geen gegevens en delen ze niet voor marketing. Drie dienstverleners zijn wel nodig om de site te laten werken:',
+                  'We verkopen geen gegevens en delen ze niet voor marketing. Twee partijen zijn wel nodig om de site te laten werken:',
                 )}
               </p>
               <ul className="space-y-2 pl-5">
                 <li className="list-disc">
-                  <strong>{t('Hosting en database:')}</strong>{' '}
+                  <strong>{t('Hosting:')}</strong>{' '}
                   {t(
-                    'de site draait bij Cloudflare (via Freebuff Sites). Formulieren worden opgeslagen in een database die alleen via de beveiligde beheeromgeving toegankelijk is.',
-                  )}
-                </li>
-                <li className="list-disc">
-                  <strong>{t('Inloggen:')}</strong>{' '}
-                  {t(
-                    'medewerkers loggen in met Sign in with Freebuff. Daarbij wisselt de site een sessiecookie uit met Freebuff; de wachtwoorden van medewerkers komen nooit bij de school terecht.',
+                    'de site draait op de server van de hostingpartij van de school. Daar worden je gegevens bewaard in een map die niet vanaf internet bereikbaar is; alleen de trainer kan erbij, via de mail die de site hem stuurt.',
                   )}
                 </li>
                 <li className="list-disc">
                   <strong>{t('E-mail:')}</strong>{' '}
                   {t(
-                    'de bevestigingsmail aan jou en het seintje aan de trainer versturen we via Resend. Die partij krijgt het e-mailadres en de gegevens van de aanvraag: aanvraagnummer, training, deelnemers, baan, voorkeursdag en de contactgegevens. Stuur je een bericht via het contactformulier, dan gaat dat bericht met je naam en contactgegevens dezelfde weg naar de trainer.',
+                    'het seintje aan de trainer versturen we via de mailserver van de hosting. Die mail bevat de gegevens van je aanvraag of bericht en je contactgegevens; antwoorden op die mail gaan rechtstreeks naar jou.',
                   )}
                 </li>
               </ul>
@@ -147,7 +135,7 @@ export function Privacy() {
             <Section id="cookies" title={t('Cookies')}>
               <p>
                 {t(
-                  'De website plaatst geen tracking- of marketingcookies. Er wordt alleen een functionele sessiecookie gebruikt wanneer een medewerker inlogt op het beheer. Bezoekers die een formulier invullen, krijgen geen cookie van de school.',
+                  'De website plaatst geen tracking- of marketingcookies. Bezoekers die een formulier invullen, krijgen geen cookie van de school.',
                 )}
               </p>
             </Section>
@@ -177,7 +165,7 @@ export function Privacy() {
             <Section id="beveiliging" title={t('Beveiliging')}>
               <p>
                 {t(
-                  'De site werkt volledig over https. Aanvragen en berichten zijn niet publiek te bekijken: de beheeromgeving is alleen bereikbaar na inloggen met een account dat de school heeft toegelaten. Medewerkers kunnen gegevens corrigeren en verwijderen. Geen enkele website kan absolute veiligheid garanderen; meld een vermoeden van misbruik daarom direct via',
+                  'De site werkt volledig over https. Aanvragen en berichten worden op de server van de school bewaard, buiten de map die de website serveert, en zijn niet publiek te bekijken; alleen de trainer kan ze openen. Geen enkele website kan absolute veiligheid garanderen; meld een vermoeden van misbruik daarom direct via',
                 )}{' '}
                 <PlaceholderNotice value={site.email} />.
               </p>
