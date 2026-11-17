@@ -1,26 +1,40 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 
+import { splitLang, useLang } from '../../i18n/core'
 import { site } from '../../site'
+import { applyHead } from '../lib/seo'
 
-function setMeta(attribute: 'name' | 'property', key: string, content: string) {
-  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
-  if (!tag) {
-    tag = document.createElement('meta')
-    tag.setAttribute(attribute, key)
-    document.head.appendChild(tag)
-  }
-  tag.setAttribute('content', content)
+export type HeadEntry = {
+  title: string
+  description?: string
+  /** Pad zonder taalvoorvoegsel. */
+  rest: string
+}
+
+/**
+ * De laatst gezette head-gegevens. Bij het prerenderen leest het bouwscript
+ * deze waarde direct na het renderen uit; in de browser blijft het ongebruikt.
+ */
+export const headStore: { current: HeadEntry | null } = { current: null }
+
+/** Leest de head-gegevens zonder dat TypeScript de waarde tussentijds versmalt. */
+export function readHead(): HeadEntry | null {
+  return headStore.current
 }
 
 export function PageMeta({ title, description }: { title: string; description?: string }) {
+  const { pathname } = useLocation()
+  const lang = useLang()
+  const { rest } = splitLang(pathname)
+  const fullTitle = `${title} · Tennisschool ${site.name}`
+
+  headStore.current = { title: fullTitle, description, rest }
+
   useEffect(() => {
-    document.title = `${title} · Tennisschool ${site.name}`
-    if (description) {
-      setMeta('name', 'description', description)
-      setMeta('property', 'og:description', description)
-    }
-    setMeta('property', 'og:title', document.title)
-  }, [title, description])
+    applyHead({ title: fullTitle, description, rest, lang })
+    document.documentElement.lang = lang
+  }, [fullTitle, description, rest, lang])
 
   return null
 }

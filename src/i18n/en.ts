@@ -473,6 +473,7 @@ const en: Record<string, string> = {
   'het aanbod': 'the offer',
   Gegevens: 'Details',
   Deelnemers: 'Participants',
+  'Taal: {language}': 'Language: {language}',
   'Kies een training uit het aanbod.': 'Choose a training from the offer.',
   'Kies een gewenste startdatum in de agenda.': 'Choose a preferred start date in the calendar.',
   'Kies een voorkeursmoment of "Geen voorkeur".': 'Choose a preferred time or “No preference”.',

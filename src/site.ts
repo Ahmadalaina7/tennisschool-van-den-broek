@@ -7,6 +7,12 @@
 export const site = {
   /** Naam van de tennisschool; "Tennisschool" staat al als label boven de naam. */
   name: 'R.W. van den Broek',
+  /**
+   * Het adres waarop de site live staat, zonder slash aan het eind. Hierop
+   * baseren we canonical-URL's, de sitemap en og:url. De www-variant wordt in
+   * .htaccess naar dit adres doorverwezen.
+   */
+  url: 'https://tennisschoolvandenbroek.nl',
   /** Hoe de trainer zich positioneert. */
   role: 'Zelfstandig tennistrainer',
   /** Werkgebied: de school heeft geen vaste trainingslocatie, de klant kiest de baan. */

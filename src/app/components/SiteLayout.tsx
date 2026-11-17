@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Phone } from 'lucide-react'
 
-import { LANGS, localizePath, splitLang, useLang, useT } from '../../i18n/core'
+import { splitLang, useLang, useT } from '../../i18n/core'
 import { Link } from '../../i18n/router'
 import { site, telHref, whatsappHref } from '../../site'
 import { LevelLift } from './LevelLift'
@@ -16,24 +16,15 @@ function useScrollReset(rest: string) {
   }, [rest])
 }
 
-/** Zet de taal van het document en de hreflang-verwijzingen voor zoekmachines. */
-function useDocumentLanguage(rest: string) {
+/**
+ * Zet de taal van het document. De hreflang- en canonical-links beheert
+ * PageMeta, zodat elke pagina ze meteen goed zet.
+ */
+function useDocumentLanguage() {
   const lang = useLang()
   useEffect(() => {
     document.documentElement.lang = lang
-    document.querySelectorAll('link[data-lang-alt]').forEach((node) => node.remove())
-    const origin = window.location.origin
-    const add = (code: string, path: string) => {
-      const link = document.createElement('link')
-      link.rel = 'alternate'
-      link.hreflang = code
-      link.href = `${origin}${path}`
-      link.dataset.langAlt = 'true'
-      document.head.appendChild(link)
-    }
-    for (const item of LANGS) add(item.code, localizePath(rest, item.code))
-    add('x-default', rest)
-  }, [lang, rest])
+  }, [lang])
 }
 
 /**
@@ -77,7 +68,7 @@ export function SiteLayout({ children }: { children?: ReactNode }) {
   const { rest } = splitLang(pathname)
   const t = useT()
   useScrollReset(rest)
-  useDocumentLanguage(rest)
+  useDocumentLanguage()
 
   return (
     <div className="flex min-h-dvh flex-col pb-[84px] sm:pb-0">

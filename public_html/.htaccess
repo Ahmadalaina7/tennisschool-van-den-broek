@@ -12,6 +12,13 @@ AddType image/jpeg .jpeg
 AddType image/png .png
 AddType image/webp .webp
 
+# Zonder dit zoekt Apache bij /aanbod naar aanbod.* en pakt hij per ongeluk
+# aanbod.html voor een pad dat niet bestaat.
+Options -MultiViews
+
+# Onbekende paden geven een echte 404 met onze eigen pagina.
+ErrorDocument 404 /404.html
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
@@ -31,6 +38,12 @@ AddType image/webp .webp
   RewriteEngine On
   RewriteBase /
 
+  # Eén adres voor de hele site: https zonder www. De canonical-URL's en de
+  # sitemap gaan ook van dit adres uit.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://tennisschoolvandenbroek.nl%{REQUEST_URI} [R=301,L]
+
   # Bestaande bestanden en mappen gewoon serveren.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -40,15 +53,27 @@ AddType image/webp .webp
   # met rust zodat de server zelf 404 geeft in plaats van de homepage.
   RewriteRule ^api/ - [L]
 
-  # Alle andere paden zijn React-routerroutes: index.html serveren, anders
-  # geeft een verversing op /aanbod een 404. Relatief, zodat dit ook klopt als
-  # de site via /public_html/ bereikt wordt in plaats van als document root.
-  RewriteRule . index.html [L]
+  # De vaste pagina's staan als echt HTML-bestand klaar: /aanbod -> aanbod.html,
+  # /en/aanbod -> en/aanbod.html. Zo staat de volledige inhoud met titel en
+  # meta description al in de bron, zonder JavaScript.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # Pagina's die pas in de browser worden opgebouwd: de detailpagina van een
+  # training, het beheer en het visitekaartje.
+  RewriteRule ^(en/|de/)?aanbod/[^/]+/?$ index.html [L]
+  RewriteRule ^(en/|de/)?beheer(/.*)?$ index.html [L]
+  RewriteRule ^visitekaartje/?$ index.html [L]
+
+  # Al het andere bestaat niet. Status 404, met de eigen foutpagina.
+  RewriteRule ^ - [L,R=404]
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "index\.html$">
-    Header set Cache-Control "no-store, must-revalidate"
+  # De HTML wordt bij elke navigatie opnieuw gecontroleerd, zodat een nieuwe
+  # build meteen zichtbaar is, maar hoeft niet elke keer gedownload te worden.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"

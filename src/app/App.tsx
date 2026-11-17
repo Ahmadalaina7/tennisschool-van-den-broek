@@ -70,11 +70,10 @@ function siteGroup(lang: Lang) {
   )
 }
 
-export function App() {
+/** De volledige routetabel, zonder router eromheen: ook bruikbaar bij het prerenderen. */
+export function AppRoutes() {
   return (
-    <QueryClientProvider client={client}>
-      <BrowserRouter>
-        <Routes>
+    <Routes>
           <Route path="/visitekaartje" element={<Visitekaartje />} />
 
           <Route path="/beheer" element={<AdminGate />}>
@@ -86,8 +85,16 @@ export function App() {
             <Route path="trainers" element={<AdminCoaches />} />
           </Route>
 
-          {(['nl', 'en', 'de'] as Lang[]).map((lang) => siteGroup(lang))}
-        </Routes>
+      {(['nl', 'en', 'de'] as Lang[]).map((lang) => siteGroup(lang))}
+    </Routes>
+  )
+}
+
+export function App() {
+  return (
+    <QueryClientProvider client={client}>
+      <BrowserRouter>
+        <AppRoutes />
       </BrowserRouter>
     </QueryClientProvider>
   )
