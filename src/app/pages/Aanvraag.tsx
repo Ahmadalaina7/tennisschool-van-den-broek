@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { Link } from '../../i18n/router'
-import { useHref, useT } from '../../i18n/core'
+import { useHref, useLang, useT } from '../../i18n/core'
 import {
   AlertCircle,
   ArrowLeft,
@@ -17,7 +17,7 @@ import {
   Trash2,
 } from 'lucide-react'
 
-import type { Participant, Programme, RequestInput } from '../../shared/types'
+import type { ConfirmationEmail, Participant, Programme, RequestInput } from '../../shared/types'
 import { AUDIENCE_LABELS, COURT_LABELS, FORMAT_LABELS, LEVEL_LABELS } from '../../shared/types'
 import type { Errors } from '../../shared/validation'
 import {
@@ -79,6 +79,7 @@ type Receipt = {
   preferredDate: string | null
   preferredSlot: string | null
   contactEmail: string
+  confirmationEmail: ConfirmationEmail
 }
 
 function StepChoices({
@@ -312,6 +313,7 @@ function PeopleStep({
 
 export function Aanvraag() {
   const t = useT()
+  const lang = useLang()
   const href = useHref()
   const [params] = useSearchParams()
   const content = usePublicContent()
@@ -405,7 +407,7 @@ export function Aanvraag() {
     setSending(true)
     setServerError(null)
     try {
-      const response = await submitRequest(form)
+      const response = await submitRequest({ ...form, locale: lang })
       setReceipt(response.request)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (error) {
@@ -446,9 +448,14 @@ export function Aanvraag() {
           </h1>
           <p className="mt-3 max-w-[54ch] text-[14.5px] leading-relaxed text-muted">
             {t(site.responsePromise)}{' '}
-            {t(
-              'Er is geen automatische bevestigingsmail verstuurd; bewaar het nummer hieronder, dan kun je er altijd naar verwijzen.',
-            )}
+            {receipt.confirmationEmail === 'sent'
+              ? t(
+                  'Je krijgt een bevestiging per e-mail op {email}. Bewaar het nummer hieronder, dan kun je er altijd naar verwijzen.',
+                  { email: receipt.contactEmail },
+                )
+              : t(
+                  'Er is geen automatische bevestigingsmail verstuurd; bewaar het nummer hieronder, dan kun je er altijd naar verwijzen.',
+                )}
           </p>
 
           <div className="mt-7 rounded-card border border-line bg-surface p-5 sm:p-6">

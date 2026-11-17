@@ -94,6 +94,9 @@ een “geen toegang”-scherm. Publieke pagina's en formulieren blijven werken.
    lokaal met een echt account te testen; kopieer de development-variabelen naar
    `.dev.vars`).
 3. Zet `ADMIN_EMAILS`/`ADMIN_SUBS` in de omgeving van de site.
+4. Maak een Resend-account, verifieer het domein `tennisschoolvandenbroek.nl` en
+   zet `RESEND_API_KEY` als secret. Met `MAIL_FROM` kies je desgewenst een andere
+   afzender dan `bevestiging@tennisschoolvandenbroek.nl`.
 4. `npm run build`, daarna `sites_deploy` met `deploy.json`.
 
 Deploy injecteert `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` en `APP_ORIGIN` en
@@ -133,8 +136,10 @@ formulieren en `/beheer` werken op Plesk niet: die hebben de Worker nodig.
 5. De server valideert opnieuw, weigert cross-origin posts, honeypot-spam en
    dubbele aanvragen binnen 24 uur, en begrenst herhaald posten (6 per 10 minuten
    per adres). De bevestiging toont het referentienummer (`PL-…` proefles,
-   `IN-…` inschrijving). Er wordt **geen** e-mail verstuurd: de app zegt alleen
-   dat de aanvraag is ontvangen.
+   `IN-…` inschrijving) en stuurt, als `RESEND_API_KEY` is gezet, een
+   bevestigingsmail in de taal van het formulier (NL, EN of DE). Zonder sleutel
+   wordt er niets verstuurd en zegt het scherm dat er geen mail is verstuurd,
+   zodat de site nooit iets belooft wat niet gebeurt.
 
 In `/beheer/aanvragen` filter je op status, soort, zoekterm en datum, en werk je
 per aanvraag de status bij (nieuw → in behandeling → bevestigd/afgewezen/
@@ -165,8 +170,9 @@ geannuleerd) met een interne notitie. Elke statuswijziging wordt in
   `Cache-Control: private, no-store`.
 - Formulieren zijn openbaar (geen account nodig) maar alleen vanaf deze site te
   versturen.
-- Er is geen e-mail-, betaal- of nieuwsbriefkoppeling: die zijn niet
-  geconfigureerd en worden dus ook niet gesuggereerd.
+- De bevestigingsmail loopt via Resend en bevat alleen het e-mailadres van de
+  contactpersoon en de gegevens van die aanvraag. Er is geen betaal- of
+  nieuwsbriefkoppeling.
 
 ## Getest
 

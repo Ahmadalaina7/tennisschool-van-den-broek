@@ -8,6 +8,11 @@
 ADMIN_SUBS=dev-user
 ADMIN_EMAILS=
 
+# Bevestigingsmail na een aanvraag (Resend). Laat leeg om niets te versturen;
+# de bevestiging op het scherm zegt dan dat er geen mail is verstuurd.
+RESEND_API_KEY=
+MAIL_FROM=
+
 FREEBUFF_CLIENT_ID=
 FREEBUFF_ISSUER=https://freebuff.com/oidc
 APP_ORIGIN=http://localhost:5180

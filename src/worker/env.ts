@@ -19,6 +19,13 @@ export interface Env {
    * ADMIN_EMAILS en is de stabiele manier om beheerders toe te laten.
    */
   ADMIN_SUBS?: string
+  /**
+   * API-sleutel van Resend voor de bevestigingsmail na een aanvraag. Zonder
+   * sleutel wordt er niets verstuurd en zegt de bevestiging dat op het scherm.
+   */
+  RESEND_API_KEY?: string
+  /** Afzender van de bevestigingsmail; standaard bevestiging@tennisschoolvandenbroek.nl. */
+  MAIL_FROM?: string
 }
 
 export type Variables = {

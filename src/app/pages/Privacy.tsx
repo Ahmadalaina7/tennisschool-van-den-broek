@@ -114,7 +114,7 @@ export function Privacy() {
             <Section id="delen" title={t('Met wie we ze delen')}>
               <p>
                 {t(
-                  'We verkopen geen gegevens en delen ze niet voor marketing. Twee dienstverleners zijn wel nodig om de site te laten werken:',
+                  'We verkopen geen gegevens en delen ze niet voor marketing. Drie dienstverleners zijn wel nodig om de site te laten werken:',
                 )}
               </p>
               <ul className="space-y-2 pl-5">
@@ -128,6 +128,12 @@ export function Privacy() {
                   <strong>{t('Inloggen:')}</strong>{' '}
                   {t(
                     'medewerkers loggen in met Sign in with Freebuff. Daarbij wisselt de site een sessiecookie uit met Freebuff; de wachtwoorden van medewerkers komen nooit bij de school terecht.',
+                  )}
+                </li>
+                <li className="list-disc">
+                  <strong>{t('E-mail:')}</strong>{' '}
+                  {t(
+                    'de bevestigingsmail versturen we via Resend. Die partij krijgt je e-mailadres en de gegevens die in die bevestiging staan: aanvraagnummer, training, deelnemers, baan en voorkeursdag.',
                   )}
                 </li>
               </ul>

@@ -139,8 +139,13 @@ export interface AdminOverview {
   latestMessages: ContactMessage[]
 }
 
+/** Uitkomst van de bevestigingsmail die na een aanvraag wordt verstuurd. */
+export type ConfirmationEmail = 'sent' | 'unavailable' | 'failed'
+
 export interface RequestInput {
   type: RequestType
+  /** Taal van de bezoeker; bepaalt de taal van de bevestigingsmail. */
+  locale?: 'nl' | 'en' | 'de'
   programmeId: string | null
   participants: ParticipantInput[]
   /** Waar de klant wil trainen: vrije tekst, mag leeg blijven. */

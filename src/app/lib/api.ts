@@ -4,6 +4,7 @@ import type {
   AdminOverview,
   AuthStatus,
   Coach,
+  ConfirmationEmail,
   ContactMessage,
   CourtType,
   LessonRequest,
@@ -230,6 +231,7 @@ export async function submitRequest(input: RequestInput) {
       preferredDate: string | null
       preferredSlot: string | null
       contactEmail: string
+      confirmationEmail: ConfirmationEmail
     }
   }>('/public/requests', { method: 'POST', json: input })
 }

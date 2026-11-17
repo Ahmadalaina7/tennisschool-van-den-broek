@@ -3,6 +3,7 @@ import { Hono } from 'hono'
 
 import { clean, validateMessage, validateRequest } from '../../shared/validation'
 import { appOrigin } from '../auth'
+import { normalizeLocale, sendRequestConfirmation } from '../mail'
 import { firstOf, id, listAll, mapCoach, mapLocation, mapMessage, mapProgramme, mapRequest, now, reference } from '../db'
 import type { AppContext } from '../env'
 
@@ -102,6 +103,7 @@ publicRoutes.post('/requests', async (c) => {
     isGuardian: boolean
     privacyAccepted: boolean
     website: string
+    locale: string
   }>(c.req.raw)
 
   if (!body) return c.json({ error: 'invalid_body', message: 'Het formulier kon niet worden gelezen. Probeer het opnieuw.' }, 400)
@@ -216,6 +218,23 @@ publicRoutes.post('/requests', async (c) => {
     .run()
 
   const request = mapRequest(created)
+
+  // De bevestiging gaat direct mee; mislukt de mail, dan blijft de aanvraag
+  // gewoon staan en zegt het scherm eerlijk dat er geen mail is verstuurd.
+  const confirmationEmail = await sendRequestConfirmation(c.env, {
+    reference: request.reference,
+    type: request.type,
+    programmeTitle: request.programmeTitle,
+    participants: request.participants,
+    locationName: request.locationName,
+    courtType: request.courtType,
+    preferredDate: request.preferredDate,
+    preferredSlot: request.preferredSlot,
+    contactName: request.contactName,
+    contactEmail: request.contactEmail,
+    locale: normalizeLocale(body.locale),
+  })
+
   c.header('Cache-Control', 'no-store')
   return c.json(
     {
@@ -231,6 +250,7 @@ publicRoutes.post('/requests', async (c) => {
         preferredDate: request.preferredDate,
         preferredSlot: request.preferredSlot,
         contactEmail: request.contactEmail,
+        confirmationEmail,
       },
     },
     201,
