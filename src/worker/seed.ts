@@ -11,7 +11,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-17-tenniskids-3'
+const SEED_VERSION = 'live-2026-11-17-plan'
 
 async function seedProgrammes(db: D1Database) {
   const stamp = Date.now()
@@ -114,6 +114,13 @@ export async function seedContent(db: D1Database) {
   await seedProgrammes(db)
   await seedCoaches(db)
   await seedLocations(db)
+  const trainer = COACHES[0]
+  if (trainer?.bio) {
+    await db
+      .prepare('UPDATE coaches SET bio = ?, updated_at = ? WHERE name = ? AND (bio IS NULL OR bio = \'\')')
+      .bind(trainer.bio, Date.now(), trainer.name)
+      .run()
+  }
 
   await db
     .prepare('INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value')

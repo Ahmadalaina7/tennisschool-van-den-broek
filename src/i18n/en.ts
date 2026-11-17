@@ -40,6 +40,8 @@ const en: Record<string, string> = {
   'Tennisschool {name}': 'Tennis school {name}',
   'Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Private training on the court you choose. Also in a group, as a duo or clinic, and for schools and companies.',
+  'Privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Private training in Vlissingen and on the Zeeland coast, on the court you choose. Also in a group, as a duo or clinic, and for schools and companies.',
   'Training op de baan die jij kiest': 'Training on the court you choose',
   'Training tijdens je vakantie.': 'Training during your holiday.',
   'Private tennis training during your stay. You choose the court.':
@@ -498,6 +500,10 @@ const en: Record<string, string> = {
     'Answers about tennis training, enrolling, levels, details and how requests are handled.',
   'Tennisschool {name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Tennis school {name}: private training on the court you choose, also during your holiday in the Netherlands. Also in a group, as a duo or clinic, and for schools and companies.',
+  'Tennisschool {name}: privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook tijdens je vakantie. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Tennis school {name}: private training in Vlissingen and on the Zeeland coast, on the court you choose. Also during your holiday. Also in a group, as a duo or clinic, and for schools and companies.',
+  'Zelfstandig tennistrainer in Vlissingen. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven. Jij kiest de baan in Zeeland; de trainer reserveert hem.':
+    'Independent tennis coach in Vlissingen. Gives private training, groups, duo and clinics, and training for schools and companies. You choose the court in Zeeland; the coach books it.',
 }
 
 export default en

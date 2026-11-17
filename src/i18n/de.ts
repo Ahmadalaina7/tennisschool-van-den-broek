@@ -40,6 +40,8 @@ const de: Record<string, string> = {
   'Tennisschool {name}': 'Tennisschule {name}',
   'Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Privé-Training auf dem Platz, den du wählst. Auch in der Gruppe, als Duo oder Clinic, und für Schulen und Firmen.',
+  'Privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Privattraining in Vlissingen und an der zeeländischen Küste, auf dem Platz, den du wählst. Auch in der Gruppe, als Duo oder Clinic, und für Schulen und Firmen.',
   'Training op de baan die jij kiest': 'Training auf dem Platz, den du wählst',
   'Training tijdens je vakantie.': 'Training während deines Urlaubs.',
   'Private tennis training during your stay. You choose the court.':
@@ -498,6 +500,10 @@ const de: Record<string, string> = {
     'Antworten zu Tennistraining, Anmeldung, Niveaus, Daten und der Bearbeitung von Anfragen.',
   'Tennisschool {name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Tennisschule {name}: Privattraining auf dem Platz, den du wählst, auch während deines Urlaubs in den Niederlanden. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
+  'Tennisschool {name}: privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook tijdens je vakantie. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Tennisschule {name}: Privattraining in Vlissingen und an der zeeländischen Küste, auf dem Platz, den du wählst. Auch während des Urlaubs. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
+  'Zelfstandig tennistrainer in Vlissingen. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven. Jij kiest de baan in Zeeland; de trainer reserveert hem.':
+    'Selbstständiger Tennistrainer in Vlissingen. Gibt Privattraining, Gruppen, Duo und Clinics sowie Training für Schulen und Firmen. Du wählst den Platz in Zeeland; der Trainer reserviert ihn.',
 }
 
 export default de

@@ -10,15 +10,15 @@ type ProgrammeText = { title: string; summary: string; description: string }
 const EN: Record<string, ProgrammeText> = {
   tenniskids: {
     title: 'Tennis kids',
-    summary: 'Children of around 6 to 12 years learn tennis through play, in small groups.',
+    summary: 'A first introduction for children of about 6 to 12.',
     description:
-      'Children learn tennis through play: ball feel, coordination and the first strokes, with fun on the court as the starting point. Grouping is by age and level. Your own racket is not needed at first.',
+      'A playful first meeting with tennis: ball feel, coordination and the first strokes. For children who have not started yet, or have only just begun. Groups are set by age. Your own racket is not needed at first.',
   },
   jeugdgroepen: {
     title: 'Youth training',
-    summary: 'Group of 2 to 4 for young players who want to grow further.',
+    summary: 'The next step for juniors who already rally, in a group of 2 to 4.',
     description:
-      'Children learn the basics of tennis in a fixed group of 2 to 4, grouped by age and playing level. Every training starts with what you can already do: grip, footwork, balance and control, and then playing points. Your own racket is not needed at first.',
+      'For young players who already have the basics and want to go further. In a fixed group of 2 to 4 you work on grip, footwork, balance and points, grouped by playing level.',
   },
   volwassenengroepen: {
     title: 'Adult groups',
@@ -34,42 +34,42 @@ const EN: Record<string, ProgrammeText> = {
   },
   duo: {
     title: 'Duo training',
-    summary: 'The two of you working on your game.',
+    summary: 'Exactly two players: friends, a doubles pair, or parent and child.',
     description:
       'For two players who want to train together: friends, a doubles pair or parent and child. The coach adapts pace and content to you both and books the court you choose.',
   },
   clinic: {
     title: 'Clinic on request',
-    summary: 'A training around one theme, for your own group.',
+    summary: 'One theme for players or friends, such as the serve or doubles.',
     description:
-      'For example serve, net play or doubles. For teams, friends or colleagues: the coach agrees content, level and duration with you in advance, so everyone leaves the court with the same idea.',
+      'For example serve, net play or doubles. For players and friends: the coach agrees content, level and duration in advance, so everyone leaves the court with the same idea.',
   },
   scholen: {
     title: 'Schools',
     summary: 'Tennis at school, during or after school hours.',
     description:
-      'The coach comes to the school or plans the training on a nearby court. Group size, age and time are agreed with the school.',
+      'The coach comes to the school or plans the training on a nearby court. The coach agrees group size, age and time with the school.',
   },
   bedrijven: {
     title: 'Company outing',
-    summary: 'The coach arranges a tennis outing for your team.',
+    summary: 'A tennis outing for colleagues. The coach arranges the court and the training.',
     description:
-      'A clinic or a series of sessions for colleagues. The coach agrees level and duration, books the court and gives the training.',
+      'For a team, a department or a client. The coach agrees level and duration, books the court and gives the training.',
   },
 }
 
 const DE: Record<string, ProgrammeText> = {
   tenniskids: {
     title: 'Tennis-Kids',
-    summary: 'Kinder von etwa 6 bis 12 Jahren lernen Tennis spielerisch, in kleinen Gruppen.',
+    summary: 'Erste Begegnung für Kinder von etwa 6 bis 12 Jahren.',
     description:
-      'Kinder lernen Tennis spielerisch: Ballgefühl, Koordination und die ersten Schläge, mit Spaß auf dem Platz als Ausgangspunkt. Die Einteilung erfolgt nach Alter und Niveau. Ein eigener Schläger ist am Anfang nicht nötig.',
+      'Spielerisch Tennis kennenlernen: Ballgefühl, Koordination und die ersten Schläge. Für Kinder, die noch nicht oder gerade erst anfangen. Die Einteilung erfolgt nach Alter. Ein eigener Schläger ist am Anfang nicht nötig.',
   },
   jeugdgroepen: {
     title: 'Jugendtraining',
-    summary: 'Gruppe von 2 bis 4 für Jugendspieler, die weiter wachsen wollen.',
+    summary: 'Der nächste Schritt für Jugendliche, die schon schlagen, in einer Gruppe von 2 bis 4.',
     description:
-      'Kinder lernen die Grundlagen des Tennis in einer festen Gruppe von 2 bis 4, eingeteilt nach Alter und Spielniveau. Jede Training beginnt bei dem, was du schon kannst: Griff, Beinarbeit, Balance und Kontrolle, danach Punkte spielen. Ein eigener Schläger ist am Anfang nicht nötig.',
+      'Für Jugendspieler, die die Grundlage schon haben und weiterwollen. In einer festen Gruppe von 2 bis 4 arbeitest du an Griff, Beinarbeit, Balance und Punkten, eingeteilt nach Spielniveau.',
   },
   volwassenengroepen: {
     title: 'Erwachsenengruppen',
@@ -85,27 +85,27 @@ const DE: Record<string, ProgrammeText> = {
   },
   duo: {
     title: 'Duo-Training',
-    summary: 'Zu zweit an eurem Spiel arbeiten.',
+    summary: 'Genau zwei Spieler: Freunde, ein Doppelpaar oder Eltern und Kind.',
     description:
       'Für zwei Spieler, die zusammen trainieren wollen: Freunde, ein Doppelpaar oder Eltern und Kind. Der Trainer stimmt Tempo und Inhalt auf euch ab und bucht den Platz, den ihr wählt.',
   },
   clinic: {
     title: 'Clinic nach Maß',
-    summary: 'Eine Einheit rund um ein Thema, für eure eigene Gruppe.',
+    summary: 'Ein Thema für Spieler oder Freunde, zum Beispiel Aufschlag oder Doppel.',
     description:
-      'Zum Beispiel Aufschlag, Netzspiel oder Doppel. Für Teams, Freunde oder Kollegen: Der Trainer stimmt Inhalt, Niveau und Dauer vorab mit euch ab, damit alle mit derselben Idee vom Platz gehen.',
+      'Zum Beispiel Aufschlag, Netzspiel oder Doppel. Für Spieler und Freunde: der Trainer stimmt Inhalt, Niveau und Dauer vorab ab, damit alle mit derselben Idee vom Platz gehen.',
   },
   scholen: {
     title: 'Schulen',
     summary: 'Tennis in der Schule, während oder nach der Schulzeit.',
     description:
-      'Der Trainer kommt zur Schule oder plant die Training auf einem Platz in der Nähe. Gruppengröße, Alter und Uhrzeit stimmt er mit der Schule ab.',
+      'Der Trainer kommt zur Schule oder plant das Training auf einem Platz in der Nähe. Gruppengröße, Alter und Uhrzeit stimmt der Trainer mit der Schule ab.',
   },
   bedrijven: {
     title: 'Firmenausflug',
-    summary: 'Der Trainer organisiert einen Tennisausflug für dein Team.',
+    summary: 'Ein Tennisausflug für Kollegen. Der Trainer regelt Platz und Training.',
     description:
-      'Eine Clinic oder eine Reihe Trainings für Kollegen. Der Trainer stimmt Niveau und Dauer ab, reserviert den Platz und gibt die Training.',
+      'Für ein Team, eine Abteilung oder eine Geschäftsbeziehung. Der Trainer stimmt Niveau und Dauer ab, reserviert den Platz und gibt das Training.',
   },
 }
 

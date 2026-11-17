@@ -137,7 +137,7 @@ function HeroCopy() {
       </h1>
 
       <p className="mt-4 max-w-[54ch] text-[15.5px] leading-[1.7] text-muted sm:text-[16.5px]">
-        {t('Privétraining op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.')}
+        {t('Privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.')}
       </p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -164,7 +164,7 @@ export function Home() {
       <PageMeta
         title={t(site.slogan)}
         description={t(
-          'Tennisschool {name}: privétraining op de baan die jij kiest, ook tijdens je vakantie in Nederland. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.',
+          'Tennisschool {name}: privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook tijdens je vakantie. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.',
           { name: site.name },
         )}
       />
@@ -226,9 +226,8 @@ export function Home() {
                 {t('Eén training of een paar dagen achter elkaar, privé of als duo. De trainer reserveert de baan aan de Zeeuwse kust. Jij komt spelen.')}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
-                  {t('Plan je training')}
-                  <ArrowRight className="size-4" aria-hidden />
+                <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
+                  {t('Plan je privétraining')}
                 </Link>
                 <a
                   href={whatsappHref('Hello, I would like tennis training during my stay in the Netherlands.')}
@@ -336,44 +335,6 @@ export function Home() {
             {t('Het aanbod wordt hier binnenkort geplaatst. Neem intussen contact op om de mogelijkheden te bespreken.')}
           </p>
         ) : null}
-      </section>
-
-      <section className="container-page mt-20 sm:mt-24" aria-labelledby="bedrijf-titel">
-        <div className="grid gap-8 overflow-hidden rounded-2xl border border-line border-l-[3px] border-l-[#ff8a05] bg-surface px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-faint">{t('Voor bedrijven')}</p>
-            <h2
-              id="bedrijf-titel"
-              className="mt-3 max-w-[16ch] font-display text-[clamp(1.8rem,3.4vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.04em]"
-            >
-              {t('Een tennisuitje, door de trainer geregeld.')}
-            </h2>
-            <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.7] text-muted">
-              {t('Voor een team, een afdeling of een relatie. Clinic of een reeks trainingen. De trainer stemt niveau en duur af, reserveert de baan en geeft de training.')}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to="/aanvragen?type=proefles&programme=bedrijven" className={buttonClass('primary', 'lg', 'w-full justify-center sm:w-auto')}>
-                {t('Plan het uitje')}
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <Link to="/contact" className={buttonClass('secondary', 'lg', 'w-full justify-center sm:w-auto')}>
-                {t('Stuur een bericht')}
-              </Link>
-            </div>
-          </div>
-          <ul className="grid gap-3">
-            {[
-              ['De baan', 'De trainer reserveert de baan die bij de groep past.'],
-              ['Het programma', 'Niveau en duur worden vooraf afgestemd.'],
-              ['De vorm', 'Een clinic op één dag, of een reeks trainingen.'],
-            ].map(([title, body]) => (
-              <li key={title} className="rounded-xl border border-line bg-paper px-4 py-3.5">
-                <p className="text-[14.5px] font-semibold tracking-[-0.02em]">{t(title)}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{t(body)}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <section className="container-page mt-20 sm:mt-24" aria-labelledby="zonder-titel">

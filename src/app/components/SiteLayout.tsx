@@ -39,7 +39,7 @@ function MobileCta({ rest }: { rest: string }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
       <div className="mx-auto flex max-w-[520px] items-center gap-2">
-        <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'flex-1')}>
+        <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'md', 'flex-1')}>
           {t('Plan je training')}
         </Link>
         <a

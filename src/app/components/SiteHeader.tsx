@@ -87,7 +87,7 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher className="mr-0.5" />
-          <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
+          <Link to="/aanvragen?type=proefles&programme=priveles" className={buttonClass('primary', 'md', 'max-sm:hidden')}>
             {t('Plan je training')}
             <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -153,7 +153,7 @@ export function SiteHeader() {
 
             <div className="mt-8 space-y-3">
               <Link
-                to="/aanvragen?type=proefles"
+                to="/aanvragen?type=proefles&programme=priveles"
                 onClick={() => setOpen(false)}
                 className={buttonClass('primary', 'lg', 'w-full')}
               >

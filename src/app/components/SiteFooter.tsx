@@ -18,7 +18,7 @@ export function SiteFooter() {
             {t(site.role)}. {t(site.promise)}
           </p>
           <Link
-            to="/aanvragen?type=proefles"
+            to="/aanvragen?type=proefles&programme=priveles"
             className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gold/50 px-4 py-2 text-[13px] font-medium text-paper transition-colors duration-150 hover:border-gold hover:text-ball"
           >
             {t('Plan je training')}
