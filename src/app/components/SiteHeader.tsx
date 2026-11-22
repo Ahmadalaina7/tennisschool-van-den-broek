@@ -57,7 +57,7 @@ export function SiteHeader() {
     <header
       className={cx(
         'sticky top-0 z-40 border-b transition-[border-color,background-color] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        scrolled ? 'border-line bg-paper/95' : 'border-transparent bg-paper',
+        scrolled ? 'border-line bg-paper/90 backdrop-blur-md' : 'border-transparent bg-paper/80 backdrop-blur-md',
       )}
     >
       <span
@@ -75,8 +75,8 @@ export function SiteHeader() {
               to={item.href}
               className={({ isActive }) =>
                 cx(
-                  'border-b-2 py-2 text-[13.5px] font-extrabold tracking-[-0.01em] normal-case transition-colors duration-150',
-                  isActive ? 'border-orange text-court' : 'border-transparent text-court hover:text-court',
+                  'border-b py-2 text-[13px] font-medium tracking-[0.04em] transition-colors duration-150',
+                  isActive ? 'border-orange text-court' : 'border-transparent text-ink-soft hover:text-court',
                 )
               }
             >

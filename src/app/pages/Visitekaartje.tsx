@@ -56,7 +56,7 @@ export function Visitekaartje() {
               <br />
               {site.postalCity}
             </p>
-            <p className="mt-[1.4mm] text-[#0a2a1d]/70">{site.region}</p>
+            <p className="mt-[1.4mm] text-[#0a2a1d]/70">{site.places}</p>
           </div>
         </article>
       </div>

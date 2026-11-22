@@ -37,8 +37,8 @@ export function OverOns() {
       <section className="container-page pt-12 sm:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <h1 className="font-display text-[clamp(2.2rem,5.4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
-              <span className="text-clay">R.W.</span> van den Broek
+            <h1 className="font-display text-[clamp(2.2rem,5.4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-court">
+              R.W. van den Broek
             </h1>
             <p className="mt-4 text-[clamp(1.15rem,2.4vw,1.4rem)] font-medium leading-snug tracking-[-0.02em] text-ink-soft">
               {t(site.slogan)}
@@ -65,7 +65,7 @@ export function OverOns() {
               </p>
               <p className="prose-copy">
                 {t(
-                  'Je schrijft je in voor een training, spreekt het tarief met de trainer af en staat daarna gewoon op de baan. De trainer boekt die baan; daar hoef je zelf niets voor te regelen.',
+                  'Je plant een training en spreekt het tarief met de trainer af. Daarna sta je op de baan. De trainer boekt die baan.',
                 )}
               </p>
               <p className="prose-copy">
@@ -166,7 +166,7 @@ export function OverOns() {
             </p>
           ) : (
             <p className="mt-3 text-[14.5px] leading-[1.7] text-muted">
-              {t('Wie er nu voor de groep staat, met rol en achtergrond zoals de school die heeft aangeleverd.')}
+              {t('De trainer die de training geeft.')}
             </p>
           )}
         </div>
@@ -214,7 +214,7 @@ export function OverOns() {
           <h2 className="text-[clamp(1.5rem,2.8vw,2rem)] font-semibold tracking-[-0.035em]">{t('Klaar om te beginnen?')}</h2>
           <p className="mt-2 max-w-[54ch] text-[14px] leading-[1.7] text-muted">
             {t(
-              'Je plant een training of schrijft je meteen in voor een reeks. Je geeft een voorkeursdag door; de trainer bevestigt het moment.',
+              'Je geeft een voorkeursdag door. De trainer bevestigt het moment en het tarief.',
             )}
           </p>
           <Link to="/aanvragen?type=proefles" className={buttonClass('primary', 'md', 'mt-5')}>

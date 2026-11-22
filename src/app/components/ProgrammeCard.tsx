@@ -36,13 +36,19 @@ export function ProgrammeCard({ programme: source }: { programme: Programme }) {
 
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         <div>
-          <span className="block text-[10.5px] uppercase tracking-[0.14em] text-faint">{t('Tarief')}</span>
-          <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
-            <span className="text-[17px] font-semibold tabular tracking-[-0.02em] text-ink">{price ?? t('Op aanvraag')}</span>
-            {price && programme.priceNote ? (
-              <span className="text-[12px] font-normal text-faint">{programme.priceNote}</span>
-            ) : null}
-          </span>
+          {price ? (
+            <>
+              <span className="block text-[10.5px] uppercase tracking-[0.14em] text-faint">{t('Tarief')}</span>
+              <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+                <span className="text-[17px] font-semibold tabular tracking-[-0.02em] text-ink">{price}</span>
+                {programme.priceNote ? (
+                  <span className="text-[12px] font-normal text-faint">{programme.priceNote}</span>
+                ) : null}
+              </span>
+            </>
+          ) : (
+            <span className="text-[13px] font-medium text-court">{t('Bekijk deze training')}</span>
+          )}
           {length ? <span className="mt-1 block text-[12px] text-faint">{length}</span> : null}
         </div>
         <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line text-ink transition-[background-color,border-color,color] duration-150 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">

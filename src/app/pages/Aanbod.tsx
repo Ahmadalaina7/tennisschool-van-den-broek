@@ -113,7 +113,7 @@ export function Aanbod() {
               {t('Privétraining staat bovenaan. Daarnaast tenniskids, jeugdtraining, volwassenengroepen, duo, clinic, scholen en bedrijven. Tarieven en indeling bevestigt de trainer na je aanvraag. De trainer boekt de baan.')}
             </p>
           </div>
-          <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep shadow-soft">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-paper-deep">
             <img
               src="/images/jeugdles.jpg"
               alt={t('Jeugdspelers oefenen samen op de tennisbaan')}
@@ -128,7 +128,7 @@ export function Aanbod() {
       </section>
 
       <section className="container-page mt-10">
-        <div className="rounded-[15px] border border-line bg-surface/70 p-4 shadow-soft sm:p-5">
+        <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
           <div className="flex items-center gap-2 pb-3 text-[12px] text-muted">
             <SlidersHorizontal className="size-3.5" aria-hidden />
             {t('Filter het aanbod')}

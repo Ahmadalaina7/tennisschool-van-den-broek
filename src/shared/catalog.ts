@@ -171,7 +171,7 @@ export const COACHES: CoachSeed[] = [
   {
     name: 'R.W. van den Broek',
     role: 'Tennistrainer en eigenaar',
-    bio: 'Zelfstandig tennistrainer in Vlissingen. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven. Jij kiest de baan in Zeeland; de trainer reserveert hem.',
+    bio: 'Zelfstandig tennistrainer. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven, op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Jij kiest de baan; de trainer reserveert hem.',
     qualifications: null,
     sortOrder: 10,
   },
@@ -179,12 +179,12 @@ export const COACHES: CoachSeed[] = [
 
 export const LOCATIONS: LocationSeed[] = [
   {
-    name: 'Tennisbanen Vlissingen en Oost-Souburg',
-    address: 'Vlissingen en Oost-Souburg',
+    name: 'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis',
+    address: 'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis',
     city: null,
     postcode: null,
     accessNote:
-      'De trainingen worden gegeven op de tennisbanen in Vlissingen en Oost-Souburg. Bij de bevestiging van je training hoor je op welke baan je terechtkomt.',
+      'De training is op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee of Middelharnis. Een andere plaats kan in overleg. Bij de bevestiging hoor je op welke baan je terechtkomt.',
     sortOrder: 10,
   },
 ]

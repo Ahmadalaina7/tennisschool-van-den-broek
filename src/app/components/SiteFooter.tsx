@@ -9,7 +9,7 @@ import { PlaceholderNotice, WhatsAppIcon } from './ui'
 export function SiteFooter() {
   const t = useT()
   return (
-    <footer className="on-dark mt-16 border-t-4 border-orange bg-court-deep text-[#dad7e7]">
+    <footer className="on-dark mt-16 border-t-[3px] border-orange bg-court-deep text-[#f4efe6]">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:gap-10">
         <div className="max-w-sm">
           <Brand tone="light" />

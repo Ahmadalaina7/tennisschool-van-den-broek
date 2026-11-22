@@ -11,9 +11,9 @@
   --color-ink-soft: #24382e;
   --color-muted: #4a5c53;
   --color-faint: #4a5c53;
-  --color-paper: #ffffff;
-  --color-paper-deep: #f4f7f5;
-  --color-surface: #ffffff;
+  --color-paper: #f3f0ea;
+  --color-paper-deep: #e8e4dc;
+  --color-surface: #fffcf8;
   --color-court: #12382a;
   --color-court-deep: #0b241c;
   --color-court-tint: #e7f2ec;
@@ -24,8 +24,8 @@
   --color-orange-2: #ffa13d;
   --color-gold: #ff8a05;
   --color-gold-bright: #ffb767;
-  --color-line: #e5e3ea;
-  --color-line-strong: #d9d6e1;
+  --color-line: #e3ddd3;
+  --color-line-strong: #d2cbc0;
   --color-ball: #ff8a05;
 
   /* Velden en kaarten 15px, knoppen en labels zijn pillen (rounded-full). */
@@ -459,7 +459,7 @@ a:hover > svg.lucide-arrow-up-right {
 .page-glow {
   background-image:
     radial-gradient(circle at 83% 120px, rgb(255 138 5 / 0.16), transparent 280px),
-    linear-gradient(180deg, #fff8f0, #fff 560px);
+    linear-gradient(180deg, #fff6ec, var(--color-paper) 560px);
   background-repeat: no-repeat;
 }
 

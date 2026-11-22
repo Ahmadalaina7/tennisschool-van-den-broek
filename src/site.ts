@@ -15,8 +15,11 @@ export const site = {
   url: 'https://tennisschoolvandenbroek.nl',
   /** Hoe de trainer zich positioneert. */
   role: 'Zelfstandig tennistrainer',
-  /** Werkgebied: de school heeft geen vaste trainingslocatie, de klant kiest de baan. */
-  region: 'Op de baan die jij kiest',
+  /** Plaatsen waar de trainer standaard de baan reserveert. */
+  places: 'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis',
+  /** Werkgebied, inclusief plaatsen daarbuiten. */
+  region:
+    'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg.',
   /** De slogan van de school, op de homepage, in de footer en in de paginatitel. */
   slogan: 'Elke slag met een plan.',
   email: 'vdbroek2026@outlook.com',

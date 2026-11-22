@@ -13,7 +13,7 @@ function options(t: Translate) {
     {
       title: t('Je eigen vereniging'),
       body: t(
-        'Speel je al bij een club of vereniging? Dan kan de training vaak gewoon op de banen waar je lid bent. Geef de naam en de plaats door; de trainer stemt het af met de club.',
+        'Speel je al ergens? Geef de naam en de plaats van de banen door. De trainer reserveert ze.',
       ),
     },
     {
@@ -76,7 +76,7 @@ export function Locaties() {
         </h1>
         <p className="mt-4 max-w-[54ch] text-[16px] leading-relaxed text-muted">
           {t(
-            'Geen vaste trainingslocatie: je speelt bij je eigen vereniging, op openbare banen of op een overdekte baan verderop.',
+            'Op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Je kiest de baan, binnen of buiten.',
           )}
         </p>
       </section>
@@ -141,7 +141,7 @@ export function Locaties() {
         <h2 id="keuzes-titel" className="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-0.035em]">
           {t('Vier manieren om een baan te kiezen')}
         </h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {options(t).map((option) => (
             <li key={option.title} className="card-lift rounded-[15px] border border-line bg-surface p-5 shadow-soft">
               <h3 className="text-[16px] font-semibold tracking-[-0.02em]">{option.title}</h3>

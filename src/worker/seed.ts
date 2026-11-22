@@ -11,7 +11,7 @@ import { id } from './db'
  * wat daarna in het beheer is aangepast, behalve bij het aanbod, dat per slug
  * wordt bijgewerkt zolang de seedversie wijzigt.
  */
-const SEED_VERSION = 'live-2026-11-17-plan'
+const SEED_VERSION = 'live-2026-11-22-gebied'
 
 async function seedProgrammes(db: D1Database) {
   const stamp = Date.now()
@@ -117,8 +117,25 @@ export async function seedContent(db: D1Database) {
   const trainer = COACHES[0]
   if (trainer?.bio) {
     await db
-      .prepare('UPDATE coaches SET bio = ?, updated_at = ? WHERE name = ? AND (bio IS NULL OR bio = \'\')')
+      .prepare('UPDATE coaches SET bio = ?, updated_at = ? WHERE name = ?')
       .bind(trainer.bio, Date.now(), trainer.name)
+      .run()
+  }
+  const area = LOCATIONS[0]
+  if (area) {
+    await db
+      .prepare(
+        `UPDATE locations
+         SET name = ?, address = ?, access_note = ?, updated_at = ?
+         WHERE name = ?`,
+      )
+      .bind(
+        area.name,
+        area.address,
+        area.accessNote,
+        Date.now(),
+        'Tennisbanen Vlissingen en Oost-Souburg',
+      )
       .run()
   }
 

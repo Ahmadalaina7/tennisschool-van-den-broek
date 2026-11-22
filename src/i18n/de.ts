@@ -33,6 +33,8 @@ const de: Record<string, string> = {
   'Elke training begint bij wat je al kunt en bouwt van daaruit verder.':
     'Jede Training beginnt bei dem, was du schon kannst, und baut darauf auf.',
   'Op de baan die jij kiest': 'Auf dem Platz, den du wählst',
+  'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg.':
+    'Walcheren, Serooskerke, Vrouwenpolder, Kamperland, Zierikzee und Middelharnis. Ein anderer Ort ist nach Absprache möglich.',
   'Bel {phone}': '{phone} anrufen',
   'Stuur een WhatsApp-bericht': 'WhatsApp-Nachricht senden',
 
@@ -42,6 +44,50 @@ const de: Record<string, string> = {
     'Privé-Training auf dem Platz, den du wählst. Auch in der Gruppe, als Duo oder Clinic, und für Schulen und Firmen.',
   'Privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Privattraining in Vlissingen und an der zeeländischen Küste, auf dem Platz, den du wählst. Auch in der Gruppe, als Duo oder Clinic, und für Schulen und Firmen.',
+  'Tennistraining voor jong en oud, in Vlissingen en aan de Zeeuwse kust. Jij kiest de baan, de trainer reserveert hem.':
+    'Tennistraining für Jung und Alt, in Vlissingen und an der zeeländischen Küste. Du wählst den Platz, der Trainer reserviert ihn.',
+  'Tennistraining voor jong en oud. Jij kiest de baan, de trainer reserveert hem.':
+    'Tennistraining für Jung und Alt. Du wählst den Platz, der Trainer reserviert ihn.',
+  'Stap voor stap beter worden.': 'Schritt für Schritt besser werden.',
+  'Elke training begint bij wat je al kunt. De trainer kijkt naar je niveau en bouwt van daaruit verder.':
+    'Jedes Training beginnt bei dem, was du schon kannst. Der Trainer schaut auf dein Niveau und baut von dort weiter.',
+  'Kies je training': 'Wähle dein Training',
+  'Vier vormen. Kies wat bij je past. Scholen, bedrijven en een clinic staan in het volledige aanbod.':
+    'Vier Formen. Wähle, was passt. Schulen, Firmen und eine Clinic stehen im vollständigen Angebot.',
+  'Eerste kennismaking, ongeveer 6 tot 12 jaar.': 'Erste Begegnung, etwa 6 bis 12 Jahre.',
+  'Voor jeugd die al slaat, in een groep van 2 tot 4.': 'Für Jugendliche, die schon schlagen, in einer Gruppe von 2 bis 4.',
+  'Groep van 2 tot 4, van beginner tot gevorderd.': 'Gruppe von 2 bis 4, vom Anfänger bis zum Fortgeschrittenen.',
+  'Eén-op-één, of met precies twee spelers.': 'Eins zu eins, oder mit genau zwei Spielern.',
+  'Privé of duo': 'Privat oder Duo',
+  'Bekijk deze training': 'Dieses Training ansehen',
+  'Op vakantie in Zeeland? Eén training of een paar dagen kan ook.':
+    'Im Urlaub in Zeeland? Eine Einheit oder ein paar Tage geht auch.',
+  'Op vakantie? Eén training of een paar dagen kan ook. Een andere plaats kan in overleg.':
+    'Im Urlaub? Eine Einheit oder ein paar Tage geht auch. Ein anderer Ort ist nach Absprache möglich.',
+  'Hallo, ik wil een training plannen.': 'Hallo, ich möchte eine Trainingseinheit planen.',
+  'App je dag door': 'Tag per WhatsApp',
+  'Hallo, ik ben in Zeeland en wil een training plannen.':
+    'Hallo, ich bin in Zeeland und möchte eine Trainingseinheit planen.',
+  'Zo plan je het': 'So planst du es',
+  'Privé, groep, duo of clinic. Ook voor school en bedrijf.':
+    'Privat, Gruppe, Duo oder Clinic. Auch für Schule und Firma.',
+  'Geef een dag door': 'Gib einen Tag an',
+  'Een voorkeursdag in de agenda. Nog geen bevestigde training.':
+    'Ein Wunschtag im Kalender. Noch keine bestätigte Trainingseinheit.',
+  'De trainer neemt contact op. Je hoort binnen één werkdag.':
+    'Der Trainer meldet sich. Du hörst innerhalb eines Werktags.',
+  'Waarom hier trainen': 'Warum hier trainieren',
+  'Eén trainer. Een plan per training. Jij kiest de baan, de trainer reserveert hem.':
+    'Ein Trainer. Ein Plan pro Training. Du wählst den Platz, der Trainer reserviert ihn.',
+  'Persoonlijke aandacht': 'Persönliche Aufmerksamkeit',
+  'De training sluit aan op leeftijd en niveau.': 'Das Training passt zu Alter und Niveau.',
+  'Techniek eerst': 'Zuerst die Technik',
+  'Grip, voetenwerk, balans en controle. Daarna het spel.': 'Griff, Beinarbeit, Balance und Kontrolle. Danach das Spiel.',
+  'Voor ieder niveau': 'Für jedes Niveau',
+  'Van de eerste kennismaking tot gevorderd.': 'Von der ersten Begegnung bis fortgeschritten.',
+  'De trainer staat zelf op de baan en reserveert hem.': 'Der Trainer steht selbst auf dem Platz und reserviert ihn.',
+  'Adres': 'Adresse',
+  'KvK': 'Handelsregister',
   'Training op de baan die jij kiest': 'Training auf dem Platz, den du wählst',
   'Training tijdens je vakantie.': 'Training während deines Urlaubs.',
   'Private tennis training during your stay. You choose the court.':
@@ -304,6 +350,8 @@ const de: Record<string, string> = {
   'Jouw gegevens': 'Deine Daten',
   'Minimaal 10 tekens, maximaal 2000. Vermeld bij een clinic het aantal deelnemers en de gewenste periode.': 'Mindestens 10 Zeichen, höchstens 2000. Nenne bei einer Clinic die Anzahl der Teilnehmer und den gewünschten Zeitraum.',
   'Speel je al bij een club of vereniging? Dan kan de training vaak gewoon op de banen waar je lid bent. Geef de naam en de plaats door; de trainer stemt het af met de club.': 'Spielst du schon in einem Verein? Dann kann das Training oft auf den Plätzen stattfinden, in denen du Mitglied bist. Gib Namen und Ort an; der Trainer stimmt es mit dem Verein ab.',
+  'Speel je al ergens? Geef de naam en de plaats van de banen door. De trainer reserveert ze.':
+    'Spielst du schon irgendwo? Gib den Namen und den Ort der Plätze an. Der Trainer reserviert sie.',
   'Er zijn genoeg openbare banen die per uur te huur zijn. De trainer reserveert de baan voor je training, jij hoeft niets te regelen.': 'Es gibt genügend öffentliche Plätze, die stundenweise mietbar sind. Der Trainer reserviert den Platz für dein Training, du musst nichts regeln.',
   'Overdekte baan': 'Hallenplatz',
   'Wil je binnen trainen? In het formulier kies je bij “Binnen of buiten trainen?” voor een overdekte baan. De trainer zoekt een binnenbaan in de buurt en reserveert die.': 'Willst du drinnen trainieren? Im Formular wählst du bei “Drinnen oder draußen trainieren?” einen Hallenplatz. Der Trainer sucht einen Hallenplatz in der Nähe und reserviert ihn.',
@@ -317,6 +365,8 @@ const de: Record<string, string> = {
   'Waar je speelt': 'Wo du spielst',
   'Tennisschool {name} heeft geen vaste trainingslocatie: je kiest zelf de baan, binnen of buiten. De trainer boekt die baan en bevestigt het moment.': 'Die Tennisschule {name} hat keinen festen Trainingsort: du wählst den Platz selbst, drinnen oder draußen. Der Trainer bucht diesen Platz und bestätigt den Termin.',
   'Geen vaste trainingslocatie: je speelt bij je eigen vereniging, op openbare banen of op een overdekte baan verderop.': 'Kein fester Trainingsort: du spielst in deinem Verein, auf öffentlichen Plätzen oder auf einem Hallenplatz weiter weg.',
+  'Op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Je kiest de baan, binnen of buiten.':
+    'Auf Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee und Middelharnis. Ein anderer Ort ist nach Absprache möglich. Du wählst den Platz, drinnen oder draußen.',
   'Eerst de plek, daarna de training.': 'Erst der Ort, dann das Training.',
   'Je geeft door waar je wilt trainen. De trainer boekt de baan en bevestigt het moment. Je hoeft zelf niets te reserveren en betaalt vooraf niets.': 'Du gibst an, wo du trainieren willst. Der Trainer bucht den Platz und bestätigt den Termin. Du musst nichts selbst reservieren und zahlst im Voraus nichts.',
   'Een baan, park of plaats is genoeg. Een adres is niet nodig.': 'Ein Platz, Park oder Ort genügt. Eine Adresse ist nicht nötig.',
@@ -341,6 +391,8 @@ const de: Record<string, string> = {
   'Tennisschool {name} is een zelfstandige school.': 'Die Tennisschule {name} ist eine selbstständige Schule.',
   '{role} geeft training aan jeugd en volwassenen, op de baan die jij kiest. Privétraining staat voorop. Daarnaast groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.': '{role} trainiert Jugendliche und Erwachsene auf dem Platz, den du wählst. Privattraining steht im Vordergrund, daneben Gruppentraining, Duo, Clinics und Trainings für Schulen und Unternehmen.',
   'Je schrijft je in voor een training, spreekt het tarief met de trainer af en staat daarna gewoon op de baan. De trainer boekt die baan; daar hoef je zelf niets voor te regelen.': 'Du meldest dich für ein Training an, stimmst den Preis mit dem Trainer ab und stehst danach einfach auf dem Platz. Der Trainer bucht diesen Platz; du musst dafür nichts regeln.',
+  'Je plant een training en spreekt het tarief met de trainer af. Daarna sta je op de baan. De trainer boekt die baan.':
+    'Du planst eine Trainingseinheit und stimmst den Preis mit dem Trainer ab. Danach stehst du auf dem Platz. Der Trainer bucht diesen Platz.',
   'Bij de indeling kijkt de trainer naar leeftijd en speelervaring. Beginners starten met de basis van techniek en spel; gevorderden werken gerichter aan slagen, tactiek en wedstrijdsituaties. Wat je precies gaat doen, stem je samen af.': 'Bei der Einteilung achtet der Trainer auf Alter und Spielerfahrung. Anfänger beginnen mit den Grundlagen von Technik und Spiel; Fortgeschrittene arbeiten gezielter an Schlägen, Taktik und Wettkampfsituationen. Was du genau machst, stimmt ihr gemeinsam ab.',
   'Persoonlijke aandacht': 'Persönliche Aufmerksamkeit',
   'Zo is de school opgezet': 'So ist die Schule aufgebaut',
@@ -349,9 +401,12 @@ const de: Record<string, string> = {
   'Wie er training geeft': 'Wer das Training gibt',
   'Naam, rol en achtergrond van de trainer staan hier zodra die gegevens bekend zijn. Er zijn geen profielen verzonnen om de pagina te vullen.': 'Name, Rolle und Hintergrund des Trainers stehen hier, sobald diese Daten bekannt sind. Es wurden keine Profile erfunden, um die Seite zu füllen.',
   'Wie er nu voor de groep staat, met rol en achtergrond zoals de school die heeft aangeleverd.': 'Wer jetzt vor der Gruppe steht, mit Rolle und Hintergrund, wie die Schule es geliefert hat.',
+  'De trainer die de training geeft.': 'Der Trainer, der die Trainingseinheit gibt.',
   'Nog geen trainerprofielen gepubliceerd. Wil je weten wie de trainingen geeft en welke ervaring diegene heeft?': 'Noch keine Trainerprofile veröffentlicht. Willst du wissen, wer die Trainings gibt und welche Erfahrung diese Person hat?',
   'Klaar om te beginnen?': 'Bereit anzufangen?',
   'Je plant een training of schrijft je meteen in voor een reeks. Je geeft een voorkeursdag door; de trainer bevestigt het moment.': 'Du planst ein Training oder meldest dich direkt für eine Reihe an. Du gibst einen Wunschtag an; der Trainer bestätigt den Termin.',
+  'Je geeft een voorkeursdag door. De trainer bevestigt het moment en het tarief.':
+    'Du gibst einen Wunschtag an. Der Trainer bestätigt den Moment und den Preis.',
   'Welke training?': 'Welches Training?',
   'Kies de trainingsvorm die je wilt proberen of volgen.': 'Wähle die Trainingsform, die du ausprobieren oder machen willst.',
   'Met hoeveel personen komen jullie?': 'Mit wie vielen Personen kommt ihr?',
@@ -507,8 +562,12 @@ const de: Record<string, string> = {
     'Tennisschule {name}: Privattraining auf dem Platz, den du wählst, auch während deines Urlaubs in den Niederlanden. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
   'Tennisschool {name}: privétraining in Vlissingen en aan de Zeeuwse kust, op de baan die jij kiest. Ook tijdens je vakantie. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
     'Tennisschule {name}: Privattraining in Vlissingen und an der zeeländischen Küste, auf dem Platz, den du wählst. Auch während des Urlaubs. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
+  'Tennisschool {name}: privétraining op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.':
+    'Tennisschule {name}: Privattraining auf Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee und Middelharnis. Ein anderer Ort ist nach Absprache möglich. Auch in der Gruppe, als Duo oder Clinic, sowie für Schulen und Unternehmen.',
   'Zelfstandig tennistrainer in Vlissingen. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven. Jij kiest de baan in Zeeland; de trainer reserveert hem.':
     'Selbstständiger Tennistrainer in Vlissingen. Gibt Privattraining, Gruppen, Duo und Clinics sowie Training für Schulen und Firmen. Du wählst den Platz in Zeeland; der Trainer reserviert ihn.',
+  'Zelfstandig tennistrainer. Geeft privétraining, groepen, duo en clinics, en trainingen voor scholen en bedrijven, op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Jij kiest de baan; de trainer reserveert hem.':
+    'Selbstständiger Tennistrainer. Gibt Privattraining, Gruppen, Duo und Clinics sowie Training für Schulen und Firmen, auf Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee und Middelharnis. Ein anderer Ort ist nach Absprache möglich. Du wählst den Platz; der Trainer reserviert ihn.',
 
   // Fehlermeldungen in den Formularen und Texte des Datumwählers
   'Kies of je een training wilt plannen of je wilt inschrijven.': 'Wähle, ob du ein Training planen oder dich anmelden möchtest.',
