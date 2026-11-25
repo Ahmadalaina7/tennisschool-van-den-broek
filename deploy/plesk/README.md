@@ -1,7 +1,8 @@
 # Op Plesk zetten
 
-De site is één Cloudflare Worker met statische bestanden. Plesk serveert alleen
-de statische kant; de API (`/api/*`) en het beheer draaien daar niet.
+De site is één Cloudflare Worker met statische bestanden. Plesk serveert de
+statische kant en de twee formulieren; de rest van de API en het beheer draaien
+daar niet.
 
 De map `public_html/` in de repo is de kant-en-klare site. Daar zit alles in:
 `index.html`, `assets/`, `images/`, `favicon.svg` en `.htaccess`. Opnieuw maken:
@@ -47,10 +48,13 @@ de document root.
 ## Wat er wel en niet werkt
 
 - Wel: alle publieke pagina's, de vormgeving, de foto's en de links.
-- Niet: het trainingsaanbod uit de database, het aanvraagformulier, het
-  contactformulier en `/beheer`. Die praten met de Worker-API en die kan Plesk
-  niet draaien.
+- Wel: het aanvraagformulier en het contactformulier. PHP controleert de
+  inzending, mailt de trainer en mailt de bezoeker een bevestiging in de taal
+  van het formulier (`api/public/requests.php` en `messages.php`).
+- Wel: `/api/public/content` bestaat hier niet, maar de site valt terug op het
+  aanbod uit de build, dus het aanbod en de detailpagina's blijven gevuld.
+- Niet: `/beheer` (login en database horen bij de Worker-versie).
 
-Voor een volledig werkende site (formulieren, beheer, database) hoort de app op
-een Worker te draaien, bijvoorbeeld via Freebuff Sites met `deploy.json` in de
-hoofdmap van dit project.
+Voor beheer en de database hoort de app op een Worker te draaien, bijvoorbeeld
+via Freebuff Sites met `deploy.json` in de hoofdmap van dit project. De
+formulieren werken op beide hostings.

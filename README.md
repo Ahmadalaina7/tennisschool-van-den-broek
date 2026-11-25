@@ -131,19 +131,20 @@ Op Plesk draait geen Worker, dus doet PHP het werk:
   valt de app terug op `src/shared/catalog.ts`, dezelfde lijst als de seed. Zo
   blijven het aanbod, de detailpagina's en het aanvraagformulier gevuld.
 - **Formulieren**: `public_html/api/public/requests.php` en `messages.php`
-  (hulpjes in `public_html/api/_lib.php`) controleren de inzending en sturen een
-  seintje naar `TRAINER_EMAIL` uit `_lib.php` via de mailserver van de hosting,
-  met het adres van de bezoeker als reply-to. De afzender is `no-reply@` op het
-  eigen domein, zodat de mail niet als spam wordt gezien. Daarnaast bewaart PHP
-  de inzending als regel in een JSONL-bestand, buiten de webroot:
+  (hulpjes in `public_html/api/_lib.php`) controleren de inzending, sturen een
+  seintje naar `TRAINER_EMAIL` uit `_lib.php` en sturen de bezoeker een
+  bevestiging in de taal van het formulier, beide via de mailserver van de
+  hosting. Antwoorden op het seintje gaan naar de bezoeker (reply-to); antwoorden
+  op de bevestiging gaan naar de school. De afzender is `no-reply@` op het eigen
+  domein, zodat de mail niet als spam wordt gezien. Daarnaast bewaart PHP de
+  inzending als regel in een JSONL-bestand, buiten de webroot:
   `tennisschool-inzendingen/` naast `public_html/` (of de map in de
   omgevingsvariabele `TENNISSCHOOL_DATA_DIR`). Kan die map niet worden
   aangemaakt, dan gebruikt PHP `public_html/api/data/` en zet die dicht met een
   `.htaccess`, een `index.html` met 403 en rechten `0700`; de bestanden zelf
   krijgen `0600`. De map staat in `.gitignore`.
-- **Niet aanwezig**: `/beheer` (login en database horen bij de Worker-versie) en
-  de bevestigingsmail aan de bezoeker. Het beheer zegt dat nu ook eerlijk, en de
-  bedankpagina belooft geen mail die niet komt.
+- **Niet aanwezig**: `/beheer` (login en database horen bij de Worker-versie).
+  Het beheer zegt dat nu ook eerlijk.
 
 ## Hoe aanvragen lopen
 

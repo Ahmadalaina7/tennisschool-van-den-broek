@@ -56,7 +56,9 @@ foreach (array_slice($input, 0, MAX_PARTICIPANTS) as $index => $person) {
         $errors['participants.' . $index . '.name'] = 'Vul de naam van deze persoon in.';
     }
 
-    $rawAge = clean_line(is_array($person) ? ($person['age'] ?? '') : '', 3);
+    // De site stuurt de leeftijd als getal, een ouder formulier als tekst.
+    $rawAge = is_array($person) ? ($person['age'] ?? '') : '';
+    $rawAge = is_int($rawAge) || is_float($rawAge) ? (string) (int) $rawAge : clean_line($rawAge, 3);
     $age = null;
     if ($rawAge === '') {
         $errors['participants.' . $index . '.age'] = 'Vul de leeftijd in.';
@@ -176,6 +178,20 @@ $mailed = send_mail(
     $contactEmail
 );
 
+$confirmation = request_confirmation([
+    'reference' => $ref,
+    'type' => $type,
+    'programmeTitle' => $programmeTitle,
+    'participants' => $participants,
+    'locationName' => $locationName,
+    'courtType' => $courtType,
+    'preferredDate' => $preferredDate,
+    'preferredSlot' => $preferredSlot,
+    'contactName' => $contactName,
+    'locale' => clean_line($body['locale'] ?? 'nl', 5),
+]);
+$confirmationSent = send_mail($contactEmail, $confirmation['subject'], $confirmation['html'], SCHOOL_EMAIL);
+
 store('requests', [
     'reference' => $ref,
     'type' => $type,
@@ -194,6 +210,7 @@ store('requests', [
     'locale' => clean_line($body['locale'] ?? 'nl', 2),
     'created_at' => $stamp,
     'notified' => $mailed,
+    'confirmation_sent' => $confirmationSent,
 ]);
 
 respond(201, [
@@ -209,7 +226,7 @@ respond(201, [
         'preferredDate' => $preferredDate,
         'preferredSlot' => $preferredSlot,
         'contactEmail' => $contactEmail,
-        // De statische versie stuurt alleen het seintje aan de trainer.
-        'confirmationEmail' => 'unavailable',
+        // De bevestiging gaat direct mee; lukt de mail niet, dan zegt de site dat.
+        'confirmationEmail' => $confirmationSent ? 'sent' : 'failed',
     ],
 ]);
