@@ -71,10 +71,20 @@ export function applyHead({ title, description, rest, lang }: HeadInput) {
   }
   setMeta('property', 'og:title', title)
   setMeta('property', 'og:type', 'website')
+  setMeta('property', 'og:site_name', `Tennisschool ${site.name}`)
   setMeta('property', 'og:url', absoluteUrl(selfPath))
+  setMeta('property', 'og:locale', lang === 'nl' ? 'nl_NL' : lang === 'en' ? 'en_GB' : 'de_DE')
   setMeta('property', 'og:image', absoluteUrl(OG_IMAGE_PATH))
   setMeta('property', 'og:image:alt', `Tennisschool ${site.name}`)
+  setMeta('property', 'og:image:type', 'image/jpeg')
+  setMeta('property', 'og:image:width', '1600')
+  setMeta('property', 'og:image:height', '1067')
   setMeta('name', 'twitter:card', 'summary_large_image')
+  setMeta('name', 'twitter:title', title)
+  if (description) setMeta('name', 'twitter:description', description)
+  setMeta('name', 'twitter:image', absoluteUrl(OG_IMAGE_PATH))
+  setMeta('name', 'twitter:image:alt', `Tennisschool ${site.name}`)
+  setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1')
 
   setLink('canonical', absoluteUrl(selfPath))
   // De statische build zet de hreflang-links al in de HTML; vervang ze zodat er

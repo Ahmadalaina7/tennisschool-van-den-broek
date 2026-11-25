@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowRight, SlidersHorizontal } from 'lucide-react'
 
 import { useT } from '../../i18n/core'
+import { useLang } from '../../i18n/core'
 import { Link } from '../../i18n/router'
 import type { Audience, Format } from '../../shared/types'
 import { site } from '../../site'
@@ -10,6 +11,7 @@ import { PageMeta } from '../components/PageMeta'
 import { ProgrammeCard } from '../components/ProgrammeCard'
 import { buttonClass, EmptyState } from '../components/ui'
 import { cx } from '../lib/cx'
+import { jsonLd, servicesLd } from '../lib/structured'
 
 type AudienceFilter = 'alle' | Audience
 type LevelFilter = 'alle' | 'beginner' | 'gevorderd'
@@ -76,6 +78,7 @@ function FilterRow<T extends string>({
 
 export function Aanbod() {
   const t = useT()
+  const lang = useLang()
   const content = usePublicContent()
   const [audience, setAudience] = useState<AudienceFilter>('alle')
   const [level, setLevel] = useState<LevelFilter>('alle')
@@ -102,6 +105,12 @@ export function Aanbod() {
         title={t('Privétraining en ander aanbod')}
         description={t('Privétraining bij tennisschool {name}, op de baan die jij kiest. Ook groepstraining, duo, clinics, en trainingen voor scholen en bedrijven.', { name: site.name })}
       />
+      {programmes.length > 0 ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd([servicesLd(programmes, lang)]) }}
+        />
+      ) : null}
 
       <section className="container-page pt-10 sm:pt-14">
         <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">

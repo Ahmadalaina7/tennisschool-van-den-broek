@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router'
 
 import { AppRoutes } from '../app/App'
 import { headStore, readHead } from '../app/components/PageMeta'
+import { PROGRAMMES } from '../shared/catalog'
 
 export type RenderedPage = {
   html: string
@@ -31,6 +32,11 @@ export function renderPage(path: string): RenderedPage {
     title: head?.title ?? null,
     description: head?.description ?? null,
   }
+}
+
+/** De detailpagina's van het aanbod die als echt HTML-bestand klaargezet worden. */
+export function detailPaths(): string[] {
+  return PROGRAMMES.map((programme) => `/aanbod/${programme.slug}`)
 }
 
 /** Pad zonder taalvoorvoegsel, bijvoorbeeld /aanbod of /. */

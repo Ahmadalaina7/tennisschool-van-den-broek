@@ -356,6 +356,8 @@ const de: Record<string, string> = {
   'Je hoort waar je speelt': 'Du erfährst, wo du spielst',
   'Bij de bevestiging krijg je het adres en het tijdstip. Je betaalt vooraf niets en hoeft zelf geen baan te boeken.': 'Bei der Bestätigung bekommst du Adresse und Uhrzeit. Du zahlst im Voraus nichts und musst keinen Platz selbst buchen.',
   'Waar je speelt': 'Wo du spielst',
+  'Tennissen op Walcheren': 'Tennisspielen in Walcheren',
+  'Tennistraining op Walcheren': 'Tennistraining in Walcheren',
   'Tennisschool {name} heeft geen vaste trainingslocatie: je kiest zelf de baan, binnen of buiten. De trainer boekt die baan en bevestigt het moment.': 'Die Tennisschule {name} hat keinen festen Trainingsort: du wählst den Platz selbst, drinnen oder draußen. Der Trainer bucht diesen Platz und bestätigt den Termin.',
   'Geen vaste trainingslocatie: je speelt bij je eigen vereniging, op openbare banen of op een overdekte baan verderop.': 'Kein fester Trainingsort: du spielst in deinem Verein, auf öffentlichen Plätzen oder auf einem Hallenplatz weiter weg.',
   'Op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Je kiest de baan, binnen of buiten.':

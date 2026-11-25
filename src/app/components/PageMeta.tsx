@@ -4,6 +4,7 @@ import { useLocation } from 'react-router'
 import { splitLang, useLang } from '../../i18n/core'
 import { site } from '../../site'
 import { applyHead } from '../lib/seo'
+import { breadcrumbsLd, jsonLd, organizationLd, websiteLd } from '../lib/structured'
 
 export type HeadEntry = {
   title: string
@@ -27,7 +28,8 @@ export function PageMeta({ title, description }: { title: string; description?: 
   const { pathname } = useLocation()
   const lang = useLang()
   const { rest } = splitLang(pathname)
-  const fullTitle = `${title} · Tennisschool ${site.name}`
+  // Staat de school al in de titel, dan blijft die staan; anders komt hij erachter.
+  const fullTitle = /tennisschool/i.test(title) ? title : `${title} · Tennisschool ${site.name}`
 
   headStore.current = { title: fullTitle, description, rest }
 
@@ -36,5 +38,8 @@ export function PageMeta({ title, description }: { title: string; description?: 
     document.documentElement.lang = lang
   }, [fullTitle, description, rest, lang])
 
-  return null
+  const graph: unknown[] = [organizationLd(lang), websiteLd(lang)]
+  if (rest !== '/') graph.push(breadcrumbsLd({ rest, title, lang }))
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
 }

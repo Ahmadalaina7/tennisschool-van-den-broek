@@ -47,16 +47,26 @@ function withHead(template, { lang, rest, path, title, description, noindex = fa
   const head = [
     `    <title>${escapeHtml(title ?? `Tennisschool R.W. van den Broek`)}</title>`,
     description ? `    <meta name="description" content="${escapeHtml(description)}" />` : '',
-    noindex ? `    <meta name="robots" content="noindex, follow" />` : `    <link rel="canonical" href="${url}" />`,
+    `    <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />`,
+    noindex ? '' : `    <link rel="canonical" href="${url}" />`,
     ...alternates,
     `    <meta property="og:type" content="website" />`,
+    `    <meta property="og:site_name" content="Tennisschool R.W. van den Broek" />`,
     `    <meta property="og:locale" content="${lang === 'nl' ? 'nl_NL' : lang === 'en' ? 'en_GB' : 'de_DE'}" />`,
     `    <meta property="og:title" content="${escapeHtml(title ?? '')}" />`,
     description ? `    <meta property="og:description" content="${escapeHtml(description)}" />` : '',
     noindex ? '' : `    <meta property="og:url" content="${url}" />`,
     `    <meta property="og:image" content="${OG_IMAGE}" />`,
+    `    <meta property="og:image:secure_url" content="${OG_IMAGE}" />`,
+    `    <meta property="og:image:type" content="image/jpeg" />`,
+    `    <meta property="og:image:width" content="1600" />`,
+    `    <meta property="og:image:height" content="1067" />`,
     `    <meta property="og:image:alt" content="Tennisschool R.W. van den Broek" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:title" content="${escapeHtml(title ?? '')}" />`,
+    description ? `    <meta name="twitter:description" content="${escapeHtml(description)}" />` : '',
+    `    <meta name="twitter:image" content="${OG_IMAGE}" />`,
+    `    <meta name="twitter:image:alt" content="Tennisschool R.W. van den Broek" />`,
   ]
     .filter(Boolean)
     .join('\n')
@@ -84,7 +94,9 @@ async function main() {
   })
 
   const require = createRequire(pathToFileURL(bundlePath))
-  const { renderPage } = require(bundlePath)
+  const { renderPage, detailPaths } = require(bundlePath)
+  const DETAIL_PATHS = detailPaths()
+  const ALL_PATHS = [...FIXED_PATHS, ...DETAIL_PATHS]
   const template = readFileSync(join(clientDir, 'index.html'), 'utf8')
   let count = 0
 
@@ -97,7 +109,7 @@ async function main() {
 
   const rendered = new Map()
 
-  for (const rest of FIXED_PATHS) {
+  for (const rest of ALL_PATHS) {
     for (const lang of LANGS) {
       const path = localized(rest, lang)
       const page = renderPage(path)
@@ -130,12 +142,12 @@ async function main() {
   // robots.txt
   writeFileSync(
     join(clientDir, 'robots.txt'),
-    ['User-agent: *', 'Allow: /', 'Disallow: /beheer', 'Disallow: /api/', '', `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n'),
+    ['User-agent: *', 'Allow: /', 'Disallow: /beheer', 'Disallow: /api/', 'Disallow: /visitekaartje', '', `Sitemap: ${SITE_URL}/sitemap.xml`, ''].join('\n'),
   )
 
   // sitemap.xml met de taalparen erin
   const today = new Date().toISOString().slice(0, 10)
-  const urls = FIXED_PATHS.map((rest) => {
+  const urls = ALL_PATHS.map((rest) => {
     const links = LANGS.map(
       (code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${localized(rest, code).replace(/\/$/, '') || '/'}" />`,
     )
@@ -146,7 +158,7 @@ async function main() {
       ...links,
       `    <lastmod>${today}</lastmod>`,
       '    <changefreq>monthly</changefreq>',
-      `    <priority>${rest === '/' ? '1.0' : '0.8'}</priority>`,
+      `    <priority>${rest === '/' ? '1.0' : DETAIL_PATHS.includes(rest) ? '0.7' : '0.8'}</priority>`,
       '  </url>',
     ].join('\n')
   })

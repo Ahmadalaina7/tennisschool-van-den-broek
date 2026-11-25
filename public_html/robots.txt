@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /beheer
 Disallow: /api/
+Disallow: /visitekaartje
 
 Sitemap: https://tennisschoolvandenbroek.nl/sitemap.xml

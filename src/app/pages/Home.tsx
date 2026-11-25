@@ -142,7 +142,7 @@ export function Home() {
   return (
     <>
       <PageMeta
-        title={t(site.slogan)}
+        title={t('Tennistraining op Walcheren')}
         description={t(
           'Tennisschool {name}: privétraining op Walcheren, in Serooskerke, Vrouwenpolder, Kamperland, Zierikzee en Middelharnis. Een andere plaats kan in overleg. Ook in een groep, als duo of clinic, en voor scholen en bedrijven.',
           { name: site.name },
@@ -162,6 +162,7 @@ export function Home() {
             height={1067}
             className="h-[210px] w-full object-cover shadow-[0_28px_68px_rgba(11,36,28,0.18)] [border-radius:24px_24px_66px_24px] sm:h-[420px] lg:h-[500px] lg:[border-radius:34px_34px_108px_34px]"
             loading="eager"
+            fetchPriority="high"
             decoding="async"
           />
           <Link

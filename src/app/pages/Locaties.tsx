@@ -62,7 +62,7 @@ export function Locaties() {
   return (
     <>
       <PageMeta
-        title={t('Waar je speelt')}
+        title={t('Tennissen op Walcheren')}
         description={t(
           'Tennisschool {name} heeft geen vaste trainingslocatie: je kiest zelf de baan, binnen of buiten. De trainer boekt die baan en bevestigt het moment.',
           { name: site.name },
