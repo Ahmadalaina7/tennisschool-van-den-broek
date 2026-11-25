@@ -50,7 +50,8 @@ de document root.
 - Wel: alle publieke pagina's, de vormgeving, de foto's en de links.
 - Wel: het aanvraagformulier en het contactformulier. PHP controleert de
   inzending, mailt de trainer en mailt de bezoeker een bevestiging in de taal
-  van het formulier (`api/public/requests.php` en `messages.php`).
+  van het formulier, met het logo en knoppen om de trainer te mailen, te appen
+  of te bellen (`api/public/requests.php` en `messages.php`).
 - Wel: `/api/public/content` bestaat hier niet, maar de site valt terug op het
   aanbod uit de build, dus het aanbod en de detailpagina's blijven gevuld.
 - Niet: `/beheer` (login en database horen bij de Worker-versie).

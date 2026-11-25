@@ -1,6 +1,6 @@
 <?php
 /**
- * Hulpjes voor de twee formulier-eindpunten op Plesk.
+ * Hulpjes voor de formulier-eindpunten op Plesk.
  *
  * Op deze hosting draait geen Worker, dus handelt PHP de inzendingen af:
  * controleren, op de server bewaren en per mail doorsturen. De reacties lijken
@@ -38,76 +38,11 @@ const SLOT_LABELS = [
 /** Het adres van de school: afzender van de bevestiging en reply-to daarvan. */
 const SCHOOL_EMAIL = TRAINER_EMAIL;
 const SCHOOL_PHONE = '06 11 36 13 74';
+/** Hetzelfde nummer zonder nul, voor WhatsApp en voor de belknop. */
+const SCHOOL_WHATSAPP = '31611361374';
 const SCHOOL_URL = 'https://tennisschoolvandenbroek.nl';
 const SCHOOL_ADDRESS = 'Gerbrandystraat 89, 4384 ND Vlissingen';
 const SCHOOL_SLOGAN = 'Elke slag met een plan.';
-
-/**
- * Teksten van de bevestigingsmail aan de bezoeker, per taal. Dezelfde teksten
- * als in src/worker/mail.ts, zodat de mail op Plesk en op de Worker gelijk is.
- */
-const MAIL_COPY = [
-    'nl' => [
-        'subject' => 'Je aanvraag {ref} is ontvangen',
-        'greeting' => 'Hallo {name},',
-        'intro' => 'Je aanvraag is binnen bij de tennisschool. Hieronder staat wat je hebt doorgegeven.',
-        'reference' => 'Aanvraagnummer',
-        'kind' => 'Soort',
-        'training' => 'Training',
-        'who' => 'Deelnemer',
-        'court' => 'Baan',
-        'day' => 'Voorkeursdag',
-        'slot' => 'Voorkeursmoment',
-        'next_title' => 'Wat gebeurt er nu?',
-        'next' => 'De trainer bekijkt je aanvraag en neemt binnen één werkdag contact op over de indeling, de baan en het definitieve moment. Je voorkeursdag is nog geen bevestigde afspraak.',
-        'questions' => 'Vragen? Antwoord op deze e-mail of bel {phone}. Noem je aanvraagnummer erbij.',
-        'kinds' => ['proefles' => 'Training', 'inschrijving' => 'Inschrijving'],
-        'courts' => COURT_LABELS,
-        'slots' => SLOT_LABELS,
-        'none' => 'Nog niet bekend',
-        'months' => ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
-    ],
-    'en' => [
-        'subject' => 'Your request {ref} has been received',
-        'greeting' => 'Hello {name},',
-        'intro' => 'Your request has arrived at the tennis school. Below is what you sent us.',
-        'reference' => 'Request number',
-        'kind' => 'Type',
-        'training' => 'Training',
-        'who' => 'Participant',
-        'court' => 'Court',
-        'day' => 'Preferred day',
-        'slot' => 'Preferred time',
-        'next_title' => 'What happens next?',
-        'next' => 'The coach reviews your request and contacts you within one working day about the group, the court and the final time. Your preferred day is not a confirmed appointment yet.',
-        'questions' => 'Questions? Reply to this email or call {phone}. Mention your request number.',
-        'kinds' => ['proefles' => 'Training', 'inschrijving' => 'Enrolment'],
-        'courts' => ['binnen' => 'Indoor court', 'buiten' => 'Outdoor court', 'geen_voorkeur' => 'No preference'],
-        'slots' => ['ochtend' => 'Morning', 'middag' => 'Afternoon', 'avond' => 'Evening', 'geen_voorkeur' => 'No preference'],
-        'none' => 'Not known yet',
-        'months' => ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    ],
-    'de' => [
-        'subject' => 'Deine Anfrage {ref} ist eingegangen',
-        'greeting' => 'Hallo {name},',
-        'intro' => 'Deine Anfrage ist bei der Tennisschule eingegangen. Unten steht, was du übermittelt hast.',
-        'reference' => 'Anfragenummer',
-        'kind' => 'Art',
-        'training' => 'Training',
-        'who' => 'Teilnehmer',
-        'court' => 'Platz',
-        'day' => 'Wunschtag',
-        'slot' => 'Wunschzeit',
-        'next_title' => 'Wie geht es weiter?',
-        'next' => 'Der Trainer prüft deine Anfrage und meldet sich innerhalb eines Werktags zu Einteilung, Platz und endgültigem Termin. Dein Wunschtag ist noch keine bestätigte Verabredung.',
-        'questions' => 'Fragen? Antworte auf diese E-Mail oder rufe {phone} an. Nenne dabei deine Anfragenummer.',
-        'kinds' => ['proefles' => 'Training', 'inschrijving' => 'Anmeldung'],
-        'courts' => ['binnen' => 'Hallenplatz', 'buiten' => 'Außenplatz', 'geen_voorkeur' => 'Keine Präferenz'],
-        'slots' => ['ochtend' => 'Morgen', 'middag' => 'Nachmittag', 'avond' => 'Abend', 'geen_voorkeur' => 'Keine Präferenz'],
-        'none' => 'Noch nicht bekannt',
-        'months' => ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-    ],
-];
 
 /** Stuurt een JSON-antwoord en stopt. */
 function respond(int $status, array $payload): void
@@ -265,6 +200,28 @@ function store(string $name, array $row): void
     }
 }
 
+/** Leest een JSONL-bestand met inzendingen, oudste eerst. */
+function read_rows(string $name): array
+{
+    try {
+        $file = data_dir() . '/' . $name . '.jsonl';
+        if (!is_file($file)) {
+            return [];
+        }
+        $rows = [];
+        foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+            $row = json_decode($line, true);
+            if (is_array($row)) {
+                $rows[] = $row;
+            }
+        }
+        return $rows;
+    } catch (Throwable $error) {
+        error_log('Inzendingen niet gelezen: ' . $error->getMessage());
+        return [];
+    }
+}
+
 /** Hooguit $max inzendingen per IP per tien minuten. */
 function allow_submission(string $bucket, int $max = 6): bool
 {
@@ -314,105 +271,20 @@ function format_date(string $value): ?string
     return $date->format('j') . ' ' . $months[(int) $date->format('n') - 1] . ' ' . $date->format('Y');
 }
 
-/** Taal van de bevestigingsmail: Nederlands, Engels of Duits. */
-function mail_locale($value): string
-{
-    $code = strtolower(substr(clean_line($value, 5), 0, 2));
-    return $code === 'en' || $code === 'de' ? $code : 'nl';
-}
-
-/** Datum als "3 december 2026" / "3 December 2026" / "3. Dezember 2026". */
-function format_date_locale(string $value, string $locale): ?string
-{
-    $date = DateTime::createFromFormat('!Y-m-d', $value);
-    if (!$date || $date->format('Y-m-d') !== $value) {
-        return null;
-    }
-    $months = MAIL_COPY[$locale]['months'] ?? MAIL_COPY['nl']['months'];
-    $day = $date->format('j') . ($locale === 'de' ? '.' : '');
-    return $day . ' ' . $months[(int) $date->format('n') - 1] . ' ' . $date->format('Y');
-}
-
 /**
- * Bevestiging aan de bezoeker, in de taal van het formulier, met de gegevens van
- * de aanvraag. Los van het versturen opgebouwd, net als in de Worker-versie.
+ * Adres waarop deze site draait, met https behalve lokaal. Links in mails
+ * gebruiken dit adres, zodat ze ook werken voordat het eigen domein live is.
  */
-function request_confirmation(array $request): array
+function site_base_url(): string
 {
-    $locale = mail_locale((string) ($request['locale'] ?? 'nl'));
-    $copy = MAIL_COPY[$locale];
-
-    $people = [];
-    foreach ($request['participants'] as $person) {
-        $age = isset($person['age']) && $person['age'] !== null ? ' (' . (int) $person['age'] . ')' : '';
-        $people[] = $person['name'] . $age;
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $host = preg_replace('/[^a-z0-9.\-:]/i', '', $host) ?: '';
+    if ($host === '') {
+        return SCHOOL_URL;
     }
-
-    $location = (string) ($request['locationName'] ?? '');
-    $court = trim(
-        ($location !== '' ? $location . ' · ' : '')
-        . ($copy['courts'][$request['courtType']] ?? $copy['courts']['geen_voorkeur']),
-        ' ·'
-    );
-
-    $rows = [
-        $copy['reference'] => (string) $request['reference'],
-        $copy['kind'] => $copy['kinds'][$request['type']] ?? $copy['kinds']['proefles'],
-        $copy['training'] => (string) $request['programmeTitle'],
-        $copy['who'] => implode(', ', $people),
-        $copy['court'] => $court,
-        $copy['day'] => format_date_locale((string) $request['preferredDate'], $locale) ?? $copy['none'],
-        $copy['slot'] => $copy['slots'][$request['preferredSlot']] ?? $copy['slots']['geen_voorkeur'],
-    ];
-
-    $subject = strtr($copy['subject'], ['{ref}' => (string) $request['reference']]);
-    $greeting = strtr($copy['greeting'], ['{name}' => (string) $request['contactName']]);
-    $questions = strtr($copy['questions'], ['{phone}' => SCHOOL_PHONE]);
-
-    $lines = [$greeting, '', $copy['intro'], ''];
-    foreach ($rows as $label => $value) {
-        $lines[] = $label . ': ' . $value;
-    }
-    $lines[] = '';
-    $lines[] = $copy['next_title'];
-    $lines[] = $copy['next'];
-    $lines[] = '';
-    $lines[] = $questions;
-    $lines[] = '';
-    $lines[] = SCHOOL_SLOGAN;
-    $lines[] = SCHOOL_NAME;
-    $lines[] = SCHOOL_ADDRESS;
-    $lines[] = SCHOOL_URL;
-
-    $cells = '';
-    foreach ($rows as $label => $value) {
-        $cells .= '<tr>'
-            . '<td style="padding:9px 12px 9px 0;color:#5b6b5f;vertical-align:top;white-space:nowrap;">' . escape((string) $label) . '</td>'
-            . '<td style="padding:9px 0;font-weight:600;color:#123f2d;">' . escape((string) $value) . '</td>'
-            . '</tr>';
-    }
-
-    $html = '<!doctype html><html lang="' . escape($locale) . '"><body style="margin:0;padding:0;background:#f2f4ee;color:#123f2d;font-family:system-ui,-apple-system,\'Segoe UI\',sans-serif;">'
-        . '<div style="max-width:560px;margin:0 auto;padding:28px 18px 36px;">'
-        . '<p style="margin:0 0 18px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#5b6b5f;">TENNISSCHOOL</p>'
-        . '<div style="border-radius:24px;background:#ffffff;padding:26px 24px;border:1px solid #dfe4d8;">'
-        . '<h1 style="margin:0 0 14px;font-size:22px;line-height:1.25;color:#123f2d;">' . escape($subject) . '</h1>'
-        . '<p style="margin:0 0 18px;font-size:15px;line-height:1.6;">' . escape($greeting) . '</p>'
-        . '<p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3c4a3f;">' . escape($copy['intro']) . '</p>'
-        . '<table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">' . $cells . '</table>'
-        . '<div style="margin:22px 0 0;border-top:1px solid #e6eadd;padding-top:18px;">'
-        . '<p style="margin:0 0 6px;font-size:14px;font-weight:600;">' . escape($copy['next_title']) . '</p>'
-        . '<p style="margin:0;font-size:14px;line-height:1.6;color:#3c4a3f;">' . escape($copy['next']) . '</p>'
-        . '</div>'
-        . '<p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:#3c4a3f;">' . escape($questions) . '</p>'
-        . '</div>'
-        . '<p style="margin:20px 4px 0;font-size:13px;line-height:1.6;color:#5b6b5f;">'
-        . escape(SCHOOL_SLOGAN) . '<br />' . escape(SCHOOL_NAME) . '<br />'
-        . escape(SCHOOL_ADDRESS) . '<br />'
-        . '<a href="' . escape(SCHOOL_URL) . '" style="color:#123f2d;">' . escape(preg_replace('#^https://#', '', SCHOOL_URL)) . '</a>'
-        . '</p></div></body></html>';
-
-    return ['subject' => $subject, 'html' => $html, 'text' => implode("\n", $lines)];
+    $bare = strtolower(explode(':', $host)[0]);
+    $local = $bare === 'localhost' || str_starts_with($bare, '127.0.0.1') || str_ends_with($bare, '.test');
+    return ($local ? 'http://' : 'https://') . $host;
 }
 
 /**
@@ -456,3 +328,5 @@ function notification_html(string $kicker, string $title, string $reference, arr
         . '<p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#5b6b5f;">Antwoorden op deze mail gaat rechtstreeks naar de bezoeker.</p>'
         . '</div></div></body></html>';
 }
+
+require __DIR__ . '/_mail.php';

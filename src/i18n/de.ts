@@ -282,8 +282,8 @@ const de: Record<string, string> = {
   'Ja. In het formulier kies je bij “Binnen of buiten trainen?” voor een overdekte baan. De trainer zoekt een binnenbaan in de buurt, reserveert die en laat bij de bevestiging weten waar je speelt. Kies je geen voorkeur, dan kijkt de trainer wat het beste past bij het moment en het weer.':
     'Ja. Im Formular wählst du bei “Drinnen oder draußen trainieren?” einen Hallenplatz. Der Trainer sucht einen Hallenplatz in der Nähe, reserviert ihn und teilt dir bei der Bestätigung mit, wo du spielst. Ohne Wunsch sieht der Trainer, was am besten zu Termin und Wetter passt.',
   'Is mijn voorkeursdag al een afspraak?': 'Ist mein Wunschtag schon ein Termin?',
-  'Nee. De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Daarom tonen we nergens “beschikbare” of “volgeboekte” momenten die niet actueel zijn.':
-    'Nein. Der Kalender zeigt, wann es dir passt, nicht wann der Platz frei ist. Der Trainer bestätigt den endgültigen Termin und die Einteilung. Deshalb zeigen wir nirgends “freie” oder “ausgebuchte” Zeiten, die nicht aktuell sind.',
+  'De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Kun je niet of gaat de training niet door? Mail, app of bel de trainer; dat staat ook in de bevestigingsmail.':
+    'Der Kalender zeigt, wann es dir passt, nicht wann der Platz frei ist. Der Trainer bestätigt den endgültigen Termin und die Einteilung. Kannst du nicht oder findet das Training nicht statt? Schreib, simse oder rufe den Trainer an; diese Möglichkeiten stehen auch in der Bestätigungs-E-Mail.',
   'Waar vind ik de trainingstijden?': 'Wo finde ich die Trainingszeiten?',
   'In het': 'Im',
   aanbod: 'Angebot',

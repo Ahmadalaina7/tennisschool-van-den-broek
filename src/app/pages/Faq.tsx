@@ -57,7 +57,7 @@ function buildItems(t: Translate): AccordionItem[] {
       answer: (
         <>
           {t(
-            'Nee. De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Daarom tonen we nergens “beschikbare” of “volgeboekte” momenten die niet actueel zijn.',
+            'De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Kun je niet of gaat de training niet door? Mail, app of bel de trainer; dat staat ook in de bevestigingsmail.',
           )}
         </>
       ),

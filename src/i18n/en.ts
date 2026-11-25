@@ -282,8 +282,8 @@ const en: Record<string, string> = {
   'Ja. In het formulier kies je bij “Binnen of buiten trainen?” voor een overdekte baan. De trainer zoekt een binnenbaan in de buurt, reserveert die en laat bij de bevestiging weten waar je speelt. Kies je geen voorkeur, dan kijkt de trainer wat het beste past bij het moment en het weer.':
     'Yes. In the form, pick an indoor court under “Indoor or outdoor training?”. The coach finds an indoor court nearby, books it and tells you where you play in the confirmation. Without a preference the coach looks at what fits the moment and the weather best.',
   'Is mijn voorkeursdag al een afspraak?': 'Is my preferred day already an appointment?',
-  'Nee. De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Daarom tonen we nergens “beschikbare” of “volgeboekte” momenten die niet actueel zijn.':
-    'No. The calendar shows when it suits you, not when the court is free. The coach confirms the final time and the group. That is why we never show “available” or “fully booked” slots that are not up to date.',
+  'De agenda laat zien wanneer het jou schikt, niet wanneer de baan vrij is. De trainer bevestigt het definitieve moment en de indeling. Kun je niet of gaat de training niet door? Mail, app of bel de trainer; dat staat ook in de bevestigingsmail.':
+    'The calendar shows when it suits you, not when the court is free. The coach confirms the final time and the group. Cannot make it, or is the training not going ahead? Email, WhatsApp or call the coach; those options are in the confirmation email too.',
   'Waar vind ik de trainingstijden?': 'Where do I find the training times?',
   'In het': 'In the',
   aanbod: 'offer',
