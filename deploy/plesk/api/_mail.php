@@ -5,6 +5,11 @@
  * Dezelfde teksten als in src/worker/mail.ts, zodat de mail op Plesk en op de
  * Worker gelijk blijft. Het logo komt uit /images/logo-mail.png; dat bestand
  * staat in public/ en gaat mee in de build.
+ *
+ * De opmaak is één kolom die op een breed scherm 560 pixels breed is en op een
+ * telefoon meeschaalt: de media-query onderaan verkleint de randen, het logo en
+ * de titel en zet de knoppen onder elkaar. Alle opmaak staat ook inline, zodat
+ * een mailprogramma dat geen <style> leest dezelfde kaart blijft tonen.
  */
 
 declare(strict_types=1);
@@ -121,30 +126,59 @@ function logo_url(): string
     return site_base_url() . '/images/logo-mail.png';
 }
 
+/**
+ * De opmaakregels die een telefoon gebruikt. Mailprogramma's die geen <style>
+ * lezen, houden de inline opmaak van de mail zelf.
+ */
+function email_styles(): string
+{
+    return '<style>'
+        . '@media only screen and (max-width:430px){'
+        . '.mail-pad{padding:16px 10px 26px !important;}'
+        . '.mail-head{padding:20px 18px 0 !important;}'
+        . '.mail-body{padding:18px 18px 22px !important;}'
+        . '.mail-logo{width:170px !important;height:49px !important;}'
+        . '.mail-title{font-size:20px !important;line-height:1.32 !important;}'
+        . '.mail-ref{padding:12px 14px !important;}'
+        . '.mail-ref-value{font-size:18px !important;}'
+        . '.mail-contact{padding:14px 16px !important;}'
+        . '.mail-button{display:block !important;width:100% !important;box-sizing:border-box !important;text-align:center !important;margin:0 0 10px 0 !important;}'
+        /* De gegevens staan op een telefoon onder elkaar: label boven, waarde eronder. */
+        . '.mail-label,.mail-value{display:block !important;width:100% !important;}'
+        . '.mail-label{padding:10px 0 0 !important;border-bottom:0 !important;white-space:normal !important;font-size:10.5px !important;letter-spacing:0.08em !important;text-transform:uppercase !important;}'
+        . '.mail-value{padding:1px 0 10px !important;border-bottom:1px solid #eef1e8 !important;font-size:14.5px !important;}'
+        . '.mail-footer{padding:18px 4px 0 !important;}'
+        . '}'
+        . '</style>';
+}
+
 /** Begin van de mail: papier, kaart, logo, kicker en kop. */
 function email_header(string $locale, string $kicker, string $title): string
 {
     return '<!doctype html><html lang="' . escape($locale) . '"><head><meta charset="utf-8">'
-        . '<meta name="viewport" content="width=device-width, initial-scale=1"></head>'
-        . '<body style="margin:0;padding:0;background:#eef1e8;color:#123f2d;font-family:system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif;">'
-        . '<div style="width:100%;background:#eef1e8;padding:26px 14px 38px;">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="x-apple-disable-message-reformatting">'
+        . email_styles()
+        . '</head>'
+        . '<body style="margin:0;padding:0;background:#eef1e8;color:#123f2d;font-family:system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif;-webkit-text-size-adjust:100%;">'
+        . '<div class="mail-pad" style="width:100%;background:#eef1e8;padding:26px 14px 38px;box-sizing:border-box;">'
         . '<div style="max-width:560px;margin:0 auto;">'
         . '<div style="border-radius:24px;background:#ffffff;border:1px solid #dfe4d8;overflow:hidden;">'
-        . '<div style="padding:24px 26px 0;">'
-        . '<img src="' . escape(logo_url()) . '" width="210" height="60" alt="' . escape(SCHOOL_NAME) . '" '
+        . '<div class="mail-head" style="padding:24px 26px 0;">'
+        . '<img class="mail-logo" src="' . escape(logo_url()) . '" width="210" height="60" alt="' . escape(SCHOOL_NAME) . '" '
         . 'style="display:block;width:210px;height:60px;border:0;outline:none;text-decoration:none;">'
         . '</div>'
         . '<div style="height:1px;background:#eef1e8;margin:22px 0 0;"></div>'
-        . '<div style="padding:22px 26px 26px;">'
+        . '<div class="mail-body" style="padding:22px 26px 26px;">'
         . '<p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#b2441f;">' . escape($kicker) . '</p>'
-        . '<h1 style="margin:0 0 18px;font-size:22px;line-height:1.3;font-weight:700;color:#123f2d;letter-spacing:-0.02em;">' . escape($title) . '</h1>';
+        . '<h1 class="mail-title" style="margin:0 0 18px;font-size:22px;line-height:1.3;font-weight:700;color:#123f2d;letter-spacing:-0.02em;">' . escape($title) . '</h1>';
 }
 
 /** Einde van de mail: de voettekst met de schoolgegevens. */
 function email_footer(string $locale, string $note): string
 {
     return '</div></div>'
-        . '<div style="padding:20px 6px 0;font-size:12.5px;line-height:1.7;color:#5b6b5f;">'
+        . '<div class="mail-footer" style="padding:20px 6px 0;font-size:12.5px;line-height:1.7;color:#5b6b5f;">'
         . escape(SCHOOL_SLOGAN) . '<br>'
         . '<strong style="color:#123f2d;">' . escape(SCHOOL_NAME) . '</strong><br>'
         . escape(SCHOOL_ADDRESS) . '<br>'
@@ -159,27 +193,26 @@ function email_rows(array $rows): string
     $cells = '';
     foreach ($rows as $label => $value) {
         $cells .= '<tr>'
-            . '<td style="padding:10px 14px 10px 0;border-bottom:1px solid #eef1e8;font-size:13.5px;color:#5b6b5f;vertical-align:top;white-space:nowrap;">' . escape((string) $label) . '</td>'
-            . '<td style="padding:10px 0;border-bottom:1px solid #eef1e8;font-size:13.5px;font-weight:600;color:#123f2d;">' . nl2br(escape((string) $value)) . '</td>'
+            . '<td class="mail-label" style="padding:10px 14px 10px 0;border-bottom:1px solid #eef1e8;font-size:13.5px;color:#5b6b5f;vertical-align:top;white-space:nowrap;">' . escape((string) $label) . '</td>'
+            . '<td class="mail-value" style="padding:10px 0;border-bottom:1px solid #eef1e8;font-size:13.5px;font-weight:600;color:#123f2d;word-break:break-word;overflow-wrap:anywhere;">' . nl2br(escape((string) $value)) . '</td>'
             . '</tr>';
     }
-    return '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">' . $cells . '</table>';
+    return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="width:100%;border-collapse:collapse;">' . $cells . '</table>';
 }
 
 /** Het aanvraagnummer in een eigen vlak, zodat het opvalt. */
 function email_reference_box(string $label, string $reference): string
 {
-    return '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 20px;"><tr>'
-        . '<td style="background:#f4f7ec;border:1px solid #e3e8d6;border-radius:14px;padding:13px 16px;">'
+    return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="width:100%;border-collapse:collapse;margin:0 0 20px;"><tr>'
+        . '<td class="mail-ref" style="background:#f4f7ec;border:1px solid #e3e8d6;border-radius:14px;padding:13px 16px;">'
         . '<span style="display:block;font-size:10.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#5b6b5f;">' . escape($label) . '</span>'
-        . '<span style="display:block;margin-top:4px;font-size:20px;font-weight:700;letter-spacing:0.03em;color:#123f2d;">' . escape($reference) . '</span>'
+        . '<span class="mail-ref-value" style="display:block;margin-top:4px;font-size:20px;font-weight:700;letter-spacing:0.03em;color:#123f2d;word-break:break-word;">' . escape($reference) . '</span>'
         . '</td></tr></table>';
 }
 
 /**
- * Een knop die in de meeste mailprogramma's blijft werken. De knoppen staan als
- * losse blokken naast elkaar en zakken op een smal scherm onder elkaar in
- * plaats van weg te vallen.
+ * Een knop die in de meeste mailprogramma's blijft werken. Op een breed scherm
+ * staan ze naast elkaar, op een telefoon onder elkaar over de volle breedte.
  */
 function email_button(string $url, string $label, string $tone = 'outline'): string
 {
@@ -191,7 +224,7 @@ function email_button(string $url, string $label, string $tone = 'outline'): str
         $color = '#123f2d';
     }
 
-    return '<a href="' . escape($url) . '" style="display:inline-block;margin:0 8px 8px 0;padding:11px 18px;font-size:13.5px;font-weight:600;color:' . $color . ';text-decoration:none;border-radius:999px;' . $box . '">' . escape($label) . '</a>';
+    return '<a class="mail-button" href="' . escape($url) . '" style="display:inline-block;margin:0 8px 8px 0;padding:11px 18px;font-size:13.5px;font-weight:600;color:' . $color . ';text-decoration:none;border-radius:999px;' . $box . '">' . escape($label) . '</a>';
 }
 
 /** De rij met gegevens die in de mail staat. */
@@ -211,7 +244,6 @@ function request_rows(array $request, array $copy, string $locale): array
     );
 
     return [
-        $copy['reference'] => (string) $request['reference'],
         $copy['kind'] => $copy['kinds'][$request['type']] ?? $copy['kinds']['proefles'],
         $copy['training'] => (string) $request['programmeTitle'],
         $copy['who'] => implode(', ', $people),
@@ -248,19 +280,17 @@ function request_confirmation(array $request): array
         . '<p style="margin:0 0 6px;font-size:14px;font-weight:700;">' . escape($copy['next_title']) . '</p>'
         . '<p style="margin:0;font-size:14px;line-height:1.65;color:#3c4a3f;">' . escape($copy['next']) . '</p>'
         . '</div>'
-        . '<div style="margin:24px 0 0;border-radius:16px;background:#f7f4ee;border:1px solid #e8ded0;padding:16px 18px;">'
+        . '<div class="mail-contact" style="margin:24px 0 0;border-radius:16px;background:#f7f4ee;border:1px solid #e8ded0;padding:16px 18px;box-sizing:border-box;">'
         . '<p style="margin:0 0 6px;font-size:14px;font-weight:700;">' . escape($copy['contact_title']) . '</p>'
         . '<p style="margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#3c4a3f;">' . escape($copy['contact_note']) . '</p>'
-        . '<div style="margin:14px 0 0;">'
         . email_button($mailto, $copy['contact_mail'], 'solid')
         . email_button($whatsapp, $copy['contact_app'])
         . email_button($phone, $copy['contact_call'])
         . '</div>'
-        . '</div>'
         . '<p style="margin:18px 0 0;font-size:13.5px;line-height:1.65;color:#5b6b5f;">' . escape($questions) . '</p>';
 
     $text = implode("\n", array_merge(
-        [$greeting, '', $copy['intro'], ''],
+        [$greeting, '', $copy['intro'], '', $copy['reference'] . ': ' . $reference, ''],
         array_map(static fn ($label, $value) => $label . ': ' . $value, array_keys($rows), array_values($rows)),
         [
             '',
