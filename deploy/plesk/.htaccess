@@ -38,13 +38,22 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Eén adres voor de hele site: https op tennisschoolvandenbroek.com, zonder
-  # www. Ook de oude preview-host van de hoster stuurt hierheen door, zodat
-  # zoekmachines maar één adres kennen. De canonical-URL's en de sitemap gaan
-  # ook van dit adres uit.
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} !^tennisschoolvandenbroek\.com$ [NC]
+  # Altijd https, op de host die de bezoeker al gebruikt. Zo blijft de oude
+  # host van de hoster werken zolang tennisschoolvandenbroek.com nog niet naar
+  # deze server wijst.
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # www.tennisschoolvandenbroek.com gaat naar het kale domein. De canonical-URL's
+  # en de sitemap gaan ook van dat adres uit.
+  RewriteCond %{HTTP_HOST} ^www\.tennisschoolvandenbroek\.com$ [NC]
   RewriteRule ^ https://tennisschoolvandenbroek.com%{REQUEST_URI} [R=301,L]
+
+  # Zodra het .com-domein echt naar deze server wijst en het SSL-certificaat
+  # werkt, hoort de oude host hierheen te verwijzen. Haal dan het hekje voor de
+  # twee regels hieronder weg.
+  # RewriteCond %{HTTP_HOST} ^tennisschool\.webnestiq\.nl$ [NC]
+  # RewriteRule ^ https://tennisschoolvandenbroek.com%{REQUEST_URI} [R=301,L]
 
   # Bestaande bestanden en mappen gewoon serveren.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
