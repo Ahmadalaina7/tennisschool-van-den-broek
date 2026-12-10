@@ -13,8 +13,9 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const clientDir = join(root, 'dist', 'client')
 const bundlePath = join(root, 'dist', 'prerender', 'entry.cjs')
 
-const SITE_URL = 'https://tennisschoolvandenbroek.com'
-const OG_IMAGE = `${SITE_URL}/images/hero-tennis.jpg`
+// Worden gevuld uit src/site.ts, zodat het adres maar op één plek staat.
+let SITE_URL = ''
+let OG_IMAGE = ''
 const LANGS = ['nl', 'en', 'de']
 const FIXED_PATHS = ['/', '/aanbod', '/aanvragen', '/over-ons', '/locaties', '/faq', '/privacy', '/contact']
 
@@ -94,7 +95,9 @@ async function main() {
   })
 
   const require = createRequire(pathToFileURL(bundlePath))
-  const { renderPage, detailPaths } = require(bundlePath)
+  const { renderPage, detailPaths, siteUrl } = require(bundlePath)
+  SITE_URL = siteUrl
+  OG_IMAGE = `${SITE_URL}/images/hero-tennis.jpg`
   const DETAIL_PATHS = detailPaths()
   const ALL_PATHS = [...FIXED_PATHS, ...DETAIL_PATHS]
   const template = readFileSync(join(clientDir, 'index.html'), 'utf8')

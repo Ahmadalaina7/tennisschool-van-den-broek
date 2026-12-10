@@ -4,7 +4,11 @@ import { StaticRouter } from 'react-router'
 
 import { AppRoutes } from '../app/App'
 import { headStore, readHead } from '../app/components/PageMeta'
+import { site } from '../site'
 import { PROGRAMMES } from '../shared/catalog'
+
+/** Het publieke adres van de site; één bron voor de build en de pagina's. */
+export const siteUrl = site.url
 
 export type RenderedPage = {
   html: string
