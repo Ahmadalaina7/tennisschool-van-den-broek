@@ -49,9 +49,15 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.tennisschoolvandenbroek\.com$ [NC]
   RewriteRule ^ https://tennisschoolvandenbroek.com%{REQUEST_URI} [R=301,L]
 
+  # Zolang het .com-domein nog niet via de DNS naar deze server wijst, blijft de
+  # oude host de site tonen. Die host houdt zichzelf buiten de zoekresultaten,
+  # zodat er geen canonical-URL's naar een parkeerdomein in de index belanden.
+  RewriteCond %{HTTP_HOST} ^tennisschool\.webnestiq\.nl$ [NC]
+  RewriteRule ^ - [E=NOINDEX_OLD_HOST:1]
+
   # Zodra het .com-domein echt naar deze server wijst en het SSL-certificaat
   # werkt, hoort de oude host hierheen te verwijzen. Haal dan het hekje voor de
-  # twee regels hieronder weg.
+  # twee regels hieronder weg en verwijder de drie regels hierboven.
   # RewriteCond %{HTTP_HOST} ^tennisschool\.webnestiq\.nl$ [NC]
   # RewriteRule ^ https://tennisschoolvandenbroek.com%{REQUEST_URI} [R=301,L]
 
@@ -91,6 +97,8 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  # Alleen voor de oude host, zolang de DNS nog niet klaar is.
+  Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX_OLD_HOST
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "DENY"
