@@ -4,4 +4,4 @@ Disallow: /beheer
 Disallow: /api/
 Disallow: /visitekaartje
 
-Sitemap: https://tennisschoolvandenbroek.nl/sitemap.xml
+Sitemap: https://tennisschoolvandenbroek.com/sitemap.xml

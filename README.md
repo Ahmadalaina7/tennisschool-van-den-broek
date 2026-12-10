@@ -94,9 +94,9 @@ een “geen toegang”-scherm. Publieke pagina's en formulieren blijven werken.
    lokaal met een echt account te testen; kopieer de development-variabelen naar
    `.dev.vars`).
 3. Zet `ADMIN_EMAILS`/`ADMIN_SUBS` in de omgeving van de site.
-4. Maak een Resend-account, verifieer het domein `tennisschoolvandenbroek.nl` en
+4. Maak een Resend-account, verifieer het domein `tennisschoolvandenbroek.com` en
    zet `RESEND_API_KEY` als secret. Met `MAIL_FROM` kies je desgewenst een andere
-   afzender dan `bevestiging@tennisschoolvandenbroek.nl`.
+   afzender dan `bevestiging@tennisschoolvandenbroek.com`.
 4. `npm run build`, daarna `sites_deploy` met `deploy.json`.
 
 Deploy injecteert `FREEBUFF_CLIENT_ID`, `FREEBUFF_ISSUER` en `APP_ORIGIN` en

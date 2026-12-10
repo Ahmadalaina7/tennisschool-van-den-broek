@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const clientDir = join(root, 'dist', 'client')
 const bundlePath = join(root, 'dist', 'prerender', 'entry.cjs')
 
-const SITE_URL = 'https://tennisschoolvandenbroek.nl'
+const SITE_URL = 'https://tennisschoolvandenbroek.com'
 const OG_IMAGE = `${SITE_URL}/images/hero-tennis.jpg`
 const LANGS = ['nl', 'en', 'de']
 const FIXED_PATHS = ['/', '/aanbod', '/aanvragen', '/over-ons', '/locaties', '/faq', '/privacy', '/contact']

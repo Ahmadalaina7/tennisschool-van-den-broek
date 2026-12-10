@@ -394,7 +394,7 @@ function trainerAddress(env: Env): string {
 }
 
 function fromAddress(env: Env): string {
-  return env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.nl>`
+  return env.MAIL_FROM?.trim() || `Tennisschool ${site.name} <bevestiging@tennisschoolvandenbroek.com>`
 }
 
 async function sendEmail(

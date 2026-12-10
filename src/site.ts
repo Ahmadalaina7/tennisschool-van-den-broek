@@ -9,10 +9,10 @@ export const site = {
   name: 'R.W. van den Broek',
   /**
    * Het adres waarop de site live staat, zonder slash aan het eind. Hierop
-   * baseren we canonical-URL's, de sitemap en og:url. De www-variant wordt in
-   * .htaccess naar dit adres doorverwezen.
+   * baseren we canonical-URL's, de sitemap en og:url. De www-variant en de oude
+   * preview-host van de hoster worden in .htaccess naar dit adres doorverwezen.
    */
-  url: 'https://tennisschoolvandenbroek.nl',
+  url: 'https://tennisschoolvandenbroek.com',
   /** Hoe de trainer zich positioneert. */
   role: 'Zelfstandig tennistrainer',
   /** Plaatsen waar de trainer standaard de baan reserveert. */

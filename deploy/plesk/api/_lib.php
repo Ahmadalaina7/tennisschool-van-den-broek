@@ -40,7 +40,7 @@ const SCHOOL_EMAIL = TRAINER_EMAIL;
 const SCHOOL_PHONE = '06 11 36 13 74';
 /** Hetzelfde nummer zonder nul, voor WhatsApp en voor de belknop. */
 const SCHOOL_WHATSAPP = '31611361374';
-const SCHOOL_URL = 'https://tennisschoolvandenbroek.nl';
+const SCHOOL_URL = 'https://tennisschoolvandenbroek.com';
 const SCHOOL_ADDRESS = 'Gerbrandystraat 89, 4384 ND Vlissingen';
 const SCHOOL_SLOGAN = 'Elke slag met een plan.';
 

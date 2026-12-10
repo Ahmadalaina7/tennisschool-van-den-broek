@@ -24,7 +24,7 @@ export interface Env {
    * sleutel wordt er niets verstuurd en zegt de bevestiging dat op het scherm.
    */
   RESEND_API_KEY?: string
-  /** Afzender van de bevestigingsmail; standaard bevestiging@tennisschoolvandenbroek.nl. */
+  /*   * Afzender van de bevestigingsmail; standaard bevestiging@tennisschoolvandenbroek.com. */
   MAIL_FROM?: string
   /** Ontvanger van het seintje bij een nieuwe aanvraag; standaard het schooladres. */
   TRAINER_EMAIL?: string

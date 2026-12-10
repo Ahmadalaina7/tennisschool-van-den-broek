@@ -38,11 +38,13 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Eén adres voor de hele site: https zonder www. De canonical-URL's en de
-  # sitemap gaan ook van dit adres uit.
+  # Eén adres voor de hele site: https op tennisschoolvandenbroek.com, zonder
+  # www. Ook de oude preview-host van de hoster stuurt hierheen door, zodat
+  # zoekmachines maar één adres kennen. De canonical-URL's en de sitemap gaan
+  # ook van dit adres uit.
   RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://tennisschoolvandenbroek.nl%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} !^tennisschoolvandenbroek\.com$ [NC]
+  RewriteRule ^ https://tennisschoolvandenbroek.com%{REQUEST_URI} [R=301,L]
 
   # Bestaande bestanden en mappen gewoon serveren.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
